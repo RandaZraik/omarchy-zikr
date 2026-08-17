@@ -13,7 +13,7 @@ ENTRIES.forEach(function(entry) {
 
 var UI = {
   en: {
-    reader: "Read", library: "Library", search: "Search all %1 entries",
+    reader: "Read", library: "Library", settings: "Settings", search: "Search all %1 entries",
     previous: "Previous", next: "Next", favorite: "Favorite", unfavorite: "Remove favorite",
     copy: "Copy", copied: "Copied", details: "Source details",
     source: "Source", virtue: "Virtue",
@@ -25,10 +25,29 @@ var UI = {
     fullRotation: "Full rotation",
     favorites: "Favorites", allEntries: "All entries",
     noResults: "No matching entries", noFavorites: "No favorites yet",
-    resume: "Resume", pause: "Pause"
+    resume: "Resume", pause: "Pause",
+    apply: "Apply", reset: "Reset", displaySettings: "Bar display",
+    rotationSettings: "Rotation", readerSettings: "Reader", appearanceSettings: "Appearance",
+    interfaceLanguage: "Interface language", numeralsSetting: "Numerals",
+    barCollection: "Bar collection", orderSetting: "Order", barFormatSetting: "Bar format",
+    barWidthSetting: "Bar text width", contextSetting: "Show chapter context in bar",
+    advanceSetting: "Automatic advance", pauseOpenSetting: "Pause while panel is open",
+    counterSetting: "Show repetition progress in bar", translationSetting: "Show English translation",
+    transliterationSetting: "Show transliteration", sourceSetting: "Show source details",
+    panelPositionSetting: "Panel position", textSizeSetting: "Reader text size",
+    interfaceFontSetting: "Bar and interface font", arabicFontSetting: "Arabic reader font",
+    fontPlaceholder: "Leave empty to use the default font",
+    autoChoice: "Automatic", englishChoice: "English", arabicChoice: "Arabic",
+    nativeChoice: "Localized", latinChoice: "Latin", sequentialChoice: "Sequential",
+    shuffleChoice: "Shuffle", arabicTextChoice: "Arabic text", translationChoice: "Translation",
+    bothChoice: "Arabic + translation", chapterChoice: "Chapter", compactChoice: "Compact",
+    manualChoice: "Manual", minuteChoice: "1 minute", minutes5Choice: "5 minutes",
+    minutes15Choice: "15 minutes", minutes30Choice: "30 minutes", hourChoice: "1 hour",
+    anchoredChoice: "Anchored", centeredChoice: "Centered", smallChoice: "Small",
+    mediumChoice: "Medium", largeChoice: "Large"
   },
   ar: {
-    reader: "الذكر", library: "المكتبة", search: "ابحث في %1 ذكرًا ودعاءً",
+    reader: "الذكر", library: "المكتبة", settings: "الإعدادات", search: "ابحث في %1 ذكرًا ودعاءً",
     previous: "السابق", next: "التالي", favorite: "إضافة للمفضلة", unfavorite: "إزالة من المفضلة",
     copy: "نسخ", copied: "نُسخ", details: "المصدر والتخريج",
     source: "المصدر", virtue: "الفضل",
@@ -40,7 +59,26 @@ var UI = {
     fullRotation: "الدورة الكاملة",
     favorites: "المفضلة", allEntries: "كل الأذكار والأدعية",
     noResults: "لا توجد نتائج", noFavorites: "لا توجد مفضلة بعد",
-    resume: "متابعة", pause: "إيقاف"
+    resume: "متابعة", pause: "إيقاف",
+    apply: "تطبيق", reset: "استعادة الافتراضي", displaySettings: "العرض في الشريط",
+    rotationSettings: "التنقّل", readerSettings: "القارئ", appearanceSettings: "المظهر",
+    interfaceLanguage: "لغة الواجهة", numeralsSetting: "الأرقام",
+    barCollection: "مجموعة الشريط", orderSetting: "ترتيب الأذكار", barFormatSetting: "صيغة الشريط",
+    barWidthSetting: "عرض نص الشريط", contextSetting: "إظهار باب الذكر في الشريط",
+    advanceSetting: "الانتقال التلقائي", pauseOpenSetting: "الإيقاف عند فتح النافذة",
+    counterSetting: "إظهار عدّ التكرار في الشريط", translationSetting: "إظهار الترجمة الإنجليزية",
+    transliterationSetting: "إظهار الكتابة الصوتية", sourceSetting: "إظهار تفاصيل المصدر",
+    panelPositionSetting: "موضع النافذة", textSizeSetting: "حجم نص القارئ",
+    interfaceFontSetting: "خط الشريط والواجهة", arabicFontSetting: "خط النص العربي",
+    fontPlaceholder: "اتركه فارغًا لاستخدام الخط الافتراضي",
+    autoChoice: "تلقائي", englishChoice: "الإنجليزية", arabicChoice: "العربية",
+    nativeChoice: "محلية", latinChoice: "لاتينية", sequentialChoice: "بالتسلسل",
+    shuffleChoice: "عشوائي", arabicTextChoice: "النص العربي", translationChoice: "الترجمة",
+    bothChoice: "العربية والترجمة", chapterChoice: "الباب", compactChoice: "مختصر",
+    manualChoice: "يدوي", minuteChoice: "دقيقة", minutes5Choice: "٥ دقائق",
+    minutes15Choice: "١٥ دقيقة", minutes30Choice: "٣٠ دقيقة", hourChoice: "ساعة",
+    anchoredChoice: "تحت الشريط", centeredChoice: "وسط الشاشة", smallChoice: "صغير",
+    mediumChoice: "متوسط", largeChoice: "كبير"
   }
 }
 
@@ -56,6 +94,20 @@ var COLLECTION_KEYS = {
   "Prophetic": "prophetic",
   "Full rotation": "fullRotation",
   "Favorites": "favorites"
+}
+var LANGUAGE_CHOICES = ["Auto", "English", "العربية"]
+var NUMERAL_CHOICES = ["Native", "Latin"]
+var ORDER_CHOICES = ["Sequential", "Shuffle"]
+var BAR_FORMAT_CHOICES = ["Arabic", "Translation", "Both", "Chapter", "Compact"]
+var INTERVAL_CHOICES = ["Manual", "1 minute", "5 minutes", "15 minutes", "30 minutes", "1 hour"]
+var PANEL_POSITION_CHOICES = ["Anchored", "Centered"]
+var TEXT_SIZE_CHOICES = ["Small", "Medium", "Large"]
+var SETTINGS_DEFAULTS = {
+  language: "العربية", numerals: "Native", collection: "Automatic", order: "Shuffle",
+  barFormat: "Arabic", maxCharacters: 72, showContext: true, interval: "1 minute",
+  pauseWhileOpen: true, showCounter: true, showTranslation: true,
+  showTransliteration: false, showSource: false, panelPosition: "Anchored",
+  textSize: "Medium", fontFamily: "", arabicFontFamily: ""
 }
 
 function asString(value) {
@@ -74,18 +126,18 @@ function normalizedChoice(value, choices, fallback) {
 }
 
 function normalizeLanguage(value, localeName) {
-  var selected = normalizedChoice(value, ["Auto", "English", "العربية"], "العربية")
+  var selected = normalizedChoice(value, LANGUAGE_CHOICES, SETTINGS_DEFAULTS.language)
   if (selected === "العربية") return "ar"
   if (selected === "English") return "en"
   return asString(localeName).toLowerCase().indexOf("ar") === 0 ? "ar" : "en"
 }
 
 function normalizeNumerals(value) {
-  return normalizedChoice(value, ["Native", "Latin"], "Native")
+  return normalizedChoice(value, NUMERAL_CHOICES, SETTINGS_DEFAULTS.numerals)
 }
 
 function normalizeCollection(value) {
-  return normalizedChoice(value, Object.keys(COLLECTION_KEYS), "Automatic")
+  return normalizedChoice(value, Object.keys(COLLECTION_KEYS), SETTINGS_DEFAULTS.collection)
 }
 
 function collectionSettingOptions(language) {
@@ -94,24 +146,86 @@ function collectionSettingOptions(language) {
   })
 }
 
+function settingsDefaults() {
+  return SETTINGS_DEFAULTS
+}
+
+function settingOptions(values, labels, language) {
+  return values.map(function(value, index) {
+    return { value: value, label: text(labels[index], language) }
+  })
+}
+
+function settingsFields(language) {
+  var lang = language === "ar" ? "ar" : "en"
+  return [
+    { group: text("displaySettings", lang), key: "language", type: "enum",
+      label: text("interfaceLanguage", lang), options: settingOptions(
+        LANGUAGE_CHOICES, ["autoChoice", "englishChoice", "arabicChoice"], lang) },
+    { group: text("displaySettings", lang), key: "numerals", type: "enum",
+      label: text("numeralsSetting", lang), options: settingOptions(
+        NUMERAL_CHOICES, ["nativeChoice", "latinChoice"], lang) },
+    { group: text("displaySettings", lang), key: "barFormat", type: "enum",
+      label: text("barFormatSetting", lang), options: settingOptions(
+        BAR_FORMAT_CHOICES,
+        ["arabicTextChoice", "translationChoice", "bothChoice", "chapterChoice", "compactChoice"], lang) },
+    { group: text("displaySettings", lang), key: "maxCharacters", type: "integer",
+      label: text("barWidthSetting", lang), minimum: 12, maximum: 160, step: 2 },
+    { group: text("displaySettings", lang), key: "showContext", type: "boolean",
+      label: text("contextSetting", lang) },
+    { group: text("displaySettings", lang), key: "showCounter", type: "boolean",
+      label: text("counterSetting", lang) },
+
+    { group: text("rotationSettings", lang), key: "collection", type: "enum",
+      label: text("barCollection", lang), options: collectionSettingOptions(lang) },
+    { group: text("rotationSettings", lang), key: "order", type: "enum",
+      label: text("orderSetting", lang), options: settingOptions(
+        ORDER_CHOICES, ["sequentialChoice", "shuffleChoice"], lang) },
+    { group: text("rotationSettings", lang), key: "interval", type: "enum",
+      label: text("advanceSetting", lang), options: settingOptions(
+        INTERVAL_CHOICES,
+        ["manualChoice", "minuteChoice", "minutes5Choice", "minutes15Choice", "minutes30Choice", "hourChoice"], lang) },
+    { group: text("rotationSettings", lang), key: "pauseWhileOpen", type: "boolean",
+      label: text("pauseOpenSetting", lang) },
+
+    { group: text("readerSettings", lang), key: "showTranslation", type: "boolean",
+      label: text("translationSetting", lang) },
+    { group: text("readerSettings", lang), key: "showTransliteration", type: "boolean",
+      label: text("transliterationSetting", lang) },
+    { group: text("readerSettings", lang), key: "showSource", type: "boolean",
+      label: text("sourceSetting", lang) },
+    { group: text("readerSettings", lang), key: "textSize", type: "enum",
+      label: text("textSizeSetting", lang), options: settingOptions(
+        TEXT_SIZE_CHOICES, ["smallChoice", "mediumChoice", "largeChoice"], lang) },
+
+    { group: text("appearanceSettings", lang), key: "panelPosition", type: "enum",
+      label: text("panelPositionSetting", lang), options: settingOptions(
+        PANEL_POSITION_CHOICES, ["anchoredChoice", "centeredChoice"], lang) },
+    { group: text("appearanceSettings", lang), key: "fontFamily", type: "string",
+      label: text("interfaceFontSetting", lang), placeholder: text("fontPlaceholder", lang) },
+    { group: text("appearanceSettings", lang), key: "arabicFontFamily", type: "string",
+      label: text("arabicFontSetting", lang), placeholder: text("fontPlaceholder", lang) }
+  ]
+}
+
 function normalizeOrder(value) {
-  return normalizedChoice(value, ["Sequential", "Shuffle"], "Shuffle")
+  return normalizedChoice(value, ORDER_CHOICES, SETTINGS_DEFAULTS.order)
 }
 
 function normalizeBarFormat(value) {
-  return normalizedChoice(value, ["Arabic", "Translation", "Both", "Chapter", "Compact"], "Arabic")
+  return normalizedChoice(value, BAR_FORMAT_CHOICES, SETTINGS_DEFAULTS.barFormat)
 }
 
 function normalizePanelPosition(value) {
-  return normalizedChoice(value, ["Anchored", "Centered"], "Anchored")
+  return normalizedChoice(value, PANEL_POSITION_CHOICES, SETTINGS_DEFAULTS.panelPosition)
 }
 
 function normalizeTextSize(value) {
-  return normalizedChoice(value, ["Small", "Medium", "Large"], "Medium")
+  return normalizedChoice(value, TEXT_SIZE_CHOICES, SETTINGS_DEFAULTS.textSize)
 }
 
 function normalizeInterval(value) {
-  return normalizedChoice(value, ["Manual", "1 minute", "5 minutes", "15 minutes", "30 minutes", "1 hour"], "Manual")
+  return normalizedChoice(value, INTERVAL_CHOICES, SETTINGS_DEFAULTS.interval)
 }
 
 function intervalMilliseconds(value) {

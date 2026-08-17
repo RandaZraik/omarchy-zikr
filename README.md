@@ -47,7 +47,8 @@ English mode shows a translation where one is available.
 
 ## Options
 
-Configure through Omarchy's bar editor or with `omarchy bar set`.
+Change every option from Settings in the popup, Omarchy's bar editor, or
+`omarchy bar set`.
 
 | Setting key | Choices / range | Default |
 |---|---|---|

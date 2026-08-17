@@ -28,15 +28,15 @@ Column {
 
     Item {
         width: parent.width
-        height: Math.max(heading.implicitHeight, badgePill.height)
+        height: Math.max(heading.implicitHeight, gradeBadge.implicitHeight)
 
         Text {
             id: heading
 
-            anchors.left: root.rightToLeft && badgePill.visible ? badgePill.right : parent.left
-            anchors.right: !root.rightToLeft && badgePill.visible ? badgePill.left : parent.right
-            anchors.leftMargin: root.rightToLeft && badgePill.visible ? Style.space(8) : 0
-            anchors.rightMargin: !root.rightToLeft && badgePill.visible ? Style.space(8) : 0
+            anchors.left: root.rightToLeft && gradeBadge.visible ? gradeBadge.right : parent.left
+            anchors.right: !root.rightToLeft && gradeBadge.visible ? gradeBadge.left : parent.right
+            anchors.leftMargin: root.rightToLeft && gradeBadge.visible ? Style.space(8) : 0
+            anchors.rightMargin: !root.rightToLeft && gradeBadge.visible ? Style.space(8) : 0
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
             color: root.accent
@@ -47,29 +47,17 @@ Column {
             elide: Text.ElideRight
         }
 
-        BorderSurface {
-            id: badgePill
-
+        Text {
+            id: gradeBadge
             visible: root.badge !== ""
-            width: visible ? badgeText.implicitWidth + Style.space(14) : 0
-            height: visible ? badgeText.implicitHeight + Style.space(5) : 0
             anchors.left: root.rightToLeft ? parent.left : undefined
             anchors.right: root.rightToLeft ? undefined : parent.right
             anchors.verticalCenter: parent.verticalCenter
-            radius: height / 2
-            color: Util.alpha(root.accent, 0.12)
-            borderSpec: Border.flat(Util.alpha(root.accent, 0.32), Style.spacing.hairline)
-
-            Text {
-                id: badgeText
-
-                anchors.centerIn: parent
-                text: root.badge
-                color: root.accent
-                font.family: root.badgeFontFamily
-                font.pixelSize: Style.font.bodySmall
-                font.bold: true
-            }
+            text: root.badge
+            color: root.accent
+            font.family: root.badgeFontFamily
+            font.pixelSize: Style.font.bodySmall
+            font.bold: true
         }
     }
 

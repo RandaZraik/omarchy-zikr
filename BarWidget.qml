@@ -10,18 +10,19 @@ BarWidget {
     id: root
 
     property date now: new Date()
-    readonly property string language: Model.normalizeLanguage(setting("language", "العربية"), Qt.locale().name)
-    readonly property string numerals: Model.normalizeNumerals(setting("numerals", "Native"))
-    readonly property string collection: Model.normalizeCollection(setting("collection", "Automatic"))
-    readonly property string order: Model.normalizeOrder(setting("order", "Shuffle"))
-    readonly property string barFormat: Model.normalizeBarFormat(setting("barFormat", "Arabic"))
-    readonly property int maxCharacters: Model.clampInteger(setting("maxCharacters", 72), 12, 160, 72)
-    readonly property bool showContext: Model.booleanValue(setting("showContext", true), true)
-    readonly property int intervalMs: Model.intervalMilliseconds(setting("interval", "1 minute"))
-    readonly property bool pauseWhileOpen: Model.booleanValue(setting("pauseWhileOpen", true), true)
-    readonly property bool showCounter: Model.booleanValue(setting("showCounter", true), true)
-    readonly property string configuredFont: String(setting("fontFamily", ""))
-    readonly property string configuredArabicFont: String(setting("arabicFontFamily", ""))
+    readonly property var settingDefaults: Model.settingsDefaults()
+    readonly property string language: Model.normalizeLanguage(setting("language", settingDefaults.language), Qt.locale().name)
+    readonly property string numerals: Model.normalizeNumerals(setting("numerals", settingDefaults.numerals))
+    readonly property string collection: Model.normalizeCollection(setting("collection", settingDefaults.collection))
+    readonly property string order: Model.normalizeOrder(setting("order", settingDefaults.order))
+    readonly property string barFormat: Model.normalizeBarFormat(setting("barFormat", settingDefaults.barFormat))
+    readonly property int maxCharacters: Model.clampInteger(setting("maxCharacters", settingDefaults.maxCharacters), 12, 160, settingDefaults.maxCharacters)
+    readonly property bool showContext: Model.booleanValue(setting("showContext", settingDefaults.showContext), settingDefaults.showContext)
+    readonly property int intervalMs: Model.intervalMilliseconds(setting("interval", settingDefaults.interval))
+    readonly property bool pauseWhileOpen: Model.booleanValue(setting("pauseWhileOpen", settingDefaults.pauseWhileOpen), settingDefaults.pauseWhileOpen)
+    readonly property bool showCounter: Model.booleanValue(setting("showCounter", settingDefaults.showCounter), settingDefaults.showCounter)
+    readonly property string configuredFont: String(setting("fontFamily", settingDefaults.fontFamily))
+    readonly property string configuredArabicFont: String(setting("arabicFontFamily", settingDefaults.arabicFontFamily))
     readonly property var state: stateStore.state
     readonly property string dayKey: Model.dateKey(now)
     readonly property var currentEntry: Model.currentEntry(state, collection, now)
@@ -131,14 +132,15 @@ BarWidget {
 
     }
 
-    function persistSetting(key, value) {
+    function persistSettings(values) {
         var entry = {
             "id": root.moduleName
         };
         for (var existing in root.settings) if (existing !== "id") {
             entry[existing] = root.settings[existing];
         }
-        entry[key] = value;
+        for (var key in values)
+            entry[key] = values[key];
         root.settings = entry;
         if (root.bar && root.bar.shell && typeof root.bar.shell.updateEntryInline === "function")
             root.bar.shell.updateEntryInline(root.moduleName, entry);

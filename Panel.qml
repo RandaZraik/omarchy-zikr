@@ -10,9 +10,12 @@ Panel {
     property var anchorItem: null
     property var hostWidget: null
     readonly property var barIdentity: hostWidget || root
+    readonly property var settingDefaults: hostWidget ? hostWidget.settingDefaults : Model.settingsDefaults()
     property string mode: "reader"
     property string libraryFilter: "all"
-    property bool showDetails: Model.booleanValue(setting("showSource", false), false)
+    readonly property bool configuredShowDetails: Model.booleanValue(
+        setting("showSource", settingDefaults.showSource), settingDefaults.showSource)
+    property bool showDetails: configuredShowDetails
     property bool copied: false
     readonly property var state: hostWidget ? hostWidget.state : Model.defaultState(new Date())
     readonly property var currentEntry: hostWidget ? hostWidget.currentEntry : null
@@ -20,10 +23,13 @@ Panel {
     readonly property string language: hostWidget ? hostWidget.language : "ar"
     readonly property string numerals: hostWidget ? hostWidget.numerals : "Native"
     readonly property string collection: hostWidget ? hostWidget.collection : "Automatic"
-    readonly property bool showTranslation: language === "en" && Model.booleanValue(setting("showTranslation", true), true)
-    readonly property bool showTransliteration: language === "en" && Model.booleanValue(setting("showTransliteration", false), false)
-    readonly property bool centerPanel: Model.normalizePanelPosition(setting("panelPosition", "Anchored")) === "Centered"
-    readonly property real textScale: Model.textSizeMultiplier(setting("textSize", "Medium"))
+    readonly property bool showTranslation: language === "en" && Model.booleanValue(
+        setting("showTranslation", settingDefaults.showTranslation), settingDefaults.showTranslation)
+    readonly property bool showTransliteration: language === "en" && Model.booleanValue(
+        setting("showTransliteration", settingDefaults.showTransliteration), settingDefaults.showTransliteration)
+    readonly property bool centerPanel: Model.normalizePanelPosition(
+        setting("panelPosition", settingDefaults.panelPosition)) === "Centered"
+    readonly property real textScale: Model.textSizeMultiplier(setting("textSize", settingDefaults.textSize))
     readonly property string contentFont: hostWidget ? hostWidget.contentFont : Style.font.family
     readonly property string arabicFont: hostWidget ? hostWidget.arabicFont : "Noto Naskh Arabic"
     readonly property string interfaceFont: language === "ar" ? (hostWidget ? hostWidget.barTextFont : "Noto Sans Arabic") : contentFont
@@ -36,8 +42,11 @@ Panel {
     readonly property var libraryFilterOptions: Model.libraryFilterOptions(language)
     readonly property var libraryPool: mode === "library" ? Model.libraryPool(libraryFilter, state.favorites) : []
     readonly property var libraryEntries: mode === "library" ? Model.searchLibraryEntries(searchField.text, libraryPool) : []
-    readonly property bool blockedByControl: searchField.activeFocus || collectionPicker.popupOpen || libraryFilterPicker.popupOpen
+    readonly property bool blockedByControl: searchField.activeFocus || collectionPicker.popupOpen
+        || libraryFilterPicker.popupOpen
     readonly property var collectionOptions: Model.collectionSettingOptions(language)
+
+    onConfiguredShowDetailsChanged: showDetails = configuredShowDetails
 
     function next() {
         if (hostWidget)
@@ -105,6 +114,17 @@ Panel {
         });
     }
 
+    function openSettings() {
+        if (mode === "settings")
+            return;
+
+        mode = "settings";
+        searchField.text = "";
+        Qt.callLater(function() {
+            settingsPane.focusFirst();
+        });
+    }
+
     function open() {
         activateReader();
         root.controller.show();
@@ -153,7 +173,7 @@ Panel {
             id: keyCatcher
 
             anchors.fill: parent
-            blocked: root.blockedByControl
+            blocked: root.mode === "settings" || root.blockedByControl
             onMoveRequested: function(dx, dy) {
                 if (root.mode === "library") {
                     if (dy > 0)
@@ -182,6 +202,8 @@ Panel {
             onTextKey: function(value) {
                 if (value === "/")
                     root.openLibrary();
+                else if (value === "s" || value === "S")
+                    root.openSettings();
                 else if (value === "n" || value === "N")
                     root.next();
                 else if (value === "p" || value === "P")
@@ -240,11 +262,24 @@ Panel {
                             onClicked: root.openLibrary()
                         }
 
+                        Button {
+                            height: parent.height
+                            text: Model.text("settings", root.language)
+                            iconText: "󰒓"
+                            selected: root.mode === "settings"
+                            foreground: root.contentForeground
+                            fontFamily: root.interfaceFont
+                            horizontalPadding: Style.space(12)
+                            verticalPadding: Style.space(5)
+                            onClicked: root.openSettings()
+                        }
+
                     }
 
                     Row {
                         id: readerControls
 
+                        visible: root.mode !== "settings"
                         height: Style.space(36)
                         spacing: Style.space(8)
                         layoutDirection: root.language === "ar" ? Qt.LeftToRight : Qt.RightToLeft
@@ -279,7 +314,7 @@ Panel {
                             fontFamily: root.interfaceFont
                             onChanged: function(value) {
                                 if (root.hostWidget)
-                                    root.hostWidget.persistSetting("collection", value);
+                                    root.hostWidget.persistSettings({ collection: value });
 
                             }
                         }
@@ -370,7 +405,7 @@ Panel {
                                     anchors.right: root.language === "ar" ? undefined : parent.right
                                     anchors.verticalCenter: parent.verticalCenter
                                     radius: height / 2
-                                    color: Util.alpha(root.contentForeground, 0.035)
+                                    color: "transparent"
                                     borderSpec: Border.flat(Util.alpha(root.contentForeground, 0.11), Style.spacing.hairline)
 
                                     Row {
@@ -407,9 +442,9 @@ Panel {
                                             height: Style.space(34)
                                             text: Model.progressText(root.currentCount, root.currentEntry ? root.currentEntry.repeatCount : 1, root.language, root.numerals)
                                             tooltipText: Model.text("tapToCount", root.language)
-                                            selected: root.currentComplete
+                                            bordered: true
                                             foreground: root.currentComplete ? root.accentColor : root.contentForeground
-                                            background: Util.alpha(root.accentColor, root.currentComplete ? 0.16 : 0.09)
+                                            background: "transparent"
                                             fontFamily: root.interfaceFont
                                             fontSize: Style.font.body
                                             onClicked: root.count()
@@ -510,7 +545,7 @@ Panel {
                                 width: parent.width
                                 height: visible ? detailsHeader.height + (root.showDetails ? detailContent.implicitHeight + Style.space(28) : 0) : 0
                                 radius: Style.cornerRadius
-                                color: Util.alpha(root.contentForeground, detailsHover.hovered ? 0.06 : 0.035)
+                                color: "transparent"
                                 borderSpec: Border.flat(Util.alpha(root.contentForeground, root.showDetails ? 0.17 : 0.11), Style.spacing.hairline)
                                 clip: true
 
@@ -518,12 +553,6 @@ Panel {
                                     NumberAnimation {
                                         duration: 160
                                         easing.type: Easing.OutCubic
-                                    }
-                                }
-
-                                Behavior on color {
-                                    ColorAnimation {
-                                        duration: 100
                                     }
                                 }
 
@@ -857,6 +886,32 @@ Panel {
 
                         }
 
+                    }
+
+                    SettingsPane {
+                        id: settingsPane
+
+                        visible: root.mode === "settings"
+                        anchors.fill: parent
+                        bar: root.bar
+                        settings: root.settings
+                        defaults: Model.settingsDefaults()
+                        fields: Model.settingsFields(root.language)
+                        title: Model.text("settings", root.language)
+                        applyLabel: Model.text("apply", root.language)
+                        resetLabel: Model.text("reset", root.language)
+                        fontFamily: root.interfaceFont
+                        foreground: root.contentForeground
+                        accent: root.accentColor
+                        rightToLeft: root.language === "ar"
+                        numberFormatter: function(value) {
+                            return Model.localizeNumber(value, root.language, root.numerals);
+                        }
+                        onApplyRequested: function(values) {
+                            if (root.hostWidget)
+                                root.hostWidget.persistSettings(values);
+                        }
+                        onCloseRequested: root.close()
                     }
 
                 }
