@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.randazraik.zikr",
+  "name": "Zikr",
+  "version": "0.1.0",
+  "author": "Randa Zraik",
+  "license": "GPL-3.0-only",
+  "description": "Adhkar and du'a for the Omarchy bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Zikr",
+    "description": "Adhkar reader, counter, favorites, and searchable library.",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "center",
+    "defaults": {
+      "language": "العربية",
+      "numerals": "Native",
+      "collection": "Automatic",
+      "order": "Shuffle",
+      "barFormat": "Arabic",
+      "maxCharacters": 72,
+      "showContext": true,
+      "interval": "1 minute",
+      "pauseWhileOpen": true,
+      "showCounter": true,
+      "showTranslation": true,
+      "showTransliteration": false,
+      "showSource": false,
+      "panelPosition": "Anchored",
+      "textSize": "Medium",
+      "fontFamily": "",
+      "arabicFontFamily": ""
+    },
+    "schema": [
+      {
+        "key": "language",
+        "type": "enum",
+        "label": "Interface language",
+        "options": ["Auto", "English", "العربية"],
+        "defaultValue": "العربية"
+      },
+      {
+        "key": "numerals",
+        "type": "enum",
+        "label": "Numerals",
+        "options": ["Native", "Latin"],
+        "defaultValue": "Native"
+      },
+      {
+        "key": "collection",
+        "type": "enum",
+        "label": "Bar collection",
+        "description": "Automatic chooses morning, evening, or general adhkar by local time.",
+        "options": ["Automatic", "General", "Morning", "Evening", "After prayer", "Sleep", "Quranic", "Prophetic", "Full rotation", "Favorites"],
+        "defaultValue": "Automatic"
+      },
+      {
+        "key": "order",
+        "type": "enum",
+        "label": "Order",
+        "options": ["Sequential", "Shuffle"],
+        "defaultValue": "Shuffle"
+      },
+      {
+        "key": "barFormat",
+        "type": "enum",
+        "label": "Bar format",
+        "description": "Translation and Both add English only in English interface mode.",
+        "options": ["Arabic", "Translation", "Both", "Chapter", "Compact"],
+        "defaultValue": "Arabic"
+      },
+      {
+        "key": "maxCharacters",
+        "type": "integer",
+        "label": "Bar text width",
+        "description": "Maximum number of characters shown; the widget grows to fit the text.",
+        "min": 12,
+        "max": 160,
+        "step": 2,
+        "defaultValue": 72
+      },
+      {
+        "key": "showContext",
+        "type": "boolean",
+        "label": "Show chapter context in bar",
+        "description": "Prefixes the zikr with its specific chapter, except in Chapter and Compact formats.",
+        "defaultValue": true
+      },
+      {
+        "key": "interval",
+        "type": "enum",
+        "label": "Automatic advance",
+        "options": ["Manual", "1 minute", "5 minutes", "15 minutes", "30 minutes", "1 hour"],
+        "defaultValue": "1 minute"
+      },
+      {
+        "key": "pauseWhileOpen",
+        "type": "boolean",
+        "label": "Pause while panel is open",
+        "defaultValue": true
+      },
+      {
+        "key": "showCounter",
+        "type": "boolean",
+        "label": "Show repetition progress in bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showTranslation",
+        "type": "boolean",
+        "label": "Show available English translation",
+        "description": "Used only when the interface language is English.",
+        "defaultValue": true
+      },
+      {
+        "key": "showTransliteration",
+        "type": "boolean",
+        "label": "Show available transliteration",
+        "description": "Used only when the interface language is English.",
+        "defaultValue": false
+      },
+      {
+        "key": "showSource",
+        "type": "boolean",
+        "label": "Show source details",
+        "defaultValue": false
+      },
+      {
+        "key": "panelPosition",
+        "type": "enum",
+        "label": "Panel position",
+        "options": ["Anchored", "Centered"],
+        "defaultValue": "Anchored"
+      },
+      {
+        "key": "textSize",
+        "type": "enum",
+        "label": "Reader text size",
+        "options": ["Small", "Medium", "Large"],
+        "defaultValue": "Medium"
+      },
+      {
+        "key": "fontFamily",
+        "type": "string",
+        "label": "Bar and interface font family",
+        "description": "Leave empty for Noto Sans Arabic in Arabic bar text and the Omarchy font elsewhere.",
+        "defaultValue": ""
+      },
+      {
+        "key": "arabicFontFamily",
+        "type": "string",
+        "label": "Arabic text font family",
+        "description": "Leave empty to use Noto Naskh Arabic.",
+        "defaultValue": ""
+      }
+    ]
+  }
+}

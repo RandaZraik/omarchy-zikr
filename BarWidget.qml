@@ -1,0 +1,349 @@
+import "Model.js" as Model
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import "Session.js" as Session
+import qs.Commons
+import qs.Ui
+
+BarWidget {
+    id: root
+
+    property date now: new Date()
+    readonly property string language: Model.normalizeLanguage(setting("language", "العربية"), Qt.locale().name)
+    readonly property string numerals: Model.normalizeNumerals(setting("numerals", "Native"))
+    readonly property string collection: Model.normalizeCollection(setting("collection", "Automatic"))
+    readonly property string order: Model.normalizeOrder(setting("order", "Shuffle"))
+    readonly property string barFormat: Model.normalizeBarFormat(setting("barFormat", "Arabic"))
+    readonly property int maxCharacters: Model.clampInteger(setting("maxCharacters", 72), 12, 160, 72)
+    readonly property bool showContext: Model.booleanValue(setting("showContext", true), true)
+    readonly property int intervalMs: Model.intervalMilliseconds(setting("interval", "1 minute"))
+    readonly property bool pauseWhileOpen: Model.booleanValue(setting("pauseWhileOpen", true), true)
+    readonly property bool showCounter: Model.booleanValue(setting("showCounter", true), true)
+    readonly property string configuredFont: String(setting("fontFamily", ""))
+    readonly property string configuredArabicFont: String(setting("arabicFontFamily", ""))
+    readonly property var state: stateStore.state
+    readonly property string dayKey: Model.dateKey(now)
+    readonly property var currentEntry: Model.currentEntry(state, collection, now)
+    readonly property int currentCount: Model.entryCount(state, currentEntry)
+    readonly property bool paused: state && state.paused === true
+    readonly property string automaticPeriod: Model.automaticPeriod(now)
+    readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
+    readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
+    readonly property real openPanelIndicatorWidth: button.labelWidth
+    readonly property real openPanelIndicatorHeight: Math.max(Style.space(10), Math.round(Style.bar.iconSlot * 0.55))
+    readonly property string baseText: Model.barContent(currentEntry, barFormat, language)
+    readonly property string contextText: showContext && barFormat !== "Chapter" && barFormat !== "Compact" ? Model.contextLabel(currentEntry, language) : ""
+    readonly property string counterText: currentEntry ? Model.progressText(currentCount, currentEntry.repeatCount, language, numerals) : ""
+    readonly property string counterSuffix: showCounter && currentEntry && currentEntry.repeatCount > 1 ? counterText : ""
+    readonly property string horizontalText: Model.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
+    readonly property string verticalText: currentEntry ? (language === "ar" ? "ذِكر" : "Zikr") + (showCounter && currentEntry.repeatCount > 1 ? "\n" + counterText : "") : "—"
+    readonly property string contentFont: configuredFont !== "" ? configuredFont : (bar ? bar.fontFamily : Style.font.family)
+    readonly property string arabicFont: configuredArabicFont !== "" ? configuredArabicFont : "Noto Naskh Arabic"
+    readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Model.containsArabic(baseText + contextText) ? "Noto Sans Arabic" : contentFont)
+
+    function commit(nextState) {
+        var latest = stateStore.latestState();
+        if (nextState === latest)
+            return ;
+
+        stateStore.apply(nextState, true);
+        root.broadcast("syncSharedState");
+    }
+
+    function syncSharedState() {
+        stateStore.syncSharedState();
+    }
+
+    function next() {
+        commit(Model.nextEntryState(stateStore.latestState(), collection, order, new Date()));
+    }
+
+    function previous() {
+        commit(Model.previousEntryState(stateStore.latestState(), collection, order, new Date()));
+    }
+
+    function selectEntry(id) {
+        commit(Model.selectEntryState(stateStore.latestState(), id, new Date()));
+    }
+
+    function toggleFavorite() {
+        if (!currentEntry)
+            return ;
+
+        var nextState = Model.toggleFavoriteState(stateStore.latestState(), currentEntry.id, new Date());
+        if (collection === "Favorites")
+            nextState = Model.ensureCurrent(nextState, collection, order, new Date());
+
+        commit(nextState);
+    }
+
+    function count() {
+        if (!currentEntry)
+            return ;
+
+        commit(Model.incrementCountState(stateStore.latestState(), currentEntry, new Date()));
+    }
+
+    function togglePaused() {
+        commit(Model.togglePausedState(stateStore.latestState(), new Date()));
+    }
+
+    function copyCurrent() {
+        if (!currentEntry)
+            return ;
+
+        var value = currentEntry.arabic;
+        if (language === "en" && currentEntry.translation)
+            value += "\n\n" + currentEntry.translation;
+
+        value += "\n\n" + (language === "en" && currentEntry.sourceEn ? currentEntry.sourceEn : currentEntry.sourceAr);
+        Quickshell.clipboardText = value;
+    }
+
+    function open() {
+        if (panelLoader.item)
+            panelLoader.item.open();
+
+    }
+
+    function openLibrary() {
+        if (panelLoader.item)
+            panelLoader.item.openLibrary();
+
+    }
+
+    function close() {
+        if (panelLoader.item)
+            panelLoader.item.close();
+
+    }
+
+    function togglePanel() {
+        if (panelLoader.item)
+            panelLoader.item.toggle();
+
+    }
+
+    function closeForPopoutSwitch() {
+        if (panelLoader.item)
+            panelLoader.item.closeForPopoutSwitch();
+
+    }
+
+    function persistSetting(key, value) {
+        var entry = {
+            "id": root.moduleName
+        };
+        for (var existing in root.settings) if (existing !== "id") {
+            entry[existing] = root.settings[existing];
+        }
+        entry[key] = value;
+        root.settings = entry;
+        if (root.bar && root.bar.shell && typeof root.bar.shell.updateEntryInline === "function")
+            root.bar.shell.updateEntryInline(root.moduleName, entry);
+
+    }
+
+    function syncCollection() {
+        var latest = stateStore.latestState();
+        var nextState = Model.ensureCurrent(latest, collection, order, new Date());
+        if (JSON.stringify(nextState) !== JSON.stringify(latest))
+            commit(nextState);
+
+    }
+
+    function injectPanel() {
+        var target = panelLoader.item;
+        if (!target)
+            return ;
+
+        if ("bar" in target)
+            target.bar = root.bar;
+
+        if ("settings" in target)
+            target.settings = root.settings;
+
+        if ("anchorItem" in target)
+            target.anchorItem = button;
+
+        if ("hostWidget" in target)
+            target.hostWidget = root;
+
+    }
+
+    moduleName: "io.github.randazraik.zikr"
+    implicitWidth: button.implicitWidth
+    implicitHeight: button.implicitHeight
+    onBarChanged: injectPanel()
+    onSettingsChanged: injectPanel()
+    onOpenedChanged: Session.setPanelOpen(root, opened)
+    onCollectionChanged: Qt.callLater(syncCollection)
+    onOrderChanged: Qt.callLater(syncCollection)
+    onDayKeyChanged: Qt.callLater(syncCollection)
+    onAutomaticPeriodChanged: {
+        if (collection === "Automatic")
+            syncCollection();
+
+    }
+    Component.onDestruction: Session.setPanelOpen(root, false)
+
+    StateStore {
+        id: stateStore
+    }
+
+    Connections {
+        function onLoadedChanged() {
+            if (stateStore.loaded)
+                Qt.callLater(root.syncCollection);
+
+        }
+
+        target: stateStore
+    }
+
+    SystemClock {
+        id: clock
+
+        precision: SystemClock.Minutes
+        onDateChanged: root.now = date
+    }
+
+    Timer {
+        interval: Math.max(1000, root.intervalMs)
+        running: stateStore.loaded && root.intervalMs > 0 && !root.paused
+        repeat: true
+        onTriggered: {
+            if (root.pauseWhileOpen && Session.anyPanelOpen())
+                return ;
+
+            var bucket = root.intervalMs + ":" + Math.floor(Date.now() / root.intervalMs);
+            if (Session.claimAutomaticAdvance(bucket))
+                root.next();
+
+        }
+    }
+
+    Loader {
+        id: panelLoader
+
+        active: true
+        source: Qt.resolvedUrl("Panel.qml")
+        visible: false
+        onLoaded: {
+            root.injectPanel();
+            Qt.callLater(root.injectPanel);
+        }
+    }
+
+    IpcHandler {
+        function open() {
+            root.open();
+        }
+
+        function close() {
+            root.close();
+        }
+
+        function show() {
+            root.open();
+        }
+
+        function library() {
+            root.openLibrary();
+        }
+
+        function hide() {
+            root.close();
+        }
+
+        function toggle() {
+            root.togglePanel();
+        }
+
+        function next() {
+            root.next();
+        }
+
+        function previous() {
+            root.previous();
+        }
+
+        function count() {
+            root.count();
+        }
+
+        function pause() {
+            if (!root.paused)
+                root.togglePaused();
+
+        }
+
+        function resume() {
+            if (root.paused)
+                root.togglePaused();
+
+        }
+
+        function copy() {
+            root.copyCurrent();
+        }
+
+        target: "io.github.randazraik.zikr"
+    }
+
+    WidgetButton {
+        id: button
+
+        anchors.fill: parent
+        bar: root.bar
+        text: root.vertical ? "" : root.horizontalText
+        labelVisible: !root.vertical
+        hasVisualContent: root.currentEntry !== null
+        fixedHeight: root.vertical ? Style.bar.iconSlot * (root.showCounter && root.currentEntry && root.currentEntry.repeatCount > 1 ? 2 : 1) : -1
+        horizontalMargin: 8.75
+        verticalPadding: 8.75
+        fontFamily: root.barTextFont
+        dimmed: root.paused
+        tooltipText: Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals)
+        onPressed: function(buttonCode) {
+            if (buttonCode === Qt.RightButton)
+                root.next();
+            else if (buttonCode === Qt.MiddleButton)
+                root.togglePaused();
+            else
+                root.togglePanel();
+        }
+        onWheelMoved: function(delta) {
+            if (delta > 0)
+                root.previous();
+            else if (delta < 0)
+                root.next();
+        }
+
+        Column {
+            visible: root.vertical
+            anchors.fill: parent
+
+            Repeater {
+                model: root.verticalText.split("\n")
+
+                OpticalGlyph {
+                    required property string modelData
+
+                    width: button.width
+                    height: Style.bar.iconSlot
+                    text: modelData
+                    fontFamily: root.barTextFont
+                    fontSize: modelData.length > 5 ? button.fontSize * 0.72 : button.fontSize * 0.86
+                    color: button.foreground
+                    opacity: root.paused ? 0.5 : 1
+                }
+
+            }
+
+        }
+
+    }
+
+}
