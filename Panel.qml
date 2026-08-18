@@ -301,7 +301,7 @@ Panel {
                             onClicked: root.togglePaused()
                         }
 
-                        Dropdown {
+                        ScrollableDropdown {
                             id: collectionPicker
 
                             width: Style.space(185)
@@ -717,7 +717,7 @@ Panel {
                                 }
                             }
 
-                            Dropdown {
+                            ScrollableDropdown {
                                 id: libraryFilterPicker
 
                                 width: Style.space(205)

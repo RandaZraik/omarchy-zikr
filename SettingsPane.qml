@@ -237,7 +237,7 @@ FocusScope {
                 horizontalAlignment: Text.AlignLeft
             }
 
-            Dropdown {
+            ScrollableDropdown {
                 id: enumPicker
 
                 width: parent.width
