@@ -445,7 +445,7 @@ Panel {
                                     elide: Text.ElideRight
                                 }
 
-                                BorderSurface {
+                                Rectangle {
                                     id: actionToolbar
 
                                     width: actionRow.implicitWidth + Style.space(14)
@@ -455,7 +455,8 @@ Panel {
                                     anchors.verticalCenter: parent.verticalCenter
                                     radius: height / 2
                                     color: "transparent"
-                                    borderSpec: Border.flat(Util.alpha(root.contentForeground, 0.11), Style.spacing.hairline)
+                                    border.color: Util.alpha(root.contentForeground, 0.11)
+                                    border.width: 1
 
                                     Row {
                                         id: actionRow
@@ -599,7 +600,7 @@ Panel {
                                 wrapMode: Text.WordWrap
                             }
 
-                            BorderSurface {
+                            Rectangle {
                                 id: detailsCard
 
                                 visible: root.currentEntry !== null && (!Model.isPersonalEntry(root.currentEntry)
@@ -608,15 +609,9 @@ Panel {
                                 height: visible ? detailsHeader.height + (root.showDetails ? detailContent.implicitHeight + Style.space(28) : 0) : 0
                                 radius: Style.cornerRadius
                                 color: "transparent"
-                                borderSpec: Border.flat(Util.alpha(root.contentForeground, root.showDetails ? 0.17 : 0.11), Style.spacing.hairline)
+                                border.color: Util.alpha(root.contentForeground, root.showDetails ? 0.17 : 0.11)
+                                border.width: 1
                                 clip: true
-
-                                Behavior on height {
-                                    NumberAnimation {
-                                        duration: 160
-                                        easing.type: Easing.OutCubic
-                                    }
-                                }
 
                                 Item {
                                     id: detailsHeader
