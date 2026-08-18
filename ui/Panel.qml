@@ -22,6 +22,7 @@ Panel {
     readonly property var currentEntry: hostWidget ? hostWidget.currentEntry : null
     readonly property string currentEntryId: currentEntry ? currentEntry.id : ""
     readonly property string language: hostWidget ? hostWidget.language : "ar"
+    readonly property bool rightToLeft: language === "ar"
     readonly property string numerals: hostWidget ? hostWidget.numerals : "Native"
     readonly property string collection: hostWidget ? hostWidget.collection : "Automatic"
     readonly property bool showTranslation: language === "en" && Model.booleanValue(
@@ -312,8 +313,8 @@ Panel {
 
                         height: Style.space(36)
                         spacing: Style.space(4)
-                        layoutDirection: root.language === "ar" ? Qt.RightToLeft : Qt.LeftToRight
-                        x: root.language === "ar" ? parent.width - width : 0
+                        layoutDirection: root.rightToLeft ? Qt.RightToLeft : Qt.LeftToRight
+                        x: root.rightToLeft ? parent.width - width : 0
                         anchors.verticalCenter: parent.verticalCenter
 
                         Button {
@@ -358,7 +359,7 @@ Panel {
                         visible: root.mode === "reader" || root.mode === "library"
                         width: Style.space(38)
                         height: Style.space(36)
-                        x: root.language === "ar" ? 0 : parent.width - width
+                        x: root.rightToLeft ? 0 : parent.width - width
                         anchors.verticalCenter: parent.verticalCenter
                         iconText: root.state.paused ? "▶" : "Ⅱ"
                         tooltipText: Model.text(root.state.paused ? "resume" : "pause", root.language)
@@ -375,8 +376,8 @@ Panel {
                         visible: root.mode === "settings"
                         height: Style.space(36)
                         spacing: Style.space(6)
-                        layoutDirection: root.language === "ar" ? Qt.RightToLeft : Qt.LeftToRight
-                        x: root.language === "ar" ? 0 : parent.width - width
+                        layoutDirection: root.rightToLeft ? Qt.RightToLeft : Qt.LeftToRight
+                        x: root.rightToLeft ? 0 : parent.width - width
                         anchors.verticalCenter: parent.verticalCenter
 
                         Button {
@@ -445,7 +446,7 @@ Panel {
                                 height: Style.space(180)
                                 text: root.collection === "Favorites" ? Model.text("noFavorites", root.language) : Model.text("noResults", root.language)
                                 color: root.mutedForeground
-                                font.family: root.language === "ar" ? root.arabicFont : root.contentFont
+                                font.family: root.rightToLeft ? root.arabicFont : root.contentFont
                                 font.pixelSize: Style.font.subtitle
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -462,8 +463,7 @@ Panel {
                                 Rectangle {
                                     width: Style.space(2)
                                     height: chapterLabel.implicitHeight
-                                    anchors.left: root.language === "ar" ? undefined : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : undefined
+                                    x: root.rightToLeft ? parent.width - width : 0
                                     anchors.verticalCenter: parent.verticalCenter
                                     radius: width / 2
                                     color: Util.alpha(root.accentColor, 0.78)
@@ -472,10 +472,10 @@ Panel {
                                 Text {
                                     id: chapterLabel
 
-                                    anchors.left: root.language === "ar" ? actionToolbar.right : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : actionToolbar.left
-                                    anchors.leftMargin: root.language === "ar" ? Style.space(14) : Style.space(10)
-                                    anchors.rightMargin: root.language === "ar" ? Style.space(10) : Style.space(14)
+                                    anchors.left: root.rightToLeft ? actionToolbar.right : parent.left
+                                    anchors.right: root.rightToLeft ? parent.right : actionToolbar.left
+                                    anchors.leftMargin: root.rightToLeft ? Style.space(14) : Style.space(10)
+                                    anchors.rightMargin: root.rightToLeft ? Style.space(10) : Style.space(14)
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: root.currentEntry ? (root.language === "en" && root.currentEntry.chapterEn ? root.currentEntry.chapterEn : root.currentEntry.chapterAr) : ""
                                     color: root.mutedForeground
@@ -491,8 +491,7 @@ Panel {
 
                                     width: actionRow.implicitWidth + Style.space(14)
                                     height: Style.space(42)
-                                    anchors.left: root.language === "ar" ? parent.left : undefined
-                                    anchors.right: root.language === "ar" ? undefined : parent.right
+                                    x: root.rightToLeft ? 0 : parent.width - width
                                     anchors.verticalCenter: parent.verticalCenter
                                     radius: height / 2
                                     color: "transparent"
@@ -504,11 +503,11 @@ Panel {
 
                                         anchors.centerIn: parent
                                         spacing: Style.space(4)
-                                        layoutDirection: root.language === "ar" ? Qt.RightToLeft : Qt.LeftToRight
+                                        layoutDirection: root.rightToLeft ? Qt.RightToLeft : Qt.LeftToRight
 
                                         PanelActionButton {
                                             size: Style.space(34)
-                                            iconText: root.language === "ar" ? "󰅂" : "󰅁"
+                                            iconText: root.rightToLeft ? "󰅂" : "󰅁"
                                             tooltipText: Model.text("previous", root.language)
                                             foreground: root.mutedForeground
                                             hoverColor: root.contentForeground
@@ -566,7 +565,7 @@ Panel {
 
                                         PanelActionButton {
                                             size: Style.space(34)
-                                            iconText: root.language === "ar" ? "󰅁" : "󰅂"
+                                            iconText: root.rightToLeft ? "󰅁" : "󰅂"
                                             tooltipText: Model.text("next", root.language)
                                             foreground: root.accentColor
                                             hoverColor: root.accentColor
@@ -602,8 +601,7 @@ Panel {
                                 Rectangle {
                                     width: Style.space(2)
                                     height: parent.height
-                                    anchors.left: root.language === "ar" ? undefined : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : undefined
+                                    x: root.rightToLeft ? parent.width - width : 0
                                     radius: width / 2
                                     color: Util.alpha(root.accentColor, 0.72)
                                 }
@@ -612,8 +610,8 @@ Panel {
                                     id: translationText
 
                                     anchors.fill: parent
-                                    anchors.leftMargin: root.language === "ar" ? Style.space(6) : Style.space(14)
-                                    anchors.rightMargin: root.language === "ar" ? Style.space(14) : Style.space(6)
+                                    anchors.leftMargin: root.rightToLeft ? Style.space(6) : Style.space(14)
+                                    anchors.rightMargin: root.rightToLeft ? Style.space(14) : Style.space(6)
                                     anchors.topMargin: Style.space(7)
                                     anchors.bottomMargin: Style.space(7)
                                     text: root.currentEntry ? root.currentEntry.translation : ""
@@ -661,17 +659,17 @@ Panel {
                                     height: Style.space(42)
 
                                     Text {
-                                        anchors.left: root.language === "ar" ? detailsChevron.right : parent.left
-                                        anchors.right: root.language === "ar" ? parent.right : detailsChevron.left
-                                        anchors.leftMargin: root.language === "ar" ? Style.space(10) : Style.space(14)
-                                        anchors.rightMargin: root.language === "ar" ? Style.space(14) : Style.space(10)
+                                        anchors.left: root.rightToLeft ? detailsChevron.right : parent.left
+                                        anchors.right: root.rightToLeft ? parent.right : detailsChevron.left
+                                        anchors.leftMargin: root.rightToLeft ? Style.space(10) : Style.space(14)
+                                        anchors.rightMargin: root.rightToLeft ? Style.space(14) : Style.space(10)
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: Model.text(Model.isPersonalEntry(root.currentEntry) ? "notes" : "details", root.language)
                                         color: root.showDetails ? root.contentForeground : root.mutedForeground
                                         font.family: root.interfaceFont
                                         font.pixelSize: Style.font.body
                                         font.bold: root.showDetails
-                                        horizontalAlignment: root.language === "ar" ? Text.AlignRight : Text.AlignLeft
+                                        horizontalAlignment: root.rightToLeft ? Text.AlignRight : Text.AlignLeft
                                         elide: Text.ElideRight
                                     }
 
@@ -679,8 +677,7 @@ Panel {
                                         id: detailsChevron
 
                                         width: Style.space(34)
-                                        anchors.left: root.language === "ar" ? parent.left : undefined
-                                        anchors.right: root.language === "ar" ? undefined : parent.right
+                                        x: root.rightToLeft ? 0 : parent.width - width
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: root.showDetails ? "⌃" : "⌄"
                                         color: root.accentColor
@@ -716,10 +713,9 @@ Panel {
                                     anchors.bottom: parent.bottom
                                     anchors.topMargin: Style.space(12)
                                     anchors.bottomMargin: Style.space(12)
-                                    anchors.left: root.language === "ar" ? undefined : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : undefined
-                                    anchors.leftMargin: root.language === "ar" ? 0 : Style.space(7)
-                                    anchors.rightMargin: root.language === "ar" ? Style.space(7) : 0
+                                    x: root.rightToLeft
+                                        ? parent.width - width - Style.space(7)
+                                        : Style.space(7)
                                     radius: width / 2
                                     color: Util.alpha(root.accentColor, 0.72)
                                 }
@@ -743,10 +739,10 @@ Panel {
                                         badge: root.currentEntry && !Model.isPersonalEntry(root.currentEntry) ? root.currentEntry.gradeAr : ""
                                         foreground: Util.alpha(root.contentForeground, 0.9)
                                         accent: root.accentColor
-                                        fontFamily: root.language === "ar" || !root.currentEntry || !root.currentEntry.sourceEn ? root.arabicFont : root.contentFont
+                                        fontFamily: root.rightToLeft || !root.currentEntry || !root.currentEntry.sourceEn ? root.arabicFont : root.contentFont
                                         labelFontFamily: root.interfaceFont
                                         badgeFontFamily: root.arabicFont
-                                        rightToLeft: root.language === "ar" || !root.currentEntry || !root.currentEntry.sourceEn
+                                        rightToLeft: root.rightToLeft || !root.currentEntry || !root.currentEntry.sourceEn
                                         textScale: root.textScale
                                     }
 
@@ -757,10 +753,10 @@ Panel {
                                         value: root.currentEntry ? (root.language === "en" && root.currentEntry.virtueEn ? root.currentEntry.virtueEn : root.currentEntry.virtueAr) : ""
                                         foreground: Util.alpha(root.contentForeground, 0.9)
                                         accent: root.accentColor
-                                        fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
+                                        fontFamily: root.rightToLeft ? root.arabicFont : root.contentFont
                                         labelFontFamily: root.interfaceFont
                                         badgeFontFamily: root.arabicFont
-                                        rightToLeft: root.language === "ar" || !root.currentEntry || !root.currentEntry.virtueEn
+                                        rightToLeft: root.rightToLeft || !root.currentEntry || !root.currentEntry.virtueEn
                                         showDivider: true
                                         textScale: root.textScale
                                     }
@@ -789,7 +785,7 @@ Panel {
                             width: parent.width
                             height: Style.space(40)
                             spacing: Style.space(8)
-                            layoutDirection: root.language === "ar" ? Qt.RightToLeft : Qt.LeftToRight
+                            layoutDirection: root.rightToLeft ? Qt.RightToLeft : Qt.LeftToRight
 
                             TextField {
                                 id: searchField
@@ -894,8 +890,7 @@ Panel {
                             height: Style.space(18)
 
                             Text {
-                                anchors.left: root.language === "ar" ? undefined : parent.left
-                                anchors.right: root.language === "ar" ? parent.right : undefined
+                                x: root.rightToLeft ? parent.width - width : 0
                                 text: Model.localizeNumber(root.libraryEntries.length, root.language, root.numerals) + " / " + Model.localizeNumber(root.libraryPool.length, root.language, root.numerals)
                                 color: root.mutedForeground
                                 font.family: root.interfaceFont
@@ -904,8 +899,7 @@ Panel {
 
                             Text {
                                 visible: root.libraryNotice !== ""
-                                anchors.left: root.language === "ar" ? parent.left : undefined
-                                anchors.right: root.language === "ar" ? undefined : parent.right
+                                x: root.rightToLeft ? 0 : parent.width - width
                                 text: root.libraryNotice
                                 color: root.accentColor
                                 font.family: root.interfaceFont
@@ -963,8 +957,7 @@ Panel {
                                     visible: resultRow.index === libraryList.currentIndex || rowHover.hovered
                                     width: Style.space(2)
                                     height: parent.height - Style.space(18)
-                                    anchors.left: root.language === "ar" ? undefined : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : undefined
+                                    x: root.rightToLeft ? parent.width - width : 0
                                     anchors.verticalCenter: parent.verticalCenter
                                     radius: width / 2
                                     color: Util.alpha(root.accentColor, resultRow.index === libraryList.currentIndex ? 0.82 : 0.38)
@@ -973,8 +966,8 @@ Panel {
                                 Column {
                                     id: resultContent
 
-                                    anchors.left: root.language === "ar" ? resultMeta.right : parent.left
-                                    anchors.right: root.language === "ar" ? parent.right : resultMeta.left
+                                    anchors.left: root.rightToLeft ? resultMeta.right : parent.left
+                                    anchors.right: root.rightToLeft ? parent.right : resultMeta.left
                                     anchors.verticalCenter: parent.verticalCenter
                                     anchors.leftMargin: Style.space(12)
                                     anchors.rightMargin: Style.space(12)
@@ -1011,11 +1004,10 @@ Panel {
                                     id: resultMeta
 
                                     width: Style.space(58)
-                                    anchors.left: root.language === "ar" ? parent.left : undefined
-                                    anchors.right: root.language === "ar" ? undefined : parent.right
+                                    x: root.rightToLeft
+                                        ? Style.space(10)
+                                        : parent.width - width - Style.space(10)
                                     anchors.verticalCenter: parent.verticalCenter
-                                    anchors.leftMargin: root.language === "ar" ? Style.space(10) : 0
-                                    anchors.rightMargin: root.language === "ar" ? 0 : Style.space(10)
                                     spacing: Style.space(3)
 
                                     Text {
@@ -1029,7 +1021,7 @@ Panel {
 
                                     Text {
                                         width: parent.width
-                                        text: root.language === "ar" ? Model.localizeNumber(resultRow.modelData.repeatCount, root.language, root.numerals) + "×" : "×" + Model.localizeNumber(resultRow.modelData.repeatCount, root.language, root.numerals)
+                                        text: root.rightToLeft ? Model.localizeNumber(resultRow.modelData.repeatCount, root.language, root.numerals) + "×" : "×" + Model.localizeNumber(resultRow.modelData.repeatCount, root.language, root.numerals)
                                         color: root.mutedForeground
                                         font.family: root.interfaceFont
                                         font.pixelSize: Style.font.bodySmall
@@ -1087,7 +1079,7 @@ Panel {
                         fontFamily: root.interfaceFont
                         foreground: root.contentForeground
                         accent: root.accentColor
-                        rightToLeft: root.language === "ar"
+                        rightToLeft: root.rightToLeft
                         numberFormatter: function(value) {
                             return Model.localizeNumber(value, root.language, root.numerals);
                         }

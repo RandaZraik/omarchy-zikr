@@ -50,8 +50,7 @@ Column {
         Text {
             id: gradeBadge
             visible: root.badge !== ""
-            anchors.left: root.rightToLeft ? parent.left : undefined
-            anchors.right: root.rightToLeft ? undefined : parent.right
+            x: root.rightToLeft ? 0 : parent.width - width
             anchors.verticalCenter: parent.verticalCenter
             text: root.badge
             color: root.accent
