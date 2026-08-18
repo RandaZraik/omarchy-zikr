@@ -59,7 +59,7 @@ Change every option from Settings in the popup, Omarchy's bar editor, or
 |---|---|---|
 | `language` | `Auto`, `English`, `العربية` | `العربية` |
 | `numerals` | `Native`, `Latin` | `Native` |
-| `collection` | `Automatic`, `General`, `Morning`, `Evening`, `After prayer`, `Sleep`, `Quranic`, `Prophetic`, `Full rotation`, `Favorites`, `Personal` | `Automatic` |
+| `collection` | `Favorites`, `Personal`, `Automatic`, `All`, `Morning`, `Evening`, `After prayer`, `Sleep`, `Quranic`, `Prophetic` | `Automatic` |
 | `order` | `Sequential`, `Shuffle` | `Shuffle` |
 | `barFormat` | `Arabic`, `Translation`, `Both`, `Chapter`, `Compact`; English text appears only in English mode | `Arabic` |
 | `maxCharacters` | Bar text width, 12–160 characters | 72 |

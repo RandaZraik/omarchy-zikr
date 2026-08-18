@@ -177,7 +177,7 @@ BarWidget {
             panelLoader.item.openPersonalEditor(null);
             return;
         }
-        panelLoader.item.libraryFilter = collection === "Favorites" ? "favorites" : "all";
+        panelLoader.item.libraryFilter = collection === "Favorites" ? "Favorites" : "All";
         panelLoader.item.openLibrary();
     }
 

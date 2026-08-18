@@ -12,7 +12,7 @@ Panel {
     readonly property var barIdentity: hostWidget || root
     readonly property var settingDefaults: hostWidget ? hostWidget.settingDefaults : Model.settingsDefaults()
     property string mode: "reader"
-    property string libraryFilter: "all"
+    property string libraryFilter: "All"
     readonly property bool configuredShowDetails: Model.booleanValue(
         setting("showSource", settingDefaults.showSource), settingDefaults.showSource)
     property bool showDetails: configuredShowDetails
@@ -135,7 +135,7 @@ Panel {
 
     function openPersonalEditor(entry) {
         if (!entry && !Model.canAddPersonalEntry(state)) {
-            libraryFilter = "personal";
+            libraryFilter = "Personal";
             openLibrary();
             showLibraryNotice(Model.text("personalLimit", language));
             return;
@@ -162,7 +162,7 @@ Panel {
     function deletePersonalEntry(id) {
         if (hostWidget)
             hostWidget.deletePersonalEntry(id);
-        libraryFilter = "personal";
+        libraryFilter = "Personal";
         openLibrary();
     }
 
@@ -187,7 +187,7 @@ Panel {
             showLibraryNotice(Model.text(result.error === "limit" ? "personalLimit" : "invalidBackup", language));
             return;
         }
-        libraryFilter = "personal";
+        libraryFilter = "Personal";
         showLibraryNotice(Model.text("backupImported", language) + " · "
             + Model.localizeNumber(result.count, language, numerals));
     }
@@ -932,9 +932,9 @@ Panel {
                             Text {
                                 visible: root.libraryEntries.length === 0
                                 anchors.centerIn: parent
-                                text: root.libraryFilter === "favorites" && searchField.text === ""
+                                text: root.libraryFilter === "Favorites" && searchField.text === ""
                                     ? Model.text("noFavorites", root.language)
-                                    : (root.libraryFilter === "personal" && searchField.text === ""
+                                    : (root.libraryFilter === "Personal" && searchField.text === ""
                                         ? Model.text("noPersonal", root.language) : Model.text("noResults", root.language))
                                 color: root.mutedForeground
                                 font.family: root.interfaceFont
