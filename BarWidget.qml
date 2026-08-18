@@ -208,6 +208,10 @@ BarWidget {
         }
         for (var key in values)
             entry[key] = values[key];
+        var effectiveLanguage = Model.normalizeLanguage(entry.language, Qt.locale().name);
+        if (effectiveLanguage !== "en"
+                && (entry.barFormat === "Translation" || entry.barFormat === "Both"))
+            entry.barFormat = "Arabic";
         root.settings = entry;
         if (root.bar && root.bar.shell && typeof root.bar.shell.updateEntryInline === "function")
             root.bar.shell.updateEntryInline(root.moduleName, entry);

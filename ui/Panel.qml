@@ -363,11 +363,52 @@ Panel {
                         iconText: root.state.paused ? "▶" : "Ⅱ"
                         tooltipText: Model.text(root.state.paused ? "resume" : "pause", root.language)
                         selected: root.state.paused === true
+                        bordered: true
                         foreground: root.contentForeground
                         fontFamily: root.interfaceFont
                         horizontalPadding: 0
                         verticalPadding: 0
                         onClicked: root.togglePaused()
+                    }
+
+                    Row {
+                        visible: root.mode === "settings"
+                        height: Style.space(36)
+                        spacing: Style.space(6)
+                        layoutDirection: root.language === "ar" ? Qt.RightToLeft : Qt.LeftToRight
+                        x: root.language === "ar" ? 0 : parent.width - width
+                        anchors.verticalCenter: parent.verticalCenter
+
+                        Button {
+                            height: parent.height
+                            text: Model.text("reset", root.language)
+                            foreground: root.contentForeground
+                            fontFamily: root.interfaceFont
+                            bordered: true
+                            focusable: true
+                            enabled: settingsPane.dirty
+                            opacity: enabled ? 1 : 0.42
+                            horizontalPadding: Style.space(10)
+                            verticalPadding: Style.space(5)
+                            onClicked: settingsPane.reset()
+                        }
+
+                        Button {
+                            height: parent.height
+                            text: Model.text("apply", root.language)
+                            iconText: "󰄬"
+                            foreground: root.contentForeground
+                            accent: root.accentColor
+                            fontFamily: root.interfaceFont
+                            selected: settingsPane.dirty
+                            bordered: true
+                            focusable: true
+                            enabled: settingsPane.dirty
+                            opacity: enabled ? 1 : 0.42
+                            horizontalPadding: Style.space(12)
+                            verticalPadding: Style.space(5)
+                            onClicked: settingsPane.apply()
+                        }
                     }
 
                 }
@@ -1043,9 +1084,6 @@ Panel {
                         settings: root.settings
                         defaults: Model.settingsDefaults()
                         fields: Model.settingsFields(root.language)
-                        title: Model.text("settings", root.language)
-                        applyLabel: Model.text("apply", root.language)
-                        resetLabel: Model.text("reset", root.language)
                         fontFamily: root.interfaceFont
                         foreground: root.contentForeground
                         accent: root.accentColor
