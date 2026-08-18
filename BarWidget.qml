@@ -1,8 +1,9 @@
-import "Model.js" as Model
+import "lib/Model.js" as Model
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import "Session.js" as Session
+import "lib/Session.js" as Session
+import "state" as State
 import qs.Commons
 import qs.Ui
 
@@ -37,11 +38,19 @@ BarWidget {
     readonly property string contextText: showContext && barFormat !== "Chapter" && barFormat !== "Compact" ? Model.contextLabel(currentEntry, language) : ""
     readonly property string counterText: currentEntry ? Model.progressText(currentCount, currentEntry.repeatCount, language, numerals) : ""
     readonly property string counterSuffix: showCounter && currentEntry && currentEntry.repeatCount > 1 ? counterText : ""
-    readonly property string horizontalText: Model.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
-    readonly property string verticalText: currentEntry ? (language === "ar" ? "ذِكر" : "Zikr") + (showCounter && currentEntry.repeatCount > 1 ? "\n" + counterText : "") : "—"
+    readonly property string emptyCollectionText: collection === "Personal"
+        ? Model.text("addPersonal", language)
+        : Model.text(collection === "Favorites" ? "noFavorites" : "noResults", language)
+    readonly property string horizontalText: currentEntry
+        ? Model.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
+        : Model.composeBarText(emptyCollectionText, "", "", maxCharacters)
+    readonly property string verticalText: currentEntry
+        ? (language === "ar" ? "ذِكر" : "Zikr")
+            + (showCounter && currentEntry.repeatCount > 1 ? "\n" + counterText : "")
+        : "+"
     readonly property string contentFont: configuredFont !== "" ? configuredFont : (bar ? bar.fontFamily : Style.font.family)
     readonly property string arabicFont: configuredArabicFont !== "" ? configuredArabicFont : "Noto Naskh Arabic"
-    readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Model.containsArabic(baseText + contextText) ? "Noto Sans Arabic" : contentFont)
+    readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Model.containsArabic(horizontalText) ? "Noto Sans Arabic" : contentFont)
 
     function commit(nextState) {
         var latest = stateStore.latestState();
@@ -98,8 +107,49 @@ BarWidget {
         if (language === "en" && currentEntry.translation)
             value += "\n\n" + currentEntry.translation;
 
-        value += "\n\n" + (language === "en" && currentEntry.sourceEn ? currentEntry.sourceEn : currentEntry.sourceAr);
+        var source = language === "en" && currentEntry.sourceEn ? currentEntry.sourceEn : currentEntry.sourceAr;
+        if (source)
+            value += "\n\n" + source;
         Quickshell.clipboardText = value;
+    }
+
+    function savePersonalEntry(id, values) {
+        var latest = stateStore.latestState();
+        var nextState = Model.savePersonalEntryState(latest, id, values, new Date());
+        if (nextState === latest)
+            return "";
+
+        var requested = Model.entryById(id, nextState);
+        var savedId = Model.isPersonalEntry(requested)
+            ? requested.id : nextState.personalEntries[nextState.personalEntries.length - 1].id;
+        commit(nextState);
+        return savedId;
+    }
+
+    function deletePersonalEntry(id) {
+        var latest = stateStore.latestState();
+        var nextState = Model.deletePersonalEntryState(latest, id, new Date());
+        if (nextState === latest)
+            return false;
+
+        nextState = Model.ensureCurrent(nextState, collection, order, new Date());
+        commit(nextState);
+        return true;
+    }
+
+    function copyPersonalBackup() {
+        Quickshell.clipboardText = Model.personalBackupText(stateStore.latestState());
+        return stateStore.latestState().personalEntries.length;
+    }
+
+    function importPersonalBackup(raw) {
+        var result = Model.importPersonalBackupState(stateStore.latestState(), raw, new Date());
+        if (!result.ok)
+            return result;
+
+        result.state = Model.ensureCurrent(result.state, collection, order, new Date());
+        commit(result.state);
+        return result;
     }
 
     function open() {
@@ -112,6 +162,23 @@ BarWidget {
         if (panelLoader.item)
             panelLoader.item.openLibrary();
 
+    }
+
+    function openPersonal() {
+        if (panelLoader.item)
+            panelLoader.item.openPersonalEditor(null);
+
+    }
+
+    function openEmptyCollection() {
+        if (!panelLoader.item)
+            return;
+        if (collection === "Personal") {
+            panelLoader.item.openPersonalEditor(null);
+            return;
+        }
+        panelLoader.item.libraryFilter = collection === "Favorites" ? "favorites" : "all";
+        panelLoader.item.openLibrary();
     }
 
     function close() {
@@ -190,7 +257,7 @@ BarWidget {
     }
     Component.onDestruction: Session.setPanelOpen(root, false)
 
-    StateStore {
+    State.StateStore {
         id: stateStore
     }
 
@@ -230,7 +297,7 @@ BarWidget {
         id: panelLoader
 
         active: true
-        source: Qt.resolvedUrl("Panel.qml")
+        source: Qt.resolvedUrl("ui/Panel.qml")
         visible: false
         onLoaded: {
             root.injectPanel();
@@ -253,6 +320,10 @@ BarWidget {
 
         function library() {
             root.openLibrary();
+        }
+
+        function personal() {
+            root.openPersonal();
         }
 
         function hide() {
@@ -301,18 +372,22 @@ BarWidget {
         bar: root.bar
         text: root.vertical ? "" : root.horizontalText
         labelVisible: !root.vertical
-        hasVisualContent: root.currentEntry !== null
+        hasVisualContent: true
         fixedHeight: root.vertical ? Style.bar.iconSlot * (root.showCounter && root.currentEntry && root.currentEntry.repeatCount > 1 ? 2 : 1) : -1
         horizontalMargin: 8.75
         verticalPadding: 8.75
         fontFamily: root.barTextFont
         dimmed: root.paused
-        tooltipText: Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals)
+        tooltipText: root.currentEntry
+            ? Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals)
+            : root.emptyCollectionText
         onPressed: function(buttonCode) {
             if (buttonCode === Qt.RightButton)
                 root.next();
             else if (buttonCode === Qt.MiddleButton)
                 root.togglePaused();
+            else if (!root.currentEntry)
+                root.openEmptyCollection();
             else
                 root.togglePanel();
         }

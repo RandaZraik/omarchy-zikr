@@ -57,7 +57,7 @@
         "type": "enum",
         "label": "Bar collection",
         "description": "Automatic chooses morning, evening, or general adhkar by local time.",
-        "options": ["Automatic", "General", "Morning", "Evening", "After prayer", "Sleep", "Quranic", "Prophetic", "Full rotation", "Favorites"],
+        "options": ["Automatic", "General", "Morning", "Evening", "After prayer", "Sleep", "Quranic", "Prophetic", "Full rotation", "Favorites", "Personal"],
         "defaultValue": "Automatic"
       },
       {

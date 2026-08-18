@@ -1,4 +1,4 @@
-import "Model.js" as Model
+import "../lib/Model.js" as Model
 import QtQuick
 import Quickshell
 import qs.Commons
@@ -17,6 +17,7 @@ Panel {
         setting("showSource", settingDefaults.showSource), settingDefaults.showSource)
     property bool showDetails: configuredShowDetails
     property bool copied: false
+    property string libraryNotice: ""
     readonly property var state: hostWidget ? hostWidget.state : Model.defaultState(new Date())
     readonly property var currentEntry: hostWidget ? hostWidget.currentEntry : null
     readonly property string currentEntryId: currentEntry ? currentEntry.id : ""
@@ -40,7 +41,7 @@ Panel {
     readonly property bool currentComplete: Model.isCompleted(state, currentEntry)
     readonly property bool favorite: currentEntry ? Model.isFavorite(state, currentEntry.id) : false
     readonly property var libraryFilterOptions: Model.libraryFilterOptions(language)
-    readonly property var libraryPool: mode === "library" ? Model.libraryPool(libraryFilter, state.favorites) : []
+    readonly property var libraryPool: mode === "library" ? Model.libraryPool(libraryFilter, state) : []
     readonly property var libraryEntries: mode === "library" ? Model.searchLibraryEntries(searchField.text, libraryPool) : []
     readonly property bool blockedByControl: searchField.activeFocus || collectionPicker.popupOpen
         || libraryFilterPicker.popupOpen
@@ -114,6 +115,13 @@ Panel {
         });
     }
 
+    function resetLibrarySelection() {
+        if (mode !== "library")
+            return;
+        libraryList.currentIndex = libraryEntries.length > 0 ? 0 : -1;
+        libraryList.positionViewAtBeginning();
+    }
+
     function openSettings() {
         if (mode === "settings")
             return;
@@ -123,6 +131,65 @@ Panel {
         Qt.callLater(function() {
             settingsPane.focusFirst();
         });
+    }
+
+    function openPersonalEditor(entry) {
+        if (!entry && !Model.canAddPersonalEntry(state)) {
+            libraryFilter = "personal";
+            openLibrary();
+            showLibraryNotice(Model.text("personalLimit", language));
+            return;
+        }
+        mode = "personal";
+        searchField.text = "";
+        personalPane.load(entry || null);
+        if (!opened)
+            root.controller.show();
+    }
+
+    function savePersonalEntry(id, values) {
+        if (!hostWidget)
+            return;
+        var savedId = hostWidget.savePersonalEntry(id, values);
+        if (savedId === "") {
+            showLibraryNotice(Model.text("personalLimit", language));
+            return;
+        }
+        hostWidget.selectEntry(savedId);
+        activateReader();
+    }
+
+    function deletePersonalEntry(id) {
+        if (hostWidget)
+            hostWidget.deletePersonalEntry(id);
+        libraryFilter = "personal";
+        openLibrary();
+    }
+
+    function showLibraryNotice(value) {
+        libraryNotice = value;
+        libraryNoticeTimer.restart();
+    }
+
+    function copyPersonalBackup() {
+        if (!hostWidget)
+            return;
+        var count = hostWidget.copyPersonalBackup();
+        showLibraryNotice(Model.text("backupCopied", language) + " · "
+            + Model.localizeNumber(count, language, numerals));
+    }
+
+    function importPersonalBackup() {
+        if (!hostWidget)
+            return;
+        var result = hostWidget.importPersonalBackup(Quickshell.clipboardText);
+        if (!result.ok) {
+            showLibraryNotice(Model.text(result.error === "limit" ? "personalLimit" : "invalidBackup", language));
+            return;
+        }
+        libraryFilter = "personal";
+        showLibraryNotice(Model.text("backupImported", language) + " · "
+            + Model.localizeNumber(result.count, language, numerals));
     }
 
     function open() {
@@ -157,6 +224,13 @@ Panel {
         onTriggered: root.copied = false
     }
 
+    Timer {
+        id: libraryNoticeTimer
+
+        interval: 2600
+        onTriggered: root.libraryNotice = ""
+    }
+
     KeyboardPanel {
         id: panel
 
@@ -173,13 +247,16 @@ Panel {
             id: keyCatcher
 
             anchors.fill: parent
-            blocked: root.mode === "settings" || root.blockedByControl
+            blocked: root.mode === "settings" || root.mode === "personal" || root.blockedByControl
             onMoveRequested: function(dx, dy) {
                 if (root.mode === "library") {
-                    if (dy > 0)
+                    if (root.libraryEntries.length === 0) {
+                        libraryList.currentIndex = -1;
+                    } else if (dy > 0) {
                         libraryList.currentIndex = Math.min(root.libraryEntries.length - 1, libraryList.currentIndex + 1);
-                    else if (dy < 0)
+                    } else if (dy < 0) {
                         libraryList.currentIndex = Math.max(0, libraryList.currentIndex - 1);
+                    }
                     return ;
                 }
                 if (dx > 0)
@@ -190,7 +267,8 @@ Panel {
                     root.count();
             }
             onActivateRequested: {
-                if (root.mode === "library" && libraryList.currentIndex >= 0)
+                if (root.mode === "library" && libraryList.currentIndex >= 0
+                        && libraryList.currentIndex < root.libraryEntries.length)
                     root.selectEntry(root.libraryEntries[libraryList.currentIndex]);
                 else
                     root.count();
@@ -254,7 +332,7 @@ Panel {
                         Button {
                             height: parent.height
                             text: Model.text("library", root.language)
-                            selected: root.mode === "library"
+                            selected: root.mode === "library" || root.mode === "personal"
                             foreground: root.contentForeground
                             fontFamily: root.interfaceFont
                             horizontalPadding: Style.space(12)
@@ -279,7 +357,7 @@ Panel {
                     Row {
                         id: readerControls
 
-                        visible: root.mode !== "settings"
+                        visible: root.mode === "reader" || root.mode === "library"
                         height: Style.space(36)
                         spacing: Style.space(8)
                         layoutDirection: root.language === "ar" ? Qt.LeftToRight : Qt.RightToLeft
@@ -437,6 +515,18 @@ Panel {
                                             onClicked: root.copyCurrent()
                                         }
 
+                                        PanelActionButton {
+                                            visible: Model.isPersonalEntry(root.currentEntry)
+                                            size: visible ? Style.space(34) : 0
+                                            iconText: "󰏫"
+                                            tooltipText: Model.text("editPersonal", root.language)
+                                            foreground: root.contentForeground
+                                            hoverColor: root.accentColor
+                                            fontFamily: root.contentFont
+                                            fontSize: Style.font.icon
+                                            onClicked: root.openPersonalEditor(root.currentEntry)
+                                        }
+
                                         Button {
                                             width: Style.space(78)
                                             height: Style.space(34)
@@ -541,7 +631,8 @@ Panel {
                             BorderSurface {
                                 id: detailsCard
 
-                                visible: root.currentEntry !== null
+                                visible: root.currentEntry !== null && (!Model.isPersonalEntry(root.currentEntry)
+                                    || root.currentEntry.personalNotes !== "")
                                 width: parent.width
                                 height: visible ? detailsHeader.height + (root.showDetails ? detailContent.implicitHeight + Style.space(28) : 0) : 0
                                 radius: Style.cornerRadius
@@ -568,7 +659,7 @@ Panel {
                                         anchors.leftMargin: root.language === "ar" ? Style.space(10) : Style.space(14)
                                         anchors.rightMargin: root.language === "ar" ? Style.space(14) : Style.space(10)
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: Model.text("details", root.language)
+                                        text: Model.text(Model.isPersonalEntry(root.currentEntry) ? "notes" : "details", root.language)
                                         color: root.showDetails ? root.contentForeground : root.mutedForeground
                                         font.family: root.interfaceFont
                                         font.pixelSize: Style.font.body
@@ -640,9 +731,9 @@ Panel {
 
                                     DetailBlock {
                                         width: parent.width
-                                        label: Model.text("source", root.language)
+                                        label: Model.text(Model.isPersonalEntry(root.currentEntry) ? "notes" : "source", root.language)
                                         value: root.currentEntry ? (root.language === "en" && root.currentEntry.sourceEn ? root.currentEntry.sourceEn : root.currentEntry.sourceAr) : ""
-                                        badge: root.currentEntry ? root.currentEntry.gradeAr : ""
+                                        badge: root.currentEntry && !Model.isPersonalEntry(root.currentEntry) ? root.currentEntry.gradeAr : ""
                                         foreground: Util.alpha(root.contentForeground, 0.9)
                                         accent: root.accentColor
                                         fontFamily: root.language === "ar" || !root.currentEntry || !root.currentEntry.sourceEn ? root.arabicFont : root.contentFont
@@ -695,8 +786,11 @@ Panel {
 
                             TextField {
                                 id: searchField
+                                objectName: "librarySearchField"
 
-                                width: parent.width - libraryFilterPicker.width - parent.spacing
+                                width: parent.width - libraryFilterPicker.width
+                                    - addPersonalButton.width - exportPersonalButton.width
+                                    - importPersonalButton.width - parent.spacing * 4
                                 height: searchControls.height
                                 anchors.verticalCenter: parent.verticalCenter
                                 placeholderText: Model.searchPlaceholder(root.language, root.numerals, root.libraryPool.length)
@@ -708,8 +802,11 @@ Panel {
                                 }
                                 Keys.onDownPressed: {
                                     libraryList.forceActiveFocus();
-                                    libraryList.currentIndex = Math.max(0, libraryList.currentIndex);
+                                    libraryList.currentIndex = root.libraryEntries.length > 0
+                                        ? Math.max(0, Math.min(root.libraryEntries.length - 1,
+                                            libraryList.currentIndex)) : -1;
                                 }
+                                onTextChanged: Qt.callLater(root.resetLibrarySelection)
                                 onAccepted: {
                                     if (root.libraryEntries.length > 0)
                                         root.selectEntry(root.libraryEntries[0]);
@@ -736,18 +833,82 @@ Panel {
                                 }
                             }
 
+                            PanelActionButton {
+                                id: addPersonalButton
+
+                                size: searchControls.height
+                                iconText: "+"
+                                tooltipText: Model.text("addPersonal", root.language)
+                                foreground: root.contentForeground
+                                hoverColor: root.accentColor
+                                fontFamily: root.contentFont
+                                fontSize: Style.font.subtitle
+                                focusable: true
+                                bordered: true
+                                enabled: Model.canAddPersonalEntry(root.state)
+                                onClicked: root.openPersonalEditor(null)
+                            }
+
+                            PanelActionButton {
+                                id: exportPersonalButton
+
+                                size: searchControls.height
+                                iconText: "↑"
+                                tooltipText: Model.text("exportPersonal", root.language)
+                                foreground: root.contentForeground
+                                hoverColor: root.accentColor
+                                fontFamily: root.contentFont
+                                fontSize: Style.font.subtitle
+                                focusable: true
+                                bordered: true
+                                enabled: root.state.personalEntries.length > 0
+                                onClicked: root.copyPersonalBackup()
+                            }
+
+                            PanelActionButton {
+                                id: importPersonalButton
+
+                                size: searchControls.height
+                                iconText: "↓"
+                                tooltipText: Model.text("importPersonal", root.language)
+                                foreground: root.contentForeground
+                                hoverColor: root.accentColor
+                                fontFamily: root.contentFont
+                                fontSize: Style.font.subtitle
+                                focusable: true
+                                bordered: true
+                                onClicked: root.importPersonalBackup()
+                            }
+
                         }
 
-                        Text {
+                        Item {
                             width: parent.width
-                            text: Model.localizeNumber(root.libraryEntries.length, root.language, root.numerals) + " / " + Model.localizeNumber(root.libraryPool.length, root.language, root.numerals)
-                            color: root.mutedForeground
-                            font.family: root.interfaceFont
-                            font.pixelSize: Style.font.bodySmall
+                            height: Style.space(18)
+
+                            Text {
+                                anchors.left: root.language === "ar" ? undefined : parent.left
+                                anchors.right: root.language === "ar" ? parent.right : undefined
+                                text: Model.localizeNumber(root.libraryEntries.length, root.language, root.numerals) + " / " + Model.localizeNumber(root.libraryPool.length, root.language, root.numerals)
+                                color: root.mutedForeground
+                                font.family: root.interfaceFont
+                                font.pixelSize: Style.font.bodySmall
+                            }
+
+                            Text {
+                                visible: root.libraryNotice !== ""
+                                anchors.left: root.language === "ar" ? parent.left : undefined
+                                anchors.right: root.language === "ar" ? undefined : parent.right
+                                text: root.libraryNotice
+                                color: root.accentColor
+                                font.family: root.interfaceFont
+                                font.pixelSize: Style.font.bodySmall
+                            }
                         }
 
                         ListView {
                             id: libraryList
+                            objectName: "libraryResultList"
 
                             width: parent.width
                             height: parent.height - searchControls.height - Style.space(38)
@@ -757,12 +918,12 @@ Panel {
                             boundsBehavior: Flickable.StopAtBounds
                             currentIndex: root.libraryEntries.length > 0 ? 0 : -1
                             Keys.onReturnPressed: {
-                                if (currentIndex >= 0)
+                                if (currentIndex >= 0 && currentIndex < root.libraryEntries.length)
                                     root.selectEntry(root.libraryEntries[currentIndex]);
 
                             }
                             Keys.onEnterPressed: {
-                                if (currentIndex >= 0)
+                                if (currentIndex >= 0 && currentIndex < root.libraryEntries.length)
                                     root.selectEntry(root.libraryEntries[currentIndex]);
 
                             }
@@ -771,7 +932,10 @@ Panel {
                             Text {
                                 visible: root.libraryEntries.length === 0
                                 anchors.centerIn: parent
-                                text: root.libraryFilter === "favorites" && searchField.text === "" ? Model.text("noFavorites", root.language) : Model.text("noResults", root.language)
+                                text: root.libraryFilter === "favorites" && searchField.text === ""
+                                    ? Model.text("noFavorites", root.language)
+                                    : (root.libraryFilter === "personal" && searchField.text === ""
+                                        ? Model.text("noPersonal", root.language) : Model.text("noResults", root.language))
                                 color: root.mutedForeground
                                 font.family: root.interfaceFont
                                 font.pixelSize: Style.font.subtitle
@@ -886,6 +1050,22 @@ Panel {
 
                         }
 
+                    }
+
+                    PersonalEntryPane {
+                        id: personalPane
+
+                        visible: root.mode === "personal"
+                        anchors.fill: parent
+                        language: root.language
+                        contentFont: root.contentFont
+                        arabicFont: root.arabicFont
+                        foreground: root.contentForeground
+                        accent: root.accentColor
+                        onSaveRequested: function(id, values) { root.savePersonalEntry(id, values); }
+                        onCancelRequested: root.openLibrary()
+                        onCloseRequested: root.close()
+                        onDeleteRequested: function(id) { root.deletePersonalEntry(id); }
                     }
 
                     SettingsPane {
