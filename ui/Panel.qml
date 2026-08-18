@@ -43,9 +43,7 @@ Panel {
     readonly property var libraryFilterOptions: Model.libraryFilterOptions(language)
     readonly property var libraryPool: mode === "library" ? Model.libraryPool(libraryFilter, state) : []
     readonly property var libraryEntries: mode === "library" ? Model.searchLibraryEntries(searchField.text, libraryPool) : []
-    readonly property bool blockedByControl: searchField.activeFocus || collectionPicker.popupOpen
-        || libraryFilterPicker.popupOpen
-    readonly property var collectionOptions: Model.collectionSettingOptions(language)
+    readonly property bool blockedByControl: searchField.activeFocus || libraryFilterPicker.popupOpen
 
     onConfiguredShowDetailsChanged: showDetails = configuredShowDetails
 
@@ -354,49 +352,22 @@ Panel {
 
                     }
 
-                    Row {
-                        id: readerControls
+                    Button {
+                        id: pauseButton
 
                         visible: root.mode === "reader" || root.mode === "library"
+                        width: Style.space(38)
                         height: Style.space(36)
-                        spacing: Style.space(8)
-                        layoutDirection: root.language === "ar" ? Qt.LeftToRight : Qt.RightToLeft
                         x: root.language === "ar" ? 0 : parent.width - width
                         anchors.verticalCenter: parent.verticalCenter
-
-                        Button {
-                            id: pauseButton
-
-                            width: Style.space(38)
-                            height: parent.height
-                            iconText: root.state.paused ? "▶" : "Ⅱ"
-                            tooltipText: Model.text(root.state.paused ? "resume" : "pause", root.language)
-                            selected: root.state.paused === true
-                            foreground: root.contentForeground
-                            fontFamily: root.interfaceFont
-                            horizontalPadding: 0
-                            verticalPadding: 0
-                            onClicked: root.togglePaused()
-                        }
-
-                        ScrollableDropdown {
-                            id: collectionPicker
-
-                            width: Style.space(185)
-                            height: implicitHeight
-                            y: Math.round((parent.height - height) / 2)
-                            showLabel: false
-                            value: root.collection
-                            options: root.collectionOptions
-                            foreground: root.contentForeground
-                            fontFamily: root.interfaceFont
-                            onChanged: function(value) {
-                                if (root.hostWidget)
-                                    root.hostWidget.persistSettings({ collection: value });
-
-                            }
-                        }
-
+                        iconText: root.state.paused ? "▶" : "Ⅱ"
+                        tooltipText: Model.text(root.state.paused ? "resume" : "pause", root.language)
+                        selected: root.state.paused === true
+                        foreground: root.contentForeground
+                        fontFamily: root.interfaceFont
+                        horizontalPadding: 0
+                        verticalPadding: 0
+                        onClicked: root.togglePaused()
                     }
 
                 }
