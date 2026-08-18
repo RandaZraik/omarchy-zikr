@@ -14,12 +14,12 @@ Left-click the bar text to open the reader. Right-click it for the next zikr.
 
 ## Features
 
-- 423 Arabic adhkar and supplications with Qur'an and Hadith references.
+- 457 Arabic adhkar and supplications with Qur'an and Hadith references.
 - Context-aware morning, evening, after-prayer, sleep, and general rotations.
 - Source references, available grading notes, repetition counts, and chapters.
 - Repetition counter, favorites, and saved progress.
 - Personal adhkar with editing, scheduled rotation, and clipboard backup.
-- Search the full library or browse it by topic, favorites, Quranic, or Prophetic supplications.
+- Search the full library or browse favorites, personal entries, sources, and referenced topics.
 - English translations and transliterations where available.
 - Sequential or no-repeat shuffle order with optional timed rotation.
 - Optional chapter context plus Arabic, translation, bilingual, chapter, and compact bar formats.
@@ -81,11 +81,6 @@ Example:
 omarchy bar set io.github.randazraik.zikr language العربية
 omarchy bar set io.github.randazraik.zikr collection Morning
 ```
-
-## Content
-
-- Qur'an passages are kept verbatim.
-- Hadith entries include source references and available grading notes.
 
 ## Update or remove
 

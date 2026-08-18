@@ -477,12 +477,12 @@ Panel {
                                     anchors.leftMargin: root.rightToLeft ? Style.space(14) : Style.space(10)
                                     anchors.rightMargin: root.rightToLeft ? Style.space(10) : Style.space(14)
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: root.currentEntry ? (root.language === "en" && root.currentEntry.chapterEn ? root.currentEntry.chapterEn : root.currentEntry.chapterAr) : ""
+                                    text: Model.categoryText(root.currentEntry, root.language)
                                     color: root.mutedForeground
                                     font.family: root.interfaceFont
                                     font.pixelSize: Style.font.body
                                     font.bold: true
-                                    horizontalAlignment: root.language === "en" && root.currentEntry && root.currentEntry.chapterEn ? Text.AlignLeft : Text.AlignRight
+                                    horizontalAlignment: root.language === "en" ? Text.AlignLeft : Text.AlignRight
                                     elide: Text.ElideRight
                                 }
 
@@ -990,11 +990,11 @@ Panel {
 
                                     Text {
                                         width: parent.width
-                                        text: root.language === "en" && resultRow.modelData.chapterEn ? resultRow.modelData.chapterEn : resultRow.modelData.chapterAr
+                                        text: Model.categoryText(resultRow.modelData, root.language)
                                         color: root.mutedForeground
                                         font.family: root.interfaceFont
                                         font.pixelSize: Style.font.bodySmall
-                                        horizontalAlignment: root.language === "en" && resultRow.modelData.chapterEn ? Text.AlignLeft : Text.AlignRight
+                                        horizontalAlignment: root.language === "en" ? Text.AlignLeft : Text.AlignRight
                                         elide: Text.ElideRight
                                     }
 
