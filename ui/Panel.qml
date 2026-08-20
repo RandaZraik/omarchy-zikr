@@ -478,6 +478,7 @@ Panel {
                                     anchors.rightMargin: root.rightToLeft ? Style.space(10) : Style.space(14)
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: Model.categoryText(root.currentEntry, root.language)
+                                    textFormat: Text.PlainText
                                     color: root.mutedForeground
                                     font.family: root.interfaceFont
                                     font.pixelSize: Style.font.body
@@ -630,6 +631,7 @@ Panel {
                                 visible: root.showTransliteration && root.currentEntry && root.currentEntry.transliteration !== ""
                                 width: parent.width
                                 text: root.currentEntry ? root.currentEntry.transliteration : ""
+                                textFormat: Text.PlainText
                                 color: root.mutedForeground
                                 font.family: root.contentFont
                                 font.pixelSize: Math.round(Style.font.body * root.textScale)
@@ -976,6 +978,7 @@ Panel {
                                     Text {
                                         width: parent.width
                                         text: resultRow.modelData.arabic
+                                        textFormat: Text.PlainText
                                         color: root.contentForeground
                                         font.family: root.arabicFont
                                         font.pixelSize: Style.font.body
@@ -991,6 +994,7 @@ Panel {
                                     Text {
                                         width: parent.width
                                         text: Model.categoryText(resultRow.modelData, root.language)
+                                        textFormat: Text.PlainText
                                         color: root.mutedForeground
                                         font.family: root.interfaceFont
                                         font.pixelSize: Style.font.bodySmall

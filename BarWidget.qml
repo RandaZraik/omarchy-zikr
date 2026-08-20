@@ -32,7 +32,7 @@ BarWidget {
     readonly property string automaticPeriod: Model.automaticPeriod(now)
     readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
     readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
-    readonly property real openPanelIndicatorWidth: button.labelWidth
+    readonly property real openPanelIndicatorWidth: barLabel.visible ? barLabel.implicitWidth : 0
     readonly property real openPanelIndicatorHeight: Math.max(Style.space(10), Math.round(Style.bar.iconSlot * 0.55))
     readonly property string baseText: Model.barContent(currentEntry, barFormat, language)
     readonly property string contextText: showContext && barFormat !== "Chapter" && barFormat !== "Compact" ? Model.contextLabel(currentEntry, language) : ""
@@ -374,16 +374,19 @@ BarWidget {
 
         anchors.fill: parent
         bar: root.bar
-        text: root.vertical ? "" : root.horizontalText
-        labelVisible: !root.vertical
+        text: ""
+        labelVisible: false
         hasVisualContent: true
+        fixedWidth: root.vertical ? -1 : Math.max(12, barLabel.implicitWidth + button.scaledHorizontalMargin * 2)
         fixedHeight: root.vertical ? Style.bar.iconSlot * (root.showCounter && root.currentEntry && root.currentEntry.repeatCount > 1 ? 2 : 1) : -1
         horizontalMargin: 8.75
         verticalPadding: 8.75
         fontFamily: root.barTextFont
         dimmed: root.paused
         tooltipText: root.currentEntry
-            ? Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals)
+            ? (Model.isPersonalEntry(root.currentEntry)
+                ? Model.text("personalBadge", root.language)
+                : Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals))
             : root.emptyCollectionText
         onPressed: function(buttonCode) {
             if (buttonCode === Qt.RightButton)
@@ -400,6 +403,21 @@ BarWidget {
                 root.previous();
             else if (delta < 0)
                 root.next();
+        }
+
+        Text {
+            id: barLabel
+
+            visible: !root.vertical
+            anchors.centerIn: parent
+            text: root.horizontalText
+            textFormat: Text.PlainText
+            color: button.foreground
+            font.family: root.barTextFont
+            font.pixelSize: button.fontSize
+            renderType: Text.NativeRendering
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
         }
 
         Column {
