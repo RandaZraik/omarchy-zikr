@@ -26,7 +26,7 @@
       "barFormat": "Arabic",
       "maxCharacters": 72,
       "showContext": true,
-      "interval": "1 minute",
+      "interval": "2 minutes",
       "pauseWhileOpen": true,
       "showCounter": true,
       "showTranslation": true,
@@ -96,8 +96,8 @@
         "key": "interval",
         "type": "enum",
         "label": "Automatic advance",
-        "options": ["Manual", "1 minute", "5 minutes", "15 minutes", "30 minutes", "1 hour"],
-        "defaultValue": "1 minute"
+        "options": ["Manual", "1 minute", "2 minutes", "5 minutes", "15 minutes", "30 minutes", "1 hour"],
+        "defaultValue": "2 minutes"
       },
       {
         "key": "pauseWhileOpen",

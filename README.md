@@ -64,7 +64,7 @@ Change every option from Settings in the popup, Omarchy's bar editor, or
 | `barFormat` | `Arabic`, `Translation`, `Both`, `Chapter`, `Compact`; English text appears only in English mode | `Arabic` |
 | `maxCharacters` | Bar text width, 12–160 characters | 72 |
 | `showContext` | Prefix the bar text with its specific chapter: on / off | On |
-| `interval` | `Manual`, `1 minute`, `5 minutes`, `15 minutes`, `30 minutes`, `1 hour` | `1 minute` |
+| `interval` | `Manual`, `1 minute`, `2 minutes`, `5 minutes`, `15 minutes`, `30 minutes`, `1 hour` | `2 minutes` |
 | `pauseWhileOpen` | On / off | On |
 | `showCounter` | On / off | On |
 | `showTranslation` | Show available English in English mode: on / off | On |
