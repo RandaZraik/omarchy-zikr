@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.randazraik.zikr",
   "name": "Zikr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Randa Zraik",
   "license": "GPL-3.0-only",
   "description": "Adhkar and du'a for the Omarchy bar.",
