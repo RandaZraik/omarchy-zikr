@@ -29,6 +29,8 @@ Flickable {
     readonly property color mutedForeground: Util.alpha(foreground, 0.68)
     readonly property real desiredHeight: contentHeight
     readonly property string entryId: entry ? entry.id : ""
+    readonly property string virtueText: !entry ? ""
+        : language === "en" && entry.virtueEn ? entry.virtueEn : entry.virtueAr || ""
 
     signal previousRequested()
     signal nextRequested()
@@ -358,12 +360,10 @@ Flickable {
                 }
 
                 DetailBlock {
-                    visible: root.entry
-                        && (root.entry.virtueAr !== "" || root.entry.virtueEn !== "")
+                    visible: root.virtueText !== ""
                     width: parent.width
                     label: Presentation.text("virtue", root.language)
-                    value: root.entry ? (root.language === "en" && root.entry.virtueEn
-                        ? root.entry.virtueEn : root.entry.virtueAr) : ""
+                    value: root.virtueText
                     foreground: Util.alpha(root.foreground, 0.9)
                     accent: root.accent
                     fontFamily: root.rightToLeft ? root.arabicFont : root.contentFont
