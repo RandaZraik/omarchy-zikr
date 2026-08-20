@@ -144,7 +144,7 @@ var CORPUS = {
         "prophetic-229", "prophetic-230", "prophetic-231", "prophetic-232", "prophetic-233", "prophetic-234", "prophetic-235", "prophetic-236",
         "prophetic-238", "prophetic-240", "prophetic-241", "prophetic-242", "prophetic-243", "prophetic-244", "prophetic-245", "prophetic-246",
         "prophetic-247", "prophetic-248", "prophetic-249", "prophetic-250", "prophetic-251", "prophetic-252", "prophetic-253", "prophetic-254",
-        "prophetic-255", "prophetic-256", "prophetic-257", "prophetic-258", "prophetic-259", "prophetic-260", "prophetic-261", "prophetic-262",
+        "prophetic-255", "prophetic-256", "prophetic-257", "prophetic-258", "prophetic-259", "prophetic-260", "prophetic-261",
         "prophetic-263", "prophetic-264", "prophetic-265", "prophetic-266", "prophetic-267", "prophetic-268", "prophetic-269", "prophetic-270",
         "prophetic-271", "prophetic-272", "prophetic-273", "prophetic-274", "prophetic-275", "prophetic-276", "prophetic-277", "prophetic-278",
         "prophetic-279", "prophetic-280", "prophetic-281", "prophetic-282", "prophetic-283"
@@ -191,7 +191,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "سورة البقرة، الآية: 152",
-      "gradeAr": "قرآن",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -205,7 +205,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "سورة الأحزاب، الآية: 41",
-      "gradeAr": "قرآن",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -213,13 +213,13 @@ var CORPUS = {
       "id": "hisn-004",
       "chapterId": 2,
       "chapterAr": "فَضْلُ الذِّكِر",
-      "arabic": "وَالذَّاكِرِينَ اللَّهَ كَثِيراً وَالذَّاكِرَاتِ أَعَدَّ اللَّهُ لَهُم مَّغْفِرَةً وَأَجْراً عَظِيماً",
+      "arabic": "﴿وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرًا وَٱلذَّٰكِرَٰتِ أَعَدَّ ٱللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا﴾",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "سورة الأحزاب، الآية: 35",
-      "gradeAr": "قرآن",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -233,7 +233,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "سورة الأعراف، الآية: 205",
-      "gradeAr": "قرآن",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -246,7 +246,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 208، برقم 6407، ومسلم، 1/ 539، برقم 779، بلفظ: ((مثل البيت الذي يذكر اللَّه فيه والبيت الذي لا يذكر اللَّه فيه مثل الحي والميت))، 1/539",
+      "sourceAr": "رواه البخاري، برقم 6407، ومسلم، برقم 779.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -260,7 +260,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 459، برقم 3377، وابن ماجه، 2/ 124، برقم 3790، وانظر: صحيح ابن ماجه، 2/ 316، وصحيح الترمذي، 3/ 139",
+      "sourceAr": "رواه الترمذي، برقم 3377، وابن ماجه، برقم 3790، وأحمد، برقم 21702؛ وإسناده صحيح.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -274,7 +274,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 8/ 171، برقم 7405، ومسلم، 4/ 2061، برقم 2675، واللفظ للبخاري",
+      "sourceAr": "رواه البخاري، برقم 7405، ومسلم، برقم 2675.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -288,7 +288,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 458، برقم 3375، وابن ماجه، 2/ 1246،3793، وصححه الألباني في: صحيح الترمذي، 3/139، وصحيح ابن ماجه، 2/317",
+      "sourceAr": "رواه الترمذي، برقم 3375، وابن ماجه، برقم 3793؛ وصححه الألباني.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -302,9 +302,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 3/139، وصحيح ابن ماجه، 2/317",
+      "sourceAr": "رواه الترمذي، برقم 2910، وقال: حسن صحيح غريب؛ وصححه الألباني.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "بكل حرف حسنة، والحسنة بعشر أمثالها",
       "rotationEligible": false
     },
     {
@@ -316,9 +316,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/553 ، برقم 803",
+      "sourceAr": "رواه مسلم، برقم 803.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "قراءة آيتين خير من ناقتين، وثلاث خير من ثلاث، وأربع خير من أربع، ومن أعدادهن من الإبل",
       "rotationEligible": false
     },
     {
@@ -330,8 +330,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 264، برقم 4856، وغيره، وانظر: صحيح الجامع، 5/342",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود، برقم 4856، والنسائي في السنن الكبرى، برقم 10237؛ وحكم عليه الألباني بأنه حسن صحيح.",
+      "gradeAr": "حسن صحيح",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -344,7 +344,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 461، برقم 3380، وانظر: صحيح الترمذي، 3/140",
+      "sourceAr": "رواه أبو داود، برقم 4856، والترمذي، برقم 3380، والنسائي في السنن الكبرى، برقم 10238، وأحمد، برقم 9583؛ وصححه الألباني.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -358,7 +358,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 264، برقم 4855، وأحمد، 2/389، برقم 10680، وانظر: صحيح الجامع، 5/176",
+      "sourceAr": "رواه أبو داود، برقم 4855، والنسائي في السنن الكبرى، برقم 10241، وأحمد، برقم 10680؛ وصححه الألباني.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -372,7 +372,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 113، برقم 6314، ومسلم، 4/ 2083، برقم 2711",
+      "sourceAr": "رواه البخاري: 6314، ومسلم: 2711.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -386,7 +386,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 3/ 39، برقم 1154، وغيره، واللفظ لابن ماجه، انظر: صحيح ابن ماجه، 2/335",
+      "sourceAr": "مَن قال ذلك غُفِرَ له، فإن دعا استُجِيبَ له، فإن قام فتوضأ ثم صلى قُبِلَتْ صلاته. رواه البخاري: 1154.",
       "gradeAr": "صحيح",
       "virtueAr": "من قال ذلك غُفِرَ له، فإن دعا استجيب له، فإن قام فتوضأ ثم صلى قُبلت صلاته",
       "rotationEligible": false
@@ -400,8 +400,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 473، برقم 3401، وانظر: صحيح الترمذي، 3/144",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه الترمذي: 3401، وحسنه الألباني في \"صحيح الجامع\": 716.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -414,7 +414,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الآيات من سورة آل عمران، 190-200، البخاري مع الفتح، 8/ 337، برقم 4569، ومسلم، 1/ 530، برقم 256",
+      "sourceAr": "سورة آل عمران، الآيات: 190-200. البخاري، برقم 4569، ومسلم، برقم 256",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -428,7 +428,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أهل السنن إلا النسائي: أبو داود، برقم 4023، والترمذي، برقم 3458، وابن ماجه، برقم 3285، وحسنه الألباني في: إرواء الغليل، 7/47",
+      "sourceAr": "رواه أبو داود: 4023، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 2042.",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
@@ -442,7 +442,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 4020، والترمذي، برقم 1767، والبغوي، 12/ 40، وانظر: مختصر شمائل الترمذي للألباني، ص47",
+      "sourceAr": "رواه أبو داود: 4020، والترمذي: 1767، وصححه الألباني في \"صحيح الجامع\": 4664.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -456,7 +456,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 4/ 41، برقم 4020، وانظر: صحيح أبي داود 2/760",
+      "sourceAr": "رواه أبو داود: 4020.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -470,7 +470,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "ابن ماجه، 2/ 1178، برقم 3558، والبغوي، 12/41، وانظر: صحيح ابن ماجه، 2/275",
+      "sourceAr": "رواه ابن ماجه: 3558، وذكره الألباني في \"السلسلة الصحيحة\": 352.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -498,7 +498,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه البخاري، 1/ 45، برقم 142، ومسلم، 1/ 283، برقم 375، وزيادة: ((بسم الله)) في أوله أخرجها سعيد بن منصور. انظر فتح الباري 1/244",
+      "sourceAr": "رواه البخاري: 142، ومسلم: 375، وزيادة: بسم الله رواها ابن أبي شيبة في \"المصنف\": 5.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -512,7 +512,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن إلا النسائي فأخرجه في عمل اليوم والليلة، برقم 79، أبو داود، برقم 30، والترمذي، برقم 7، وابن ماجه، برقم 300، وصححه الألباني في صحيح سنن أبي داود، 1/ 19",
+      "sourceAr": "رواه أبو داود: 30، والترمذي: 7، وصححه الألباني في \"صحيح سنن أبي داود\": 23.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -526,7 +526,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 101، وابن ماجه، برقم 397، وأحمد، برقم 9418، وانظر إرواء الغليل 1/122",
+      "sourceAr": "رواه أبو داود: 101، وابن ماجه: 399، وصححه الألباني في \"صحيح سنن أبي داود\": 90.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -540,7 +540,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 209، برقم 234",
+      "sourceAr": "رواه مسلم: 234.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -554,7 +554,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 1/ 78، برقم 55، وانظر: صحيح الترمذي، 1/18",
+      "sourceAr": "رواه الترمذي: 55، وصححه الألباني في \"صحيح الجامع\": 6167.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -568,7 +568,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "النسائي في عمل اليوم والليلة، ص173، وانظر: إرواء الغليل 1/135، و3/94",
+      "sourceAr": "رواه النسائي في \"عمل اليوم والليلة\": 83، وصححه الألباني في \"صحيح الجامع\": 6170.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -582,7 +582,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 325، برقم 5095، والترمذي، 5/ 490، برقم 3426، وانظر: صحيح الترمذي 3/151",
+      "sourceAr": "رواه أبو داود: 5095، والترمذي: 3426، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1605.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -596,7 +596,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أهل السنن: أبو داود، برقم 5094، والترمذي، برقم 3427، والنسائي، برقم 5501، وابن ماجه، برقم 3884، وانظر: صحيح الترمذي، 3/152، وصحيح ابن ماجه، 2/336",
+      "sourceAr": "رواه أبو داود: 5094 واللفظ له، والترمذي: 3427، وصححه الألباني في \"السلسلة الصحيحة\": ‌‌3163.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -605,13 +605,13 @@ var CORPUS = {
       "id": "hisn-032",
       "chapterId": 13,
       "chapterAr": "الذِّكْرُ عِندَ دُخُولِ المَنْزِلِ",
-      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ، وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا، وَالسَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ يا أهلي",
+      "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ، وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا، ثُمَّ لِيُسَلِّمْ عَلَى أَهْلِهِ",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 4/ 325، 5096، وحسّن إسناده العلامة ابن باز في تحفة الأخيار، ص28، وفي الصحيح: ((إذا دخل الرجل بيته فذكر اللَّهَ عند دخوله، وعند طعامه، قال الشيطان: لا مبيت لكم، ولا عشاء))، مسلم، برقم 2018",
-      "gradeAr": "صحيح",
+      "sourceAr": "أخرجه أبو داود، برقم 5096. حسّن إسناده ابن باز، وضعفه الألباني وشعيب الأرناؤوط للانقطاع. وأما فضل ذكر الله عند دخول البيت والطعام فرواه مسلم، برقم 2018",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "إذا دخل الرجل بيته فذكر اللَّهَ عند دخوله، وعند طعامه، قال الشيطان: لا مبيت لكم، ولا عشاء",
       "rotationEligible": false
     },
@@ -624,9 +624,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "انظر جميع هذه الألفاظ في البخاري، 11/ 116، برقم 6316، ومسلم، 1/ 526، و529، و530، برقم 763 الترمذي، 5/ 483، برقم 3419 أخرجه البخاري في الأدب المفرد، برقم 695، ص258 وصحح إسناده الألباني في صحيح الأدب المفرد، برقم 536 ذكره ابن حجر في فتح الباري، وعزاه إلى ابن أبي عاصم في كتاب الدعاء، انظر الفتح 11/118، وقال: فاجتمع من اختلاف الروايات خمس وعشرون خصلة",
+      "sourceAr": "رواه بنحوه: البخاري: 6316، ومسلم: 763. رواه بنحوه الترمذي: 3419. رواه البخاري في \"الأدب المفرد\": 696، وصححه الألباني في \"صحيح الأدب المفرد\": 536. عزاه ابن حجر في \"فتح الباري\" إلى كتاب \"الدعاء\" لابن أبي عاصم، وقال: \"ويجتمع من اختلاف الروايات خمسٌ وعشرون خصلةً\". يُنظَر: \"فتح الباري\"، لابن حجر: 11/ 118.",
       "gradeAr": "صحيح",
-      "virtueAr": "لاحظ أكرمك الله المتن عن أربع روايات انقر مطولا لتعلم",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -638,9 +638,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "لقول أنس بن مالك - رضي الله عنه - : ((من السنة إذ دخلت المسجد أن تَبدأ برجلك اليمنى، وإذا خرجت أن تبدأ برجلك اليسرى))، أخرجه الحاكم، 1/ 218، وصححه على شرط مسلم، ووافقه الذهبي، وأخرجه البيهقي، 2/ 442، وحسنه الألباني في سلسلة الأحاديث الصحيحة، 5/ 624، برقم 2478",
-      "gradeAr": "صحيح",
-      "virtueAr": "من السنة إذ دخلت المسجد أن تَبدأ برجلك اليمنى، وإذا خرجت أن تبدأ برجلك اليسرى",
+      "sourceAr": "أثر عن أنس بن مالك رضي الله عنه؛ أخرجه الحاكم، برقم 791، والبيهقي في السنن الكبرى، 2/442؛ وحسنه الألباني في السلسلة الصحيحة، برقم 2478.",
+      "gradeAr": "أثر حسن",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -652,7 +652,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 466، وانظر: صحيح الجامع، برقم 4591",
+      "sourceAr": "أبو داود، برقم 466، وصححه الألباني في صحيح الترغيب والترهيب، برقم 1606",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -666,8 +666,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه ابن السني، برقم 88، وحسنه الألباني في الثمر المستطاب، ص 607 أبو داود، 1/ 126، برقم 465، وانظر: صحيح الجامع، 1/528 مسلم، 1/ 494، برقم 713، وفي سنن ابن ماجه من حديث فاطمة ’:((اللهم اغفر لي ذنوبي،وافتح لي أبواب رحمتك))، وصححه الألباني لشواهده. انظر: صحيح ابن ماجه، 1/128-129",
-      "gradeAr": "صحيح",
+      "sourceAr": "ابن السني في عمل اليوم والليلة، برقم 88، وحسنه الألباني في الثمر المستطاب، 2/604؛ وابن ماجه، برقم 771، وأحمد، برقم 26417، وصححه الألباني في السراج المنير، برقم 874؛ ومسلم، برقم 713",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -680,8 +680,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الحاكم، 1/ 218، والبيهقي، 2/ 442، وحسنه الألباني في سلسلة الأحاديث الصحيحة، 5/ 624، برقم 2478، وتقدم تخريجه",
-      "gradeAr": "صحيح",
+      "sourceAr": "أثر عن أنس بن مالك رضي الله عنه؛ أخرجه الحاكم، برقم 791، والبيهقي في السنن الكبرى، 2/442؛ وحسنه الألباني في السلسلة الصحيحة، برقم 2478.",
+      "gradeAr": "أثر حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -694,8 +694,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "انظر تخريج روايات الحديث السابق في دعاء دخول المسجد، رقم (20) وزيادة: ((اللهم اعصمني من الشيطان الرجيم)) لابن ماجه. انظر: صحيح ابن ماجه، 1/129",
-      "gradeAr": "صحيح",
+      "sourceAr": "ابن السني في عمل اليوم والليلة، برقم 88، وحسنه الألباني في الثمر المستطاب، 2/604؛ وابن ماجه، برقم 771، وأحمد، برقم 26417؛ ومسلم، برقم 713؛ وابن ماجه، برقم 773، وصححه الألباني في الثمر المستطاب، 2/608",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -708,7 +708,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "انظر تخريج روايات الحديث السابق في دعاء دخول المسجد، رقم (20) وزيادة: ((اللهم اعصمني من الشيطان الرجيم)) لابن ماجه. انظر: صحيح ابن ماجه، 1/129",
+      "sourceAr": "رواه البخاري: 611 و613، ومسلم: 383.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -722,7 +722,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 290، برقم 386 ابن خزيمة، 1/220",
+      "sourceAr": "رواه مسلم: 386، وأبو داود: 525، والترمذي: 210، واللفظ له. رواه ابن خزيمة: 422.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -731,12 +731,12 @@ var CORPUS = {
       "id": "hisn-041",
       "chapterId": 17,
       "chapterAr": "أَذكَارُ الأَذَانِ",
-      "arabic": "يُصَلِّي عَلَى النَّبِيِّ ﷺ بَعْدَ فَرَاغِهِ مِنْ إِجَابَةِ الْمُؤَذِّنِ: اللهم صل وسلم وبارك على سيدنا محمد وآله",
+      "arabic": "يُصَلِّي عَلَى النَّبِيِّ ﷺ بَعْدَ فَرَاغِهِ مِنْ إِجَابَةِ الْمُؤَذِّنِ",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 288، برقم 384",
+      "sourceAr": "رواه مسلم: 384.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -750,8 +750,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 152، برقم 614، وما بين المعقوفين للبيهقي، 1/410، وحسَّن إسناده العلامة عبد العزيز بن باز ‘ في تحفة الأخيار، ص38",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه البخاري: 614. رواه البيهقي في \"السنن الكبرى\": 1954، وحسنه ابن باز في \"تحفة الأخيار\": ص38.",
+      "gradeAr": "صحيح، والزيادة حسنة",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -764,7 +764,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3594، ورقم 3595، وأبو داود، برقم 525، وأحمد، برقم 12200، وانظر: إرواء الغليل، 1/262",
+      "sourceAr": "رواه أبو داود: 521، والترمذي: 212، وصححه الألباني في \"صحيح سنن أبي داود\": 534 .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -778,7 +778,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 181، برقم 744، ومسلم، 1/ 419، برقم 598",
+      "sourceAr": "رواه البخاري: 744، ومسلم: 598، واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -792,7 +792,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، برقم 399، وأصحاب السنن الأربعة: أبو داود، برقم 775، والترمذي، برقم 243، وابن ماجه، برقم 806، والنسائي، برقم 899، وانظر: صحيح الترمذي،1/77،وصحيح ابن ماجه، 1/135",
+      "sourceAr": "رواه أبو داود: 776، والترمذي: 243، وصححه الألباني في \"صحيح سنن أبي داود\": 749.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -806,7 +806,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه مسلم، 1/ 534، برقم 771",
+      "sourceAr": "رواه مسلم: 771.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -820,7 +820,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه مسلم، 1/ 534، برقم 770",
+      "sourceAr": "رواه مسلم: 770.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -834,8 +834,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 1/ 203، برقم 764، وابن ماجه، 1/ 265، برقم، 807، وأحمد، 4/ 85، برقم 16739، وقال شعيب الأرناؤوط في تحقيقه لمسند: ((حسن لغيره))، وقال عبد القادر الأرناؤوط في تخريجه للكلم الطيب لابن تيمية، برقم 78: ((وهو حديث صحيح بشواهده))، وذكره الألباني في صحيح الكلم الطيب، برقم 62، وأخرجه مسلم عن ابن عمر ^ بنحوه، وفيه قصة، 1/ 420، برقم 601",
-      "gradeAr": "صحيح",
+      "sourceAr": "أبو داود، برقم 764، وابن ماجه، برقم 807، وأحمد، برقم 16784، وحسنه محققو المسند؛ وروى مسلم نحوه، برقم 601",
+      "gradeAr": "حسن لغيره",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -848,8 +848,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 1/ 203، برقم 764، وابن ماجه، 1/ 265، برقم، 807، وأحمد، 4/ 85، برقم 16739، وقال شعيب الأرناؤوط في تحقيقه لمسند: ((حسن لغيره))، وقال عبد القادر الأرناؤوط في تخريجه للكلم الطيب لابن تيمية، برقم 78: ((وهو حديث صحيح بشواهده))، وذكره الألباني في صحيح الكلم الطيب، برقم 62، وأخرجه مسلم عن ابن عمر ^ بنحوه، وفيه قصة، 1/ 420، برقم 602",
-      "gradeAr": "صحيح",
+      "sourceAr": "أبو داود، برقم 764، وابن ماجه، برقم 807، وأحمد، برقم 16784، وحسنه محققو المسند؛ وروى مسلم نحوه، برقم 601",
+      "gradeAr": "حسن لغيره",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -862,8 +862,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 1/ 203، برقم 764، وابن ماجه، 1/ 265، برقم، 807، وأحمد، 4/ 85، برقم 16739، وقال شعيب الأرناؤوط في تحقيقه لمسند: ((حسن لغيره))، وقال عبد القادر الأرناؤوط في تخريجه للكلم الطيب لابن تيمية، برقم 78: ((وهو حديث صحيح بشواهده))، وذكره الألباني في صحيح الكلم الطيب، برقم 62، وأخرجه مسلم عن ابن عمر ^ بنحوه، وفيه قصة، 1/ 420، برقم 603",
-      "gradeAr": "صحيح",
+      "sourceAr": "أبو داود، برقم 764، وابن ماجه، برقم 807، وأحمد، برقم 16784، وحسنه محققو المسند؛ وروى مسلم نحوه، برقم 601",
+      "gradeAr": "حسن لغيره",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -876,8 +876,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 1/ 203، برقم 764، وابن ماجه، 1/ 265، برقم، 807، وأحمد، 4/ 85، برقم 16739، وقال شعيب الأرناؤوط في تحقيقه لمسند: ((حسن لغيره))، وقال عبد القادر الأرناؤوط في تخريجه للكلم الطيب لابن تيمية، برقم 78: ((وهو حديث صحيح بشواهده))، وذكره الألباني في صحيح الكلم الطيب، برقم 62، وأخرجه مسلم عن ابن عمر ^ بنحوه، وفيه قصة، 1/ 420، برقم 604",
-      "gradeAr": "صحيح",
+      "sourceAr": "أبو داود، برقم 764، وابن ماجه، برقم 807، وأحمد، برقم 16784، وحسنه محققو المسند؛ وروى مسلم نحوه، برقم 601",
+      "gradeAr": "حسن لغيره",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -890,7 +890,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "كان النبي ﷺ يقوله إذا قام من الليل يتهجد البخاري مع الفتح، 3/ 3، و11/ 116، و13/ 371، 423، 465،، برقم 1120، ورقم 6317، ورقم 7385، ورقم 7442، ورقم 7499، ومسلم مختصراً بنحوه، 1/ 532، برقم 769",
+      "sourceAr": "رواه بنحوه البخاري: 1120 و6317 و7442 و7499، ومسلم: 769 مختصرًا.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -904,7 +904,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أهل السنن، وأحمد: أبو داود، برقم 870، والترمذي، برقم 262، والنسائي، برقم 1007، وابن ماجه، برقم 897، وأحمد، برقم، 3514، وانظر: صحيح الترمذي، 1/83",
+      "sourceAr": "رواه مسلم: 772، وأبو داود: 871، والترمذي: 262، والنسائي: 1133، وصححه الألباني في \"صحيح سنن النسائي\": 1085.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -918,7 +918,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 99، برقم، 794، ومسلم، 1/ 350، برقم 484",
+      "sourceAr": "رواه البخاري: 794، ومسلم: 484.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -932,7 +932,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 353، برقم 487، وأبو داود، 1/ 230، برقم 872",
+      "sourceAr": "رواه مسلم: 487.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -946,7 +946,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 534، برفم 771، والأربعة إلا ابن ماجه: أبو داود، برقم 760، ورقم 761، والترمذي، برقم 3421، والنسائي، برقم 1049، وما بين المعقوفين لفظ ابن خزيمة، برقم 607، وابن حبان، برقم 1901",
+      "sourceAr": "رواه مسلم: 771. رواه أحمد: 960، والشافعي في \"المسند\": 227، وصححه الألباني في \"التعليقات الحسان\": 1898.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -960,8 +960,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 230، برقم 873، والنسائي، برقم 1131، وأحمد، برقم 23980، وإسناده حسن",
-      "gradeAr": "حسن",
+      "sourceAr": "رواه أبو داود: 873، والنسائي: 1132، وصححه الألباني في \"صحيح سنن أبي داود\": 817.",
+      "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -974,7 +974,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 2/ 282، برقم 796",
+      "sourceAr": "رواه البخاري: 789، ومسلم: 392.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -988,7 +988,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 2/ 284، برقم 796",
+      "sourceAr": "رواه البخاري: 799. رواه مسلم: 478. رواه مسلم: 477.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1002,7 +1002,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 346، برقم 477",
+      "sourceAr": "رواه البخاري: 799. رواه مسلم: 478. رواه مسلم: 477.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1016,7 +1016,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أهل السنن، وأحمد: أبو داود، برقم 870، والترمذي، برقم 262، والنسائي، برقم 1007، وابن ماجه، برقم 897، وأحمد، برقم، 3514، وانظر: صحيح الترمذي، 1/83",
+      "sourceAr": "رواه مسلم: 772، وأبو داود: 871، والترمذي: 262، والنسائي: 1133، وصححه الألباني في \"صحيح سنن النسائي\": 1085.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1030,7 +1030,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، برقم، 794، ومسلم، برقم 484، وتقدم برقم 34",
+      "sourceAr": "رواه البخاري: 794، ومسلم: 484.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1044,7 +1044,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 533، برقم 487، وأبو داود، برقم 872، وتقدم برقم 35",
+      "sourceAr": "رواه مسلم: 487.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1058,7 +1058,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 534، برقم 771، وغيره",
+      "sourceAr": "رواه مسلم: 771.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1072,7 +1072,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 230، برقم 873، والنسائي، برقم 1131، وأحمد، برقم 23980، وصححه الألباني في صحيح أبي داود، 1/ 166، وتقدم تخريجه برقم 37",
+      "sourceAr": "رواه أبو داود: 873، والنسائي: 1132، وصححه الألباني في \"صحيح سنن أبي داود\": 817.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1086,7 +1086,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 230، برقم 483",
+      "sourceAr": "رواه مسلم: 483.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1100,7 +1100,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 352، برقم 486",
+      "sourceAr": "رواه أبو داود: 1427 واللفظ له، والترمذي: 3566، من حديث عليٍّ  ، وصححه الألباني في \"صحيح سنن أبي داود\": 1282، ورواه مسلم: 486 من حديث عائشة رضي الله عنها.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1114,7 +1114,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 2,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 231، برقم 874، وابن ماجه، برقم 897، وانظر: صحيح ابن ماجه، 1/ 148",
+      "sourceAr": "رواه أبو داود: 874، والنسائي: 1145، وابن ماجه: 897، وصححه الألباني في \"صحيح سنن أبي داود\": 818.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1128,8 +1128,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن إلا النسائي: أبو داود، 1/ 231، برقم 850، والترمذي، برقم 284، و285، وابن ماجه، برقم 898، وانظر: صحيح الترمذي، 1/90، وصحيح ابن ماجه، 1/148",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه بنحوه: أبو داود: 850، والترمذي: 284، وابن ماجه: 898، وحسنه الألباني في \"صحيح سنن أبي داود\": 796.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -1137,12 +1137,12 @@ var CORPUS = {
       "id": "hisn-067",
       "chapterId": 23,
       "chapterAr": "دُعَاءُ سُجُودِ التِّلاَوَةِ",
-      "arabic": "سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، ﴿فَتَبَارَكَ ٱللَّهُ أَحۡسَنُ ٱلۡخَٰلِقِينَ﴾",
+      "arabic": "سَجَدَ وَجْهِيَ لِلَّذِي خَلَقَهُ، وَشَقَّ سَمْعَهُ وَبَصَرَهُ بِحَوْلِهِ وَقُوَّتِهِ، ﴿فَتَبَارَكَ ٱللَّهُ أَحْسَنُ ٱلْخَـٰلِقِينَ﴾",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 2/ 474، برقم 3425، وأحمد، 6/ 30، برقم 24022، والحاكم، وصححه، ووافقه الذهبي، 1/220 والزيادة له، والآية رقم 14 من سورة المؤمنون",
+      "sourceAr": "سورة المؤمنون، الآية: 14. أبو داود، برقم 1414، والترمذي، برقم 580، والحاكم، برقم 895، واللفظ له، وصححه الألباني في صحيح سنن أبي داود، برقم 1273",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1156,8 +1156,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 2/ 473، برقم 579، والحاكم وصححه ووافقه الذهبي، 1/219",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه الترمذي: 579 واللفظ له، وابن خزيمة: 562، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 1441.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -1170,7 +1170,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 2/ 311، برقم 831، ومسلم، 1/ 301، برقم 402",
+      "sourceAr": "رواه البخاري: 831، ومسلم: 402.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1184,7 +1184,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 408، برقم 3370، ومسلم، برقم 406",
+      "sourceAr": "رواه البخاري: 3370 واللفظ له، ومسلم: 406.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1198,7 +1198,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 407، برقم 3369، ومسلم، 1/ 306، برقم 407، واللفظ له",
+      "sourceAr": "رواه البخاري: 3369، ومسلم: 407 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1212,7 +1212,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 2/ 102، برقم 1377، ومسلم، 1/ 412، برقم 588، واللفظ لمسلم",
+      "sourceAr": "رواه بنحوه: البخاري: 1377، ومسلم: 588.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1226,7 +1226,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 202، برقم 832، ومسلم، 1/ 412، برقم 587",
+      "sourceAr": "رواه البخاري: 832، ومسلم: 589 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1240,7 +1240,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 8/ 168، برقم 834، ومسلم، 4/ 2078، برقم 2705",
+      "sourceAr": "رواه البخاري: 834، ومسلم: 2705.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1254,7 +1254,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 534، برقم 771",
+      "sourceAr": "رواه مسلم: 771.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1268,7 +1268,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 86، برقم، 1522، والنسائي، 3/ 53، برقم، 2302، وصححه الألباني في صحيح أبي داود، 1/284",
+      "sourceAr": "رواه أبو داود: 1522، والنسائي: 1303، وصححه الألباني في \"صحيح سنن أبي داود\": 1362.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1282,7 +1282,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 35، برقم 2822، ورقم 6390",
+      "sourceAr": "رواه بنحوه البخاري: 2822 و6365.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1296,7 +1296,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 792، وابن ماجه، برقم 910، وانظر: صحيح ابن ماجه، 2/328",
+      "sourceAr": "رواه أبو داود: 792، وابن ماجه: 910، وصححه الألباني في \"صحيح سنن أبي داود\": 757.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1310,7 +1310,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "النسائي، 3/ 54، 55، برقم 1304، وأحمد، 4/ 364، برقم، 21666، وصححه الألباني في صحيح النسائي، 1/281",
+      "sourceAr": "رواه بنحوه: النسائي: 1305، وأحمد: 18325، وصححه الألباني في \"صحيح سنن النسائي\": 1237.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1324,7 +1324,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه النسائي، 3/ 52، برقم 1300 بلفظه، وأحمد، 4/ 338، برقم 18974، وصححه الألباني في صحيح النسائي، 1/280",
+      "sourceAr": "رواه أبو داود: 985، والنسائي: 1301 واللفظ له، وصححه الألباني في \"صحيح سنن النسائي\": 1234.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1338,7 +1338,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه أهل السنن: أبو داود، برقم 1495، والترمذي، برقم 3544، وابن ماجه، برقم 3858، والنسائي، برقم 1299، وانظر: صحيح ابن ماجه، 2/329",
+      "sourceAr": "رواه بنحوه: أبو داود: 1495، والترمذي: 3544، والنسائي: 1300، وابن ماجه: 3858، وأحمد: 13570، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1641.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1352,7 +1352,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 62، برقم 1493، والترمذي، 5/ 515، برقم 3475، وابن ماجه، 2/ 1267، برقم 3857، والنسائي، برقم 1300 بلفظه، وأحمد، برقم 18974، وصححه الألباني في صحيح النسائي، 1/280، وانظر: صحيح ابن ماجه، 2/ 329، وصحيح الترمذي، 3/ 163",
+      "sourceAr": "رواه أبو داود: 1493، والترمذي: 3475 واللفظ له، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1640.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1422,7 +1422,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 415 برقم 594",
+      "sourceAr": "رواه مسلم: 594.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1492,9 +1492,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 86، برقم 1523، والترمذي، برقم 2903، والنسائي، 3/ 68، برقم 1335، وانظر: صحيح الترمذي، 2/8. والسور الثلاث يقال لها: المعوذات. انظر: فتح الباري، 9/ 62، سورة الإخلاص وسورة الفلق وسورة الناس",
+      "sourceAr": "سورة الإخلاص، الآيات: 1-4؛ سورة الفلق، الآيات: 1-5؛ سورة الناس، الآيات: 1-6. رواه أبو داود، برقم 1523، والترمذي، برقم 2903، والنسائي، برقم 1336؛ وصححه الألباني.",
       "gradeAr": "صحيح",
-      "virtueAr": "بعد كل صلاة مرة واحدة، وبعد صلاة المغرب والفجر ثلاث مرات",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -1506,7 +1506,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت. النسائي في عمل اليوم والليلة، برقم 100، وابن السني، برقم، 121، وصححه الألباني في صحيح الجامع، 5/339، وسلسلة الأحاديث الصحيحة، 2/697، برقم 972، والآية رقم 255 من سورة البقرة",
+      "sourceAr": "سورة البقرة، الآية: 255. رواه النسائي في السنن الكبرى، برقم 9848، والطبراني في المعجم الأوسط، برقم 8068؛ وصححه الألباني في صحيح الترغيب والترهيب، برقم 1595.",
       "gradeAr": "صحيح",
       "virtueAr": "من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا أن يموت",
       "rotationEligible": false
@@ -1520,9 +1520,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 10,
       "timeOfDay": "any",
-      "sourceAr": "رواه الترمذي، 5/ 515، برقم 3474، وأحمد، 4/ 227، برقم 17990، وانظر تخريجه في: زاد المعاد 1/300",
+      "sourceAr": "رواه الترمذي: 3474، وأحمد: 17990، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 477.",
       "gradeAr": "حسن",
-      "virtueAr": "بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -1534,9 +1534,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "ابن ماجه، برقم 925، والنسائي في عمل اليوم والليلة، برقم 102، وانظر: صحيح ابن ماجه، 1/152، ومجمع الزوائد 10/111، وسيأتي برقم 95",
+      "sourceAr": "رواه ابن ماجه: 925 واللفظ له، والنسائي في \"السنن الكبرى\": 9850.",
       "gradeAr": "صحيح",
-      "virtueAr": "بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -1548,7 +1548,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 162، برقم 1162",
+      "sourceAr": "كلام المؤلف مستند إلى سورة آل عمران، الآية: 159. وأصل دعاء الاستخارة في البخاري، برقم 1162",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -1571,13 +1571,13 @@ var CORPUS = {
       "id": "hisn-325",
       "chapterId": 28,
       "chapterAr": "دُعَاءُ صَلاَةِ الاسْتِخَارَةِ",
-      "arabic": "وَمَا نَدِمَ مَنِ اسْتَخَارَ الْخَالِقَ، وَشَاوَرَ الْمَخْلُوقِينَ الْمُؤْمِنِينَ وَتَثَبَّتَ فِي أَمْرِهِ، فَقَدْ قَالَ اللَّهُ -عز وجل -: ﴿وَشاوِرْهُمْ فِي الْأَمْرِ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ﴾",
+      "arabic": "وَمَا نَدِمَ مَنِ اسْتَخَارَ الْخَالِقَ، وَشَاوَرَ الْمَخْلُوقِينَ الْمُؤْمِنِينَ وَتَثَبَّتَ فِي أَمْرِهِ، فَقَدْ قَالَ اللَّهُ -عز وجل -: ﴿وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ﴾",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 162، برقم 1162",
-      "gradeAr": "صحيح",
+      "sourceAr": "من كلام شيخ الإسلام ابن تيمية في \"الكلم الطيب\"، ص56؛ والآية من سورة آل عمران، الآية: 159",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -1590,9 +1590,9 @@ var CORPUS = {
       "transliteration": "Alḥamdulillahi waḥdah waṣ-ṣalatu was-salam `alā man lā nabiyya ba`dah.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "عن أنس يرفعه: ((لأن أقعد مع قوم يذكرون اللَّه تعالى من صلاة الغداة حتى تطلع الشمس أحبُّ إليَّ من أن أُعتق أربعة من ولد إسماعيل، ولأن أقعد مع قوم يذكرون اللَّه من صلاة العصر إلى أن تغرب الشمس أحبّ إليَّ من أن أعتق أربعة)). أبو داود، برقم 3667، وحسنه الألباني، في صحيح أبي داود، 2/698 .",
+      "sourceAr": "أبو داود، برقم 3667، وحسنه الألباني في صحيح الترغيب والترهيب، برقم 465",
       "sourceEn": "Anas (RA) said that he heard the Prophet (ﷺ) say: \"That I sit with people remembering Almighty Allah from the morning (Fajr) prayer until sunrise is more beloved to me than freeing four slaves from among the Children of Isma'il. That I sit with people remembering Allah from the afternoon ('Asr) prayer, until the sun sets, is more beloved to me than freeing four slaves from among the Children of Isma'il.\"This was reported by Abu Dawud (No. 3667). Al-Albani graded it good in Sahih Abu Dawud 2/698.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "The recommendation to begin supplication with praise to Allah the Exalted and extolling Him, followed by prayers upon the Messenger of Allah ﷺ.",
       "rotationEligible": true
@@ -1606,7 +1606,7 @@ var CORPUS = {
       "transliteration": "(A`ūdhu billāhi min ash-shaytāni 'r-rajīm)\nAllāhu lā ilāha illā huwa ‘l-Ḥayyul-Qayyūm,\nlā ta'khudhuhu sinatun wa lā nawm,\nlahu mā fis-samāwāti wa māfil-arḍ,\nman dhal-ladhī yashfa`u `indahu illā bi'idhnih,\nya`lamu mā bayna aydīhim wa mā khalfahum,\nwa lā yuḥīṭūna bishay'im-min `ilmihi illā bimā shā',\nwasi`a kursiyyuhus-samāwāti wal-arḍ,\nwa lā ya'ūduhu hifẓuhumā,\nwa huwal-`Aliyyu‘l-`Aẓīm.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "سورة البقرة، الآية: 255. من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح. أخرجه الحاكم، 1/562، وصححه الألباني في صحيح الترغيب والترهيب، 1/273، وعزاه إلى النسائي، والطبراني، وقال: ((إسناد الطبراني جيد))",
+      "sourceAr": "سورة البقرة، الآية: 255. النسائي في السنن الكبرى، برقم 10731، والطبراني في المعجم الكبير، برقم 541، وصححه الألباني في صحيح الترغيب والترهيب، برقم 662",
       "sourceEn": "It was reported by Al-Hakim 1 / 562, Al-Albani graded it as authentic in Sahihut-Targhib wat-Tarhib 1/273, and traces it to An-Nasa'i and At-Tabarani. He says that At-Tabarani's chain of transmission is reliable (Jayyid).",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح",
@@ -1622,7 +1622,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه أبو داود، 4/ 322، برقم 5082، والترمذي، 5/ 567، برقم 3575، وانظر: صحيح الترمذي، 3/182، سورة الإخلاص وسورة الفلق وسورة الناس",
+      "sourceAr": "سورة الإخلاص، الآيات: 1-4؛ سورة الفلق، الآيات: 1-5؛ سورة الناس، الآيات: 1-6. أبو داود، برقم 5082، والترمذي، برقم 3575، وصححه الألباني في صحيح الترغيب والترهيب، برقم 649",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها ثلاث مرات حين يصبح وحين يمسي كفته من كل شيء",
       "rotationEligible": true
@@ -1652,7 +1652,7 @@ var CORPUS = {
       "transliteration": "Allahumma bika asbahna, wabika amsayna, wabika nahya, wabika namootu wa-ilaykan-nushoor.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "الترمذي، 5/ 466، برقم 3391، وانظر: صحيح الترمذي 3/142",
+      "sourceAr": "البخاري في الأدب المفرد، برقم 1199، وأبو داود، برقم 5068، والترمذي، برقم 3391، وصححه الألباني في السلسلة الصحيحة، برقم 262",
       "sourceEn": "Al-Tirmidhi, 5/466, No. 3391, and see: Sahih Al-Tirmidhi 3/142.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -1668,7 +1668,7 @@ var CORPUS = {
       "transliteration": "Allahumma anta rabbee la ilaha illa ant, khalaqtanee wa-ana AAabduk, wa-ana AAala AAahdika wawaAAdika mas-tataAAt, aAAoothu bika min sharri ma sanaAAt, aboo-o laka biniAAmatika AAalay, wa-aboo-o bithanbee, faghfir lee fa-innahu la yaghfiruth-thunooba illa ant.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه البخاري، 7/ 150، برقم 6306",
+      "sourceAr": "البخاري، برقم 6306 و6323",
       "sourceEn": "Narrated by Al-Bukhari, 7/150, No. 6306.",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها موقناً بها حين يمسي، فمات من ليلته دخل الجنة، وكذلك إذا أصبح",
@@ -1684,9 +1684,9 @@ var CORPUS = {
       "transliteration": "Allahumma innee asbahtu oshhiduka, wa-osshidu hamalata AAarshika, wamala-ikatika, wajameeAAa khalqika, annaka antal-lahu la ilaha illa ant, wahdaka la shareeka lak, wa-anna Muhammadan AAabduka warasooluka.",
       "repeatCount": 4,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه أبو داود، 4/ 317، برقم 5071، والبخاري في الأدب المفرد، برقم 1201، والنسائي في عمل اليوم والليلة، برقم 9، وابن السني، برقم 70، وحسّن سماحة الشيخ ابن باز ‘ إسناد النسائي، وأبي داود، في تحفة الأخيار، ص23",
+      "sourceAr": "أبو داود، برقم 5069، والنسائي في السنن الكبرى، برقم 9753، وحسنه ابن باز في تحفة الأخيار، ص23",
       "sourceEn": "It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by Ibn Al-Sunni, No. 70. Sheikh Ibn Baz classified the isnad of Al-Nasa'i and Abu Dawood as hasan in Tuhfat Al-Akhyar, p. 23.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "من قالها حين يصبح، أو يمسي أربع مرات، أعتقه اللَّه من النار",
       "virtueEn": "Allah will spare whoever says this four times in the morning or evening from the fire of Hell.",
       "rotationEligible": true
@@ -1700,7 +1700,7 @@ var CORPUS = {
       "transliteration": "Allahumma ma asbaha bee min niAAmatin, aw bi-ahadin min khalqika, faminka wahdaka la shareeka lak, falakal-hamdu walakash-shukr.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه أبو داود، 4/ 318، برقم 5075، والنسائي في عمل اليوم والليلة، برقم 7، وابن السني، برقم 41، وابن حبان، ((موارد)) برقم 2361، وحسّن ابن باز ‘ إسناده في تحفة الأخيار، ص24",
+      "sourceAr": "أبو داود، برقم 5073، والنسائي في عمل اليوم والليلة، برقم 7، وابن السني، برقم 41، وابن حبان في الموارد، برقم 2361، وحسّن ابن باز إسناده في تحفة الأخيار، ص24",
       "sourceEn": "It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid, No. 2361. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 24.",
       "gradeAr": "حسن",
       "virtueAr": "من قالها حين يصبح فقد أدَّى شكر يومه، ومن قالها حين يمسي فقد أدَّى شكر ليلته",
@@ -1716,9 +1716,9 @@ var CORPUS = {
       "transliteration": "(Allahumma AAafinee fee badanee, allahumma AAafinee fee samAAee, allahumma AAafinee fee basaree, la ilaha illa ant.) (Allahumma innee aAAoothu bika minal-kufr, walfaqr, wa-aAAoothu bika min AAathabil-qabr, la ilaha illa ant.)",
       "repeatCount": 3,
       "timeOfDay": "morning",
-      "sourceAr": "أبو داود، 4/ 324، برقم 5092، وأحمد، 5/ 42، برقم 20430، والنسائي في عمل اليوم والليلة، برقم 22، وابن السني، برقم 69، والبخاري في الأدب المفرد، برقم 701، وحسّن العلامة ابن باز ‘ إسناده في تحفة الأخيار، ص26",
+      "sourceAr": "أبو داود، برقم 5090، والنسائي في السنن الكبرى، برقم 9766، وحسنه ابن باز في تحفة الأخيار، ص26",
       "sourceEn": "Abu Dawud 4/324, Ahmad 5/42, An-Nasa'i, 'Amalul-Yawm wal-Laylah (No. 22), Ibn As-Sunni (No. 69), Al-Bukhari Al-'Adab Al-Mufrad. Its chain of transmission is good (Hasan), Ibn Baz, p. 26.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "",
       "rotationEligible": true
@@ -1734,7 +1734,7 @@ var CORPUS = {
       "timeOfDay": "morning",
       "sourceAr": "أخرجه ابن السني، برقم 71 مرفوعاً، وأبو داود موقوفاً، 4/ 321، برقم 5081، وصحّح إسناده شعيب وعبدالقادر الأرناؤوط. انظر: زاد المعاد 2/376",
       "sourceEn": "It was narrated by Ibn As-Sunni, No. 71, attributed directly to the Prophet (Marfu'), and by Abu Dawud as a statement of a Companion (Mawquf), 4/321, No. 5081. The chain of transmission was authenticated by Shu'ayb and 'Abd al-Qadir al-Arna'ut. See: Zad Al-Ma'ad 2/376.",
-      "gradeAr": "صحيح",
+      "gradeAr": "موقوف مختلف فيه",
       "virtueAr": "من قالها حين يصبح وحين يمسي سبع مرات كفاه اللَّه ما أهمّه من أمر الدنيا والآخرة",
       "virtueEn": "Allah will grant whoever recites this seven times in the morning or evening whatever he desires from this world or the next",
       "rotationEligible": true
@@ -1748,7 +1748,7 @@ var CORPUS = {
       "transliteration": "Allahumma innee as-alukal-AAafwa walAAafiyah, fid-dunya wal-akhirah, allahumma innee as-alukal-AAafwa walAAafiyah fee deenee, wadunyaya wa-ahlee, wamalee, allahummas-tur AAawratee, wa-amin rawAAatee, allahummah-fathnee min bayni yaday, wamin khalfee, waAAan yameenee, waAAan shimalee, wamin fawqee, wa-aAAoothu biAAathamatika an oghtala min tahtee.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أبو داود، برقم 5074، وابن ماجه، برقم 3871، وانظر: صحيح ابن ماجه، 2/332",
+      "sourceAr": "أبو داود، برقم 5074، وابن ماجه، برقم 3871، وصححه الألباني في صحيح موارد الظمآن، برقم 2001",
       "sourceEn": "Abu Dawood, No. 5074, and Ibn Majah, No. 3871. See: Sahih Ibn Majah, 2/332.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -1764,7 +1764,7 @@ var CORPUS = {
       "transliteration": "Allahumma AAalimal-ghaybi washshahadah, fatiras-samawati wal-ard, rabba kulli shayin wamaleekah, ashhadu an la ilaha illa ant, aAAoothu bika min sharri nafsee wamin sharrish-shaytani washirkih, waan aqtarifa AAala nafsee soo-an aw ajurrahu ila muslim.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "الترمذي، برقم 3392، وأبو داود، برقم 5067،. وانظر: صحيح الترمذي، 3/142",
+      "sourceAr": "أبو داود، برقم 5067، والترمذي، برقم 3392 و3529، وصححه الألباني في صحيح الجامع، برقم 4402",
       "sourceEn": "Al-Tirmidhi, No. 3392, and Abu Dawood, No. 5067. See: Sahih Al-Tirmidhi, 3/142.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -1780,7 +1780,7 @@ var CORPUS = {
       "transliteration": "Bismil-lahil-lathee la yadurru maAAas-mihi shay-on fil-ardi wala fis-sama-i wahuwas-sameeAAul-AAaleem.",
       "repeatCount": 3,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه أبو داود، 4/ 323، برقم، 5088، والترمذي، 5/ 465، برقم 3388، وابن ماجه، برقم 3869، وأحمد، برقم 446. وانظر: صحيح ابن ماجه، 2/332، وحسّن إسناده العلامة ابن باز ‘ في تحفة الأخيار، ص39",
+      "sourceAr": "أبو داود، برقم 5088، والترمذي، برقم 3388، وصححه الألباني في صحيح الجامع، برقم 5745",
       "sourceEn": "It was narrated by Abu Dawood, 4/323, No. 5088, Al-Tirmidhi, 5/465, No. 3388, Ibn Majah, No. 3869, and Ahmad, No. 446. See: Sahih Ibn Majah, 2/332. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 39.",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها ثلاثاً إذا أصبح، وثلاثاً إذا أمسى لم يضره شيء",
@@ -1796,8 +1796,8 @@ var CORPUS = {
       "transliteration": "Radeetu billahi rabban wabil-islami deenan wabiMuhammadin nabiyya.",
       "repeatCount": 3,
       "timeOfDay": "morning",
-      "sourceAr": "أحمد، 4/ 337، برقم 18967، والنسائي في عمل اليوم والليلة، برقم 4، وابن السني، برقم 68، وأبو داود، 4/ 318، برقم 1531، والترمذي، 5/ 465، برقم، 3389، وحسّنه ابن باز ‘ في تحفة الأخيار ص39",
-      "sourceEn": "Ahmad, 4/337, No. 18967, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 4, Ibn Al-Sunni, No. 68, Abu Dawood, 4/318, No. 1531, and Al-Tirmidhi, 5/465, No. 3389. Sheikh Ibn Baz classified it as hasan in Tuhfat Al-Akhyar, p. 39.",
+      "sourceAr": "أبو داود، برقم 5072، والترمذي، برقم 3389، والنسائي في عمل اليوم والليلة، برقم 4، وأحمد، برقم 18967، وحسّنه ابن باز في تحفة الأخيار، ص39",
+      "sourceEn": "Abu Dawud 5072, Al-Tirmidhi 3389, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah 4, and Ahmad 18967. Ibn Baz classified it as hasan in Tuhfat Al-Akhyar, p. 39.",
       "gradeAr": "حسن",
       "virtueAr": "من قالها ثلاثاً حين يصبح وثلاثاً حين يمسي كان حقاً على اللَّه أن يرضيه يوم القيامة",
       "virtueEn": "Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.",
@@ -1812,9 +1812,9 @@ var CORPUS = {
       "transliteration": "Ya hayyu ya qayyoom, birahmatika astagheeth, aslih lee sha/nee kullah, wala takilnee ila nafsee tarfata AAayn.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "الحاكم وصححه، ووافقه الذهبي، 1/545، وانظر: صحيح الترغيب والترهيب، 1/273",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 10330، والبزار، برقم 6368، وحسنه الألباني في صحيح الترغيب والترهيب، برقم 661",
       "sourceEn": "Its chain of transmission is sound (Sahih), Al-Hakim 1/545, see Albani, Sahihut-Targhib wat-Tarhib, 1/273.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "",
       "rotationEligible": true
@@ -1828,7 +1828,7 @@ var CORPUS = {
       "transliteration": "Asbahna wa-asbahal-mulku lillahi rabbil-AAalameen, allahumma innee as-aluka khayra hathal-yawm, fat-hahu, wanasrahu, wanoorahu, wabarakatahu, wahudahu, wa-aAAoothu bika min sharri ma feehi, washarri ma baAAdah.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أبو داود، 4/ 322، برقم 5084، وحسن إسناده شعيب وعبد القادر الأرناؤوط في تحقيق زاد المعاد، 2/373",
+      "sourceAr": "أبو داود، برقم 5084، وحسنه الألباني في صحيح الجامع، برقم 352",
       "sourceEn": "Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273.",
       "gradeAr": "حسن",
       "virtueAr": "",
@@ -1844,7 +1844,7 @@ var CORPUS = {
       "transliteration": "Asbahna AAala fitratil-islam, waAAala kalimatil-ikhlas, waAAala deeni nabiyyina Muhammad ﷺ, waAAala millati abeena Ibraheem, haneefan musliman wama kana minal-mushrikeen.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أحمد، 3/ 406، و407، برقم 15360، ورقم 15563، وابن السني في عمل اليوم والليلة، برقم 34، وانظر: صحيح الجامع، 4/209",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 9754، وأحمد، برقم 15363، وصححه الألباني في السراج المنير، برقم 7195",
       "sourceEn": "Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -1876,11 +1876,11 @@ var CORPUS = {
       "transliteration": "La ilaha illal-lah, wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shay-in qadeer.",
       "repeatCount": 10,
       "timeOfDay": "morning",
-      "sourceAr": "عشرَ مرَّات: صحيح البخاري: 6404، صحيح مسلم: 2693، النسائي في عمل اليوم والليلة، برقم 24، وانظر: صحيح الترغيب والترهيب، 1/272، وتحفة الأخيار لابن باز ‘، ص44، وانظر فضلها في :ص146، حديث، رقم 255 مرَّةً واحدةً عندَ الكَسَلِ: أبو داود، برقم 5077، وابن ماجه، برقم 3798، وأحمد، برقم 8719، وانظر: صحيح الترغيب والترهيب، 1/270، وصحيح أبي داود، 3/957، وصحيح ابن ماجه، 2/331، وزاد المعاد، 2/377",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 9768، وأحمد، برقم 23568، وصححه الألباني في صحيح الترغيب والترهيب، برقم 660؛ وللمرة الواحدة عند الكسل: أبو داود، برقم 5077، والنسائي في السنن الكبرى، برقم 9771، وصححه الألباني في صحيح الترغيب والترهيب، برقم 656",
       "sourceEn": "Sahih Al-Bukhari: 6404, Sahih Muslim: 2693, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, Tuhfat Al-Akhyar by Ibn Baz, p. 44, and its virtue in: p. 146, hadith No. 255. Once when feeling lazy: Abu Dawood, No. 5077, Ibn Majah, No. 3798, Ahmad, No. 8719. See: Sahih Al-Targhib wal-Tarhib, 1/270, Sahih Abi Dawood, 3/957, Sahih Ibn Majah, 2/331, and Zad Al-Ma'ad, 2/377.",
       "gradeAr": "صحيح",
-      "virtueAr": "عشرَ مرَّات أَوْ مرَّةً واحدةً عندَ الكَسَلِ، ومن قالها عَشْرَ مِرَارٍ كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ.",
-      "virtueEn": "Ten times or once when feeling lazy, and whoever says it ten times, it is as if he has freed four souls from the descendants of Isma'il.",
+      "virtueAr": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل",
+      "virtueEn": "Whoever says it ten times receives the reward of freeing four descendants of Ishmael.",
       "rotationEligible": true
     },
     {
@@ -1892,7 +1892,7 @@ var CORPUS = {
       "transliteration": "La ilaha illal-lah, wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shay-in qadeer.",
       "repeatCount": 100,
       "timeOfDay": "morning",
-      "sourceAr": "البخاري، 4/ 95، برقم 3293، ومسلم، 4/ 2071، برقم 2691\nعشرَ مرَّات: النسائي في عمل اليوم والليلة، برقم 24، وانظر: صحيح الترغيب والترهيب، 1/272، وتحفة الأخيار لابن باز ‘، ص44، وانظر فضلها في :ص146، حديث، رقم 255 مرَّةً واحدةً عندَ الكَسَلِ: أبو داود، برقم 5077، وابن ماجه، برقم 3798، وأحمد، برقم 8719، وانظر: صحيح الترغيب والترهيب، 1/270، وصحيح أبي داود، 3/957، وصحيح ابن ماجه، 2/331، وزاد المعاد، 2/377",
+      "sourceAr": "من قالها مئة مرةٍ في يومٍ، كانت له عَدْلَ عشر رقابٍ، وكُتِبَت له مئةُ حسنةٍ، ومُحِيَت عنه مئةُ سيئةٍ، وكانت له حِرْزًا من الشيطان يومه ذلك حتى يُمسي، ولم يأتِ أحدٌ بأفضل مما جاء به إلا أحدٌ عَمِلَ أكثر من ذلك . رواه البخاري: 3293، ومسلم: 2691.",
       "sourceEn": "Al-Bukhari, 4/95, No. 3293, and Muslim, 4/2071, No. 2691. Ten times: Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, and Tuhfat Al-Akhyar by Ibn Baz, p. 44, and its virtue in: p. 146, hadith No. 255. Once when feeling lazy: Abu Dawood, No. 5077, Ibn Majah, No. 3798, Ahmad, No. 8719. See: Sahih Al-Targhib wal-Tarhib, 1/270, Sahih Abi Dawood, 3/957, Sahih Ibn Majah, 2/331, and Zad Al-Ma'ad, 2/377.",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها مائة مرة في يوم كانت له عدل عشر رقاب، وكُتِبَ له مائة حسنة، ومُحيت عنه مائة سيئة، وكانت له حرزاً من الشيطان يومه ذلك حتى يمسي، ولم يأت أحد بأفضل مما جاء به إلا أحد عمل أكثر من ذلك",
@@ -1908,7 +1908,7 @@ var CORPUS = {
       "transliteration": "Subhanal-lahi wabihamdih, AAadada khalqihi warida nafsih, wazinata AAarshih, wamidada kalimatih.",
       "repeatCount": 3,
       "timeOfDay": "morning",
-      "sourceAr": "مسلم، 4/ 2090، برقم 2726",
+      "sourceAr": "رواه مسلم: 2726.",
       "sourceEn": "Muslim 4/2090, No. 2726.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -1924,7 +1924,7 @@ var CORPUS = {
       "transliteration": "Allahumma innee as-aluka AAilman nafiAAan, warizqan tayyiban, waAAamalan mutaqabbalan.",
       "repeatCount": 1,
       "timeOfDay": "morning",
-      "sourceAr": "أخرجه ابن السني في عمل اليوم والليلة، برقم 54، وابن ماجه، برقم 925، وحسّن إسناده عبد القادر وشعيب الأرناؤوط في تحقيق زاد المعاد، 2/375، وتقدم برقم 73",
+      "sourceAr": "رواه النسائي في \"السنن الكبرى\": 9850، وابن ماجه: 925 واللفظ له.",
       "sourceEn": "It was narrated by Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 54, and by Ibn Majah, No. 925. The chain of transmission was classified as hasan by 'Abd al-Qadir and Shu'ayb al-Arna'ut in their verification of Zad Al-Ma'ad, 2/375.",
       "gradeAr": "حسن",
       "virtueAr": "",
@@ -1956,9 +1956,9 @@ var CORPUS = {
       "transliteration": "Allaahumma salli wa sallim 'alaa Nabiyyinaa Muhammadin",
       "repeatCount": 10,
       "timeOfDay": "morning",
-      "sourceAr": "من صلّى عليَّ حين يصبح عشراً، وحين يمسي عشراً، أدركته شفاعتي يوم القيامة أخرجه الطبراني بإسنادين: أحدهما جيد، انظر: مجمع الزوائد، 10/120، وصحيح الترغيب والترهيب، 1/273",
+      "sourceAr": "ابن أبي عاصم في الصلاة على النبي، برقم 61، والطبراني؛ جوّد إسناده المنذري وغيره، وضعفه العراقي والسخاوي، وتراجع الألباني عن تحسينه فضعفه في السلسلة الضعيفة، برقم 5788",
       "sourceEn": "It was narrated by Al-Tabarani with two isnads, one of which is good. See: Majma' Al-Zawa'id, 10/120, and Sahih Al-Targhib wal-Tarhib, 1/273 [No. 656], and Da'if Al-Targhib wal-Tarhib, No. 396, and in Al-Silsilah Al-Da'ifah, No. 5788.",
-      "gradeAr": "صحيح",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "من صلّى عليَّ حين يصبح عشراً، وحين يمسي عشراً، أدركته شفاعتي يوم القيامة",
       "virtueEn": "The Prophet (ﷺ) said: \"Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrection.",
       "rotationEligible": true
@@ -1972,9 +1972,9 @@ var CORPUS = {
       "transliteration": "Alḥamdulillahi waḥdah waṣ-ṣalatu was-salam `alā man lā nabiyya ba`dah.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "عن أنس يرفعه: ((لأن أقعد مع قوم يذكرون اللَّه تعالى من صلاة الغداة حتى تطلع الشمس أحبُّ إليَّ من أن أُعتق أربعة من ولد إسماعيل، ولأن أقعد مع قوم يذكرون اللَّه من صلاة العصر إلى أن تغرب الشمس أحبّ إليَّ من أن أعتق أربعة)). أبو داود، برقم 3667، وحسنه الألباني، في صحيح أبي داود، 2/698 .",
+      "sourceAr": "أبو داود، برقم 3667، وحسنه الألباني في صحيح الترغيب والترهيب، برقم 465",
       "sourceEn": "Anas (RA) said that he heard the Prophet (ﷺ) say: \"That I sit with people remembering Almighty Allah from the morning (Fajr) prayer until sunrise is more beloved to me than freeing four slaves from among the Children of Isma'il. That I sit with people remembering Allah from the afternoon ('Asr) prayer, until the sun sets, is more beloved to me than freeing four slaves from among the Children of Isma'il.\"This was reported by Abu Dawud (No. 3667). Al-Albani graded it good in Sahih Abu Dawud 2/698.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "The recommendation to begin supplication with praise to Allah the Exalted and extolling Him, followed by prayers upon the Messenger of Allah ﷺ.",
       "rotationEligible": true
@@ -1988,7 +1988,7 @@ var CORPUS = {
       "transliteration": "(A`ūdhu billāhi min ash-shaytāni 'r-rajīm)\nAllāhu lā ilāha illā huwa ‘l-Ḥayyul-Qayyūm,\nlā ta'khudhuhu sinatun wa lā nawm,\nlahu mā fis-samāwāti wa māfil-arḍ,\nman dhal-ladhī yashfa`u `indahu illā bi'idhnih,\nya`lamu mā bayna aydīhim wa mā khalfahum,\nwa lā yuḥīṭūna bishay'im-min `ilmihi illā bimā shā',\nwasi`a kursiyyuhus-samāwāti wal-arḍ,\nwa lā ya'ūduhu hifẓuhumā,\nwa huwal-`Aliyyu‘l-`Aẓīm.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "سورة البقرة، الآية: 255. من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح. أخرجه الحاكم، 1/562، وصححه الألباني في صحيح الترغيب والترهيب، 1/273، وعزاه إلى النسائي، والطبراني، وقال: ((إسناد الطبراني جيد))",
+      "sourceAr": "سورة البقرة، الآية: 255. النسائي في السنن الكبرى، برقم 10731، والطبراني في المعجم الكبير، برقم 541، وصححه الألباني في صحيح الترغيب والترهيب، برقم 662",
       "sourceEn": "It was reported by Al-Hakim 1 / 562, Al-Albani graded it as authentic in Sahihut-Targhib wat-Tarhib 1/273, and traces it to An-Nasa'i and At-Tabarani. He says that At-Tabarani's chain of transmission is reliable (Jayyid).",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح",
@@ -2004,7 +2004,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "evening",
-      "sourceAr": "أخرجه أبو داود، 4/ 322، برقم 5082، والترمذي، 5/ 567، برقم 3575، وانظر: صحيح الترمذي، 3/182، سورة الإخلاص وسورة الفلق وسورة الناس",
+      "sourceAr": "سورة الإخلاص، الآيات: 1-4؛ سورة الفلق، الآيات: 1-5؛ سورة الناس، الآيات: 1-6. أبو داود، برقم 5082، والترمذي، برقم 3575، وصححه الألباني في صحيح الترغيب والترهيب، برقم 649",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها ثلاث مرات حين يصبح وحين يمسي كفته من كل شيء",
       "rotationEligible": true
@@ -2034,7 +2034,7 @@ var CORPUS = {
       "transliteration": "Allahumma bika amsayna, wabika asbahna, wabika nahya, wabika namootu wa-ilaykal-maseer.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "الترمذي، 5/ 466، برقم 3391، وانظر: صحيح الترمذي 3/142",
+      "sourceAr": "البخاري في الأدب المفرد، برقم 1199، وأبو داود، برقم 5068، والترمذي، برقم 3391، وصححه الألباني في السلسلة الصحيحة، برقم 262",
       "sourceEn": "Al-Tirmidhi, 5/466, No. 3391, and see: Sahih Al-Tirmidhi 3/142.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -2050,7 +2050,7 @@ var CORPUS = {
       "transliteration": "Allahumma anta rabbee la ilaha illa ant, khalaqtanee wa-ana AAabduk, wa-ana AAala AAahdika wawaAAdika mas-tataAAt, aAAoothu bika min sharri ma sanaAAt, aboo-o laka biniAAmatika AAalay, wa-aboo-o bithanbee, faghfir lee fa-innahu la yaghfiruth-thunooba illa ant.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "أخرجه البخاري، 7/ 150، برقم 6306",
+      "sourceAr": "البخاري، برقم 6306 و6323",
       "sourceEn": "Narrated by Al-Bukhari, 7/150, No. 6306.",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها موقناً بها حين يمسي، فمات من ليلته دخل الجنة، وكذلك إذا أصبح",
@@ -2066,9 +2066,9 @@ var CORPUS = {
       "transliteration": "Allahumma innee amsaytu oshhiduka, wa-osshidu hamalata AAarshika, wamala-ikatika, wajameeAAa khalqika, annaka antal-lahu la ilaha illa ant, wahdaka la shareeka lak, wa-anna Muhammadan AAabduka warasooluka.",
       "repeatCount": 4,
       "timeOfDay": "evening",
-      "sourceAr": "أخرجه أبو داود، 4/ 317، برقم 5071، والبخاري في الأدب المفرد، برقم 1201، والنسائي في عمل اليوم والليلة، برقم 9، وابن السني، برقم 70، وحسّن سماحة الشيخ ابن باز ‘ إسناد النسائي، وأبي داود، في تحفة الأخيار، ص23",
+      "sourceAr": "أبو داود، برقم 5069، والنسائي في السنن الكبرى، برقم 9753، وحسنه ابن باز في تحفة الأخيار، ص23",
       "sourceEn": "It was narrated by Abu Dawood, 4/317, No. 5069, and by Al-Bukhari in Al-Adab Al-Mufrad, No. 1201, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 9, and by Ibn Al-Sunni, No. 70. Sheikh Ibn Baz classified the isnad of Al-Nasa'i and Abu Dawood as hasan in Tuhfat Al-Akhyar, p. 23.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "من قالها حين يصبح، أو يمسي أربع مرات، أعتقه اللَّه من النار",
       "virtueEn": "Allah will spare whoever says this four times in the morning or evening from the fire of Hell.",
       "rotationEligible": true
@@ -2082,7 +2082,7 @@ var CORPUS = {
       "transliteration": "Allahumma ma amsa bee min niAAmatin, aw bi-ahadin min khalqika, faminka wahdaka la shareeka lak, falakal-hamdu walakash-shukr.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "أخرجه أبو داود، 4/ 318، برقم 5075، والنسائي في عمل اليوم والليلة، برقم 7، وابن السني، برقم 41، وابن حبان، ((موارد)) برقم 2361، وحسّن ابن باز ‘ إسناده في تحفة الأخيار، ص24",
+      "sourceAr": "أبو داود، برقم 5073، والنسائي في عمل اليوم والليلة، برقم 7، وابن السني، برقم 41، وابن حبان في الموارد، برقم 2361، وحسّن ابن باز إسناده في تحفة الأخيار، ص24",
       "sourceEn": "It was narrated by Abu Dawood, 4/318, No. 5073, and by Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 7, and by Ibn Al-Sunni, No. 41, and by Ibn Hibban in Mawarid, No. 2361. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 24.",
       "gradeAr": "حسن",
       "virtueAr": "من قالها حين يصبح فقد أدَّى شكر يومه، ومن قالها حين يمسي فقد أدَّى شكر ليلته",
@@ -2098,9 +2098,9 @@ var CORPUS = {
       "transliteration": "(Allahumma AAafinee fee badanee, allahumma AAafinee fee samAAee, allahumma AAafinee fee basaree, la ilaha illa ant.) (Allahumma innee aAAoothu bika minal-kufr, walfaqr, wa-aAAoothu bika min AAathabil-qabr, la ilaha illa ant.)",
       "repeatCount": 3,
       "timeOfDay": "evening",
-      "sourceAr": "أبو داود، 4/ 324، برقم 5092، وأحمد، 5/ 42، برقم 20430، والنسائي في عمل اليوم والليلة، برقم 22، وابن السني، برقم 69، والبخاري في الأدب المفرد، برقم 701، وحسّن العلامة ابن باز ‘ إسناده في تحفة الأخيار، ص26",
+      "sourceAr": "أبو داود، برقم 5090، والنسائي في السنن الكبرى، برقم 9766، وحسنه ابن باز في تحفة الأخيار، ص26",
       "sourceEn": "Abu Dawud 4/324, Ahmad 5/42, An-Nasa'i, 'Amalul-Yawm wal-Laylah (No. 22), Ibn As-Sunni (No. 69), Al-Bukhari Al-'Adab Al-Mufrad. Its chain of transmission is good (Hasan), Ibn Baz, p. 26.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "",
       "rotationEligible": true
@@ -2116,7 +2116,7 @@ var CORPUS = {
       "timeOfDay": "evening",
       "sourceAr": "أخرجه ابن السني، برقم 71 مرفوعاً، وأبو داود موقوفاً، 4/ 321، برقم 5081، وصحّح إسناده شعيب وعبدالقادر الأرناؤوط. انظر: زاد المعاد 2/376",
       "sourceEn": "It was narrated by Ibn As-Sunni, No. 71, attributed directly to the Prophet (Marfu'), and by Abu Dawud as a statement of a Companion (Mawquf), 4/321, No. 5081. The chain of transmission was authenticated by Shu'ayb and 'Abd al-Qadir al-Arna'ut. See: Zad Al-Ma'ad 2/376.",
-      "gradeAr": "صحيح",
+      "gradeAr": "موقوف مختلف فيه",
       "virtueAr": "من قالها حين يصبح وحين يمسي سبع مرات كفاه اللَّه ما أهمّه من أمر الدنيا والآخرة",
       "virtueEn": "Allah will grant whoever recites this seven times in the morning or evening whatever he desires from this world or the next",
       "rotationEligible": true
@@ -2130,7 +2130,7 @@ var CORPUS = {
       "transliteration": "Allahumma innee as-alukal-AAafwa walAAafiyah, fid-dunya wal-akhirah, allahumma innee as-alukal-AAafwa walAAafiyah fee deenee, wadunyaya wa-ahlee, wamalee, allahummas-tur AAawratee, wa-amin rawAAatee, allahummah-fathnee min bayni yaday, wamin khalfee, waAAan yameenee, waAAan shimalee, wamin fawqee, wa-aAAoothu biAAathamatika an oghtala min tahtee.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "أبو داود، برقم 5074، وابن ماجه، برقم 3871، وانظر: صحيح ابن ماجه، 2/332",
+      "sourceAr": "أبو داود، برقم 5074، وابن ماجه، برقم 3871، وصححه الألباني في صحيح موارد الظمآن، برقم 2001",
       "sourceEn": "Abu Dawood, No. 5074, and Ibn Majah, No. 3871. See: Sahih Ibn Majah, 2/332.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -2146,7 +2146,7 @@ var CORPUS = {
       "transliteration": "Allahumma AAalimal-ghaybi washshahadah, fatiras-samawati wal-ard, rabba kulli shayin wamaleekah, ashhadu an la ilaha illa ant, aAAoothu bika min sharri nafsee wamin sharrish-shaytani washirkih, waan aqtarifa AAala nafsee soo-an aw ajurrahu ila muslim.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "الترمذي، برقم 3392، وأبو داود، برقم 5067،. وانظر: صحيح الترمذي، 3/142",
+      "sourceAr": "أبو داود، برقم 5067، والترمذي، برقم 3392 و3529، وصححه الألباني في صحيح الجامع، برقم 4402",
       "sourceEn": "Al-Tirmidhi, No. 3392, and Abu Dawood, No. 5067. See: Sahih Al-Tirmidhi, 3/142.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -2162,7 +2162,7 @@ var CORPUS = {
       "transliteration": "Bismil-lahil-lathee la yadurru maAAas-mihi shay-on fil-ardi wala fis-sama-i wahuwas-sameeAAul-AAaleem.",
       "repeatCount": 3,
       "timeOfDay": "evening",
-      "sourceAr": "أخرجه أبو داود، 4/ 323، برقم، 5088، والترمذي، 5/ 465، برقم 3388، وابن ماجه، برقم 3869، وأحمد، برقم 446. وانظر: صحيح ابن ماجه، 2/332، وحسّن إسناده العلامة ابن باز ‘ في تحفة الأخيار، ص39",
+      "sourceAr": "أبو داود، برقم 5088، والترمذي، برقم 3388، وصححه الألباني في صحيح الجامع، برقم 5745",
       "sourceEn": "It was narrated by Abu Dawood, 4/323, No. 5088, Al-Tirmidhi, 5/465, No. 3388, Ibn Majah, No. 3869, and Ahmad, No. 446. See: Sahih Ibn Majah, 2/332. Sheikh Ibn Baz classified the isnad as hasan in Tuhfat Al-Akhyar, p. 39.",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها ثلاثاً إذا أصبح، وثلاثاً إذا أمسى لم يضره شيء",
@@ -2178,8 +2178,8 @@ var CORPUS = {
       "transliteration": "Radeetu billahi rabban wabil-islami deenan wabiMuhammadin nabiyya.",
       "repeatCount": 3,
       "timeOfDay": "evening",
-      "sourceAr": "أحمد، 4/ 337، برقم 18967، والنسائي في عمل اليوم والليلة، برقم 4، وابن السني، برقم 68، وأبو داود، 4/ 318، برقم 1531، والترمذي، 5/ 465، برقم، 3389، وحسّنه ابن باز ‘ في تحفة الأخيار ص39",
-      "sourceEn": "Ahmad, 4/337, No. 18967, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 4, Ibn Al-Sunni, No. 68, Abu Dawood, 4/318, No. 1531, and Al-Tirmidhi, 5/465, No. 3389. Sheikh Ibn Baz classified it as hasan in Tuhfat Al-Akhyar, p. 39.",
+      "sourceAr": "أبو داود، برقم 5072، والترمذي، برقم 3389، والنسائي في عمل اليوم والليلة، برقم 4، وأحمد، برقم 18967، وحسّنه ابن باز في تحفة الأخيار، ص39",
+      "sourceEn": "Abu Dawud 5072, Al-Tirmidhi 3389, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah 4, and Ahmad 18967. Ibn Baz classified it as hasan in Tuhfat Al-Akhyar, p. 39.",
       "gradeAr": "حسن",
       "virtueAr": "من قالها ثلاثاً حين يصبح وثلاثاً حين يمسي كان حقاً على اللَّه أن يرضيه يوم القيامة",
       "virtueEn": "Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.",
@@ -2194,9 +2194,9 @@ var CORPUS = {
       "transliteration": "Ya hayyu ya qayyoom, birahmatika astagheeth, aslih lee sha/nee kullah, wala takilnee ila nafsee tarfata AAayn.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "الحاكم وصححه، ووافقه الذهبي، 1/545، وانظر: صحيح الترغيب والترهيب، 1/273",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 10330، والبزار، برقم 6368، وحسنه الألباني في صحيح الترغيب والترهيب، برقم 661",
       "sourceEn": "Its chain of transmission is sound (Sahih), Al-Hakim 1/545, see Albani, Sahihut-Targhib wat-Tarhib, 1/273.",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "virtueEn": "",
       "rotationEligible": true
@@ -2210,7 +2210,7 @@ var CORPUS = {
       "transliteration": "Amsayna wa-amsal-mulku lillahi rabbil-AAalameen, allahumma innee as-aluka khayra hathihil-laylah, fat-haha, wanasraha, wanooraha, wabarakataha, wahudaha, wa-aAAoothu bika min sharri ma feeha, washarri ma baAAdaha.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "أبو داود، 4/ 322، برقم 5084، وحسن إسناده شعيب وعبد القادر الأرناؤوط في تحقيق زاد المعاد، 2/373",
+      "sourceAr": "أبو داود، برقم 5084، وحسنه الألباني في صحيح الجامع، برقم 352",
       "sourceEn": "Abu Dawud 4/322. Its transmission chain is good (Hasan). See also Ibn Al-Qayyim, Zadul- Ma'ad 2/273.",
       "gradeAr": "حسن",
       "virtueAr": "",
@@ -2226,7 +2226,7 @@ var CORPUS = {
       "transliteration": "Amsayna AAala fitratil-islam, waAAala kalimatil-ikhlas, waAAala deeni nabiyyina Muhammad ﷺ, waAAala millati abeena Ibraheem, haneefan musliman wama kana minal-mushrikeen.",
       "repeatCount": 1,
       "timeOfDay": "evening",
-      "sourceAr": "أحمد، 3/ 406، و407، برقم 15360، ورقم 15563، وابن السني في عمل اليوم والليلة، برقم 34، وانظر: صحيح الجامع، 4/209",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 9754، وأحمد، برقم 15363، وصححه الألباني في السراج المنير، برقم 7195",
       "sourceEn": "Ahmad, 3/406 and 407, nos. 15360 and 15563, and Ibn Al-Sunni in 'Amal Al-Yawm wal-Laylah, No. 34. See: Sahih Al-Jami', 4/209.",
       "gradeAr": "صحيح",
       "virtueAr": "",
@@ -2258,11 +2258,11 @@ var CORPUS = {
       "transliteration": "La ilaha illal-lah, wahdahu la shareeka lah, lahul-mulku walahul-hamd, wahuwa AAala kulli shay-in qadeer.",
       "repeatCount": 10,
       "timeOfDay": "evening",
-      "sourceAr": "عشرَ مرَّات: صحيح البخاري: 6404 / صحيح مسلم: 2693، النسائي في عمل اليوم والليلة، برقم 24، وانظر: صحيح الترغيب والترهيب، 1/272، وتحفة الأخيار لابن باز ‘، ص44، وانظر فضلها في :ص146، حديث، رقم 255 مرَّةً واحدةً عندَ الكَسَلِ: أبو داود، برقم 5077، وابن ماجه، برقم 3798، وأحمد، برقم 8719، وانظر: صحيح الترغيب والترهيب، 1/270، وصحيح أبي داود، 3/957، وصحيح ابن ماجه، 2/331، وزاد المعاد، 2/377",
+      "sourceAr": "النسائي في السنن الكبرى، برقم 9768، وأحمد، برقم 23568، وصححه الألباني في صحيح الترغيب والترهيب، برقم 660؛ وللمرة الواحدة عند الكسل: أبو داود، برقم 5077، والنسائي في السنن الكبرى، برقم 9771، وصححه الألباني في صحيح الترغيب والترهيب، برقم 656",
       "sourceEn": "Sahih Al-Bukhari: 6404, Sahih Muslim: 2693, Al-Nasa'i in 'Amal Al-Yawm wal-Laylah, No. 24. See: Sahih Al-Targhib wal-Tarhib, 1/272, Tuhfat Al-Akhyar by Ibn Baz, p. 44, and its virtue in: p. 146, hadith No. 255. Once when feeling lazy: Abu Dawood, No. 5077, Ibn Majah, No. 3798, Ahmad, No. 8719. See: Sahih Al-Targhib wal-Tarhib, 1/270, Sahih Abi Dawood, 3/957, Sahih Ibn Majah, 2/331, and Zad Al-Ma'ad, 2/377.",
       "gradeAr": "صحيح",
-      "virtueAr": "عشرَ مرَّات أَوْ مرَّةً واحدةً عندَ الكَسَلِ، ومن قالها عَشْرَ مِرَارٍ كَانَ كَمَنْ أَعْتَقَ أَرْبَعَةَ أَنْفُسٍ مِنْ وَلَدِ إِسْمَاعِيلَ.",
-      "virtueEn": "Ten times or once when feeling lazy, and whoever says it ten times, it is as if he has freed four souls from the descendants of Isma'il.",
+      "virtueAr": "من قالها عشر مرات كان كمن أعتق أربعة أنفس من ولد إسماعيل",
+      "virtueEn": "Whoever says it ten times receives the reward of freeing four descendants of Ishmael.",
       "rotationEligible": true
     },
     {
@@ -2274,7 +2274,7 @@ var CORPUS = {
       "transliteration": "aAAoothu bikalimatil-lahit-tammati min sharri ma khalaq.",
       "repeatCount": 3,
       "timeOfDay": "evening",
-      "sourceAr": "، أخرجه أحمد، 2/ 290، برقم 7898، والنسائي في عمل اليوم والليلة، برقم 590، وابن السني، برقم 68، وانظر: صحيح الترمذي، 3/187، وصحيح ابن ماجه، 2/266، وتحفة الأخيار لابن باز، ص45",
+      "sourceAr": "من قالها حين يُمسي ثلاث مراتٍ لم تضرَّه حُمَةٌ تلك الليلة . رواه الترمذي: 3604، والنسائي في \"السنن الكبرى\": 10351، وأحمد: 7898، وصححه الألباني في \"صحيح الترغيب والترهيب\": 652.",
       "sourceEn": "Ahmad 2/ 290, An-Nasa'i, 'Amalul-Yawm wal-Laylah No. 590, At-Tirmidhi 3/187, Ibn As-Sunni No. 68. According to Al-Albani, Ibn Majah's (2/266) chain of transmission is sound (Sahih), and following Ibn Baz 45, At-Tirmidhi's report is good (Hasan).",
       "gradeAr": "صحيح",
       "virtueAr": "من قالها حين يمسي ثلاث مرات لم تضرّه حُمَة تلك الليلة",
@@ -2304,9 +2304,9 @@ var CORPUS = {
       "transliteration": "Allaahumma salli wa sallim 'alaa Nabiyyinaa Muhammadin",
       "repeatCount": 10,
       "timeOfDay": "evening",
-      "sourceAr": "من صلّى عليَّ حين يصبح عشراً، وحين يمسي عشراً، أدركته شفاعتي يوم القيامة أخرجه الطبراني بإسنادين: أحدهما جيد، انظر: مجمع الزوائد، 10/120، وصحيح الترغيب والترهيب، 1/273",
+      "sourceAr": "ابن أبي عاصم في الصلاة على النبي، برقم 61، والطبراني؛ جوّد إسناده المنذري وغيره، وضعفه العراقي والسخاوي، وتراجع الألباني عن تحسينه فضعفه في السلسلة الضعيفة، برقم 5788",
       "sourceEn": "It was narrated by Al-Tabarani with two isnads, one of which is good. See: Majma' Al-Zawa'id, 10/120, and Sahih Al-Targhib wal-Tarhib, 1/273 [No. 656], and Da'if Al-Targhib wal-Tarhib, No. 396, and in Al-Silsilah Al-Da'ifah, No. 5788.",
-      "gradeAr": "صحيح",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "من صلّى عليَّ حين يصبح عشراً، وحين يمسي عشراً، أدركته شفاعتي يوم القيامة",
       "virtueEn": "The Prophet (ﷺ) said: \"Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrection.",
       "rotationEligible": true
@@ -2320,7 +2320,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "night",
-      "sourceAr": "البخاري مع الفتح، 9/ 62، برقم 5017، ومسلم، برقم 2192",
+      "sourceAr": "سورة الإخلاص، الآيات: 1-4؛ سورة الفلق، الآيات: 1-5؛ سورة الناس، الآيات: 1-6. رواه البخاري، برقم 5017.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2334,7 +2334,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "سورة البقرة، الاية: 255، من قرأها إذا أوى إلى فراشه فإنه لن يزال عليه من اللَّه حافظ ولا يقربه شيطان حتى يصبح، البخاري مع الفتح، 4/ 487، برقم 2311",
+      "sourceAr": "سورة البقرة، الآية: 255. البخاري، برقم 2311",
       "gradeAr": "صحيح",
       "virtueAr": "من قرأها إذا أوى إلى فراشه فإنه لن يزال عليه من اللَّه حافظ ولا يقربه شيطان حتى يصبح",
       "rotationEligible": false
@@ -2348,7 +2348,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "من قرأهما في ليلة كفتاه، البخاري مع الفتح، 9/ 94، برقم 4008، ومسلم، 1/ 554، برقم 807، والآيتان من سورة البقرة، 285-286",
+      "sourceAr": "سورة البقرة، الآيتان: 285-286. البخاري، برقم 4008، ومسلم، برقم 807",
       "gradeAr": "صحيح",
       "virtueAr": "من قرأهما في ليلة كفتاه",
       "rotationEligible": false
@@ -2362,9 +2362,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "إذا قام أحدكم من فراشه ثم رجع إليه فلينفضه بصَنِفَةِ إزاره ثلاث مرات، وليُسمِّ اللَّه؛ فإنه لا يدري ما خلفه عليه بعده، وإذا اضطجع فليقل:..)) الحديث، [ومعنى بصَنِفة إزاره: طَرَفه مِمَّا يَلِي طُرَّته]. النهاية في غريب الحديث والأثر (صنف البخاري مع الفتح، 11/ 126، برقم 6320. ومسلم، 4/ 2084، برقم 2714",
+      "sourceAr": "إذا أوى أحدُكم إلى فِراشه، فليأخذ داخلة إزاره، فلينفض بها فِراشه، ولْيُسَمِّ الله؛ فإنه لا يعلم ما خَلَفَه بعده على فِراشه، فإذا أن يضطجع فليضطجع على شِقِّه الأيمن، وليقل... الحديث. رواه بنحوه: البخاري: 6320، ومسلم: 2714. وداخلة الإزار: طَرَفُه وحاشيتُه من داخل. يُنظَر: \"النهاية\" لابن الأثير: 2/ 107.",
       "gradeAr": "صحيح",
-      "virtueAr": "إذا قام أحدكم من فراشه ثم رجع إليه فلينفضه بصَنِفَةِ إزاره ثلاث مرات، وليُسمِّ اللَّه؛ فإنه لا يدري ما خلفه عليه بعده، وإذا اضطجع فليقل:..",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -2376,7 +2376,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "أخرجه مسلم، 4/ 2083، برقم 2712، وأحمد بلفظه، 2/ 79، برقم 5502",
+      "sourceAr": "رواه بنحوه: مسلم: 2712، وأحمد: 5502.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2390,9 +2390,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "night",
-      "sourceAr": "((كان صلى الله عليه وسلم إذا أراد أن يرقد وضع يده اليمنى تحت خدِّه، ثم يقول: ...)) الحديث أبو داود بلفظه، 4/ 311، برقم 5045، والترمذي، برقم 3398، وانظر: صحيح الترمذي، 3/143، وصحيح أبي داود، 3/ 240",
+      "sourceAr": "كان  إذا أراد أن يرقد وضع يده اليمنى تحت خدِّه، ثم يقول ذلك. رواه أبو داود: 5045، والترمذي: 3398، والنسائي في \"السنن الكبرى\": 10530، وصححه الألباني في \"صحيح الجامع\": 4656.",
       "gradeAr": "صحيح",
-      "virtueAr": "كان إذا أراد أن يرقد وضع يده اليمنى تحت خدِّه، ثم يقول: ..",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -2404,7 +2404,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "البخاري مع الفتح، 11/ 113، برقم 6324، ومسلم، 4/ 2083، برقم 2711",
+      "sourceAr": "رواه البخاري: 6324 واللفظ له، ومسلم: 2711.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2418,7 +2418,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 33,
       "timeOfDay": "night",
-      "sourceAr": "البخاري مع الفتح، 7/ 71، برقم 3705، ومسلم، 4/ 2091، برقم 2726",
+      "sourceAr": "رواه البخاري، برقم 3705، ومسلم، برقم 2727.",
       "gradeAr": "صحيح",
       "virtueAr": "من قال ذلك عندما يأوي إلى فراشه كان خيراً له من خادم",
       "rotationEligible": false
@@ -2432,7 +2432,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 33,
       "timeOfDay": "night",
-      "sourceAr": "البخاري مع الفتح، 7/ 71، برقم 3705، ومسلم، 4/ 2091، برقم 2726",
+      "sourceAr": "رواه البخاري، برقم 3705، ومسلم، برقم 2727.",
       "gradeAr": "صحيح",
       "virtueAr": "من قال ذلك عندما يأوي إلى فراشه كان خيراً له من خادم",
       "rotationEligible": false
@@ -2446,7 +2446,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 34,
       "timeOfDay": "night",
-      "sourceAr": "البخاري مع الفتح، 7/ 71، برقم 3705، ومسلم، 4/ 2091، برقم 2726",
+      "sourceAr": "رواه البخاري، برقم 3705، ومسلم، برقم 2727.",
       "gradeAr": "صحيح",
       "virtueAr": "من قال ذلك عندما يأوي إلى فراشه كان خيراً له من خادم",
       "rotationEligible": false
@@ -2460,7 +2460,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "مسلم، 4/ 2084، برقم 2713",
+      "sourceAr": "رواه مسلم: 2713.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2474,7 +2474,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "مسلم، 4/ 2085، برقم 2715",
+      "sourceAr": "رواه مسلم: 2715.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2488,7 +2488,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "أبو داود، 4/ 317، برقم 5067، والترمذي، برقم 3629، وانظر: صحيح الترمذي 3/142",
+      "sourceAr": "رواه بنحوه: أبو داود: 5067، والترمذي: 3392 و3529، وصححه الألباني في \"صحيح الجامع\": 4402.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2502,7 +2502,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "الترمذي، برقم 3404، والنسائي في عمل اليوم والليلة، برقم 707، وانظر: صحيح الجامع 4/255 سورة السجدة",
+      "sourceAr": "سورة السجدة، الآيات: 1-30. الترمذي، برقم 3404، والنسائي في السنن الكبرى، برقم 10475، وصححه الألباني في صحيح الجامع، برقم 4873",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2516,7 +2516,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "الترمذي، برقم 3404، والنسائي في عمل اليوم والليلة، برقم 707، وانظر: صحيح الجامع 4/255 سورة تبارك",
+      "sourceAr": "سورة الملك، الآيات: 1-30. الترمذي، برقم 3404، والنسائي في السنن الكبرى، برقم 10475، وصححه الألباني في صحيح الجامع، برقم 4873",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2530,9 +2530,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "night",
-      "sourceAr": "إذا أخذت مضجعك فتوضأ وضوءك للصلاة، ثم اضطجع على شقك الأيمن، ثم قل: ... قال صلى الله عليه وسلم لمن قال ذلك: ((فإن مُتَّ مُتَّ على الفطرة)). البخاري مع الفتح، 11/ 113، برقم 6313، ومسلم، 4، 2081، برقم 2710",
+      "sourceAr": "أَمَرَ رسول الله  رجلًا إذا أخذ مَضْجَعَه أن يتوضأ وضوءه للصلاة، ثم يضطجع على شِقِّه الأيمن، ثم يقول هذا الذكر، وقال  له: فإن مُتَّ مُتَّ على الفطرة . رواه البخاري: 6311 و6313 واللفظ له، ومسلم: 2710.",
       "gradeAr": "صحيح",
-      "virtueAr": "إذا أخذت مضجعك فتوضأ وضوءك للصلاة، ثم اضطجع على شقك الأيمن، ثم قل: ... فإن مُتَّ مُتَّ على الفطرة",
+      "virtueAr": "فإن مت مت على الفطرة",
       "rotationEligible": false
     },
     {
@@ -2544,9 +2544,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "يقول ذلك إذا تقلب من جنب إلى جنب في الليل. أخرجه الحاكم، وصححه ووافقه الذهبي، 1/540، والنسائي في عمل اليوم والليلة، برقم 202، وابن السني، برقم 757، وانظر: صحيح الجامع 4/213",
+      "sourceAr": "يقول ذلك إذا تقلَّب من جنبٍ إلى جنبٍ في الليل. رواه النسائي في \"السنن الكبرى\": 7641، وابن حبان: 5530، وصححه الألباني في \"صحيح الجامع\": 4693.",
       "gradeAr": "صحيح",
-      "virtueAr": "يقول ذلك إذا تقلب من جنب إلى جنب في الليل",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -2558,8 +2558,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 12، برقم 3893، والترمذي، برقم 3528، وانظر: صحيح الترمذي، 3/171",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه بنحوه: أبو داود: 3893، والترمذي: 3528، والنسائي في \"السنن الكبرى\": 10533، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 1601.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -2628,7 +2628,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 1773، برقم 2263",
+      "sourceAr": "رواه البخاري: 6995، ومسلم: 2261. رواه البخاري: 7044، ومسلم: 2261، 2262. رواه البخاري: 7044، ومسلم: 2261 و2263. رواه مسلم: 2262. رواه البخاري: 7017، ومسلم: 2263.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2642,7 +2642,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن الأربعة، وأحمد، والدارمي، والبيهقي: أبو داود، برقم 1425، والترمذي، برقم 464، والنسائي، برقم 1744، وابن ماجه، برقم 1178، وأحمد، برقم 1718، والدارمي، برقم 1592، والحاكم، 3/ 172، والبيهقي، 2/ 209، وما بين المعقوفين للبيهقي، وانظر: صحيح الترمذي، 1/144، وصحيح ابن ماجه، 1/194، وإرواء الغليل للألباني، 2/172",
+      "sourceAr": "رواه بنحوه: أبو داود: 1425، والترمذي: 464، وصححه الألباني في \"صحيح سنن أبي داود\": 1281.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2656,7 +2656,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن الأربعة، وأحمد: أبو داود، برقم 1427، والترمذي، برقم 3566، والنسائي، برقم 1746، وابن ماجه، برقم 1179، وأحمد، برقم 751 . انظر:صحيح الترمذي، 3/180، وصحيح ابن ماجه، 1/194، والإرواء، 2/175",
+      "sourceAr": "رواه أبو داود: 1427 واللفظ له، والترمذي: 3566، من حديث عليٍّ  ، وصححه الألباني في \"صحيح سنن أبي داود\": 1282، ورواه مسلم: 486 من حديث عائشة رضي الله عنها.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2670,7 +2670,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه البيهقي في السنن الكبرى، وصحَّح إسناده، 2/211، وقال الشيخ الألباني في إرواء الغليل: ((وهذا إسناد صحيح))، 2/170. وهو موقوف على عمر",
+      "sourceAr": "رواه البيهقي في \"السنن الكبرى\": 3187 واللفظ له، وعبدالرزاق في \"المصنف\": 5108، وصححه الألباني في \"إرواء الغليل\": 428، وهو موقوفٌ على عمر  .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2684,7 +2684,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "رواه النسائي، 3/ 244، برقم 1734، والدارقطني، 2/ 31، وغيرهما، وما بين المعقوفين زيادة للدارقطني 2/31، برقم 2، وإسناده صحيح، انظر: زاد المعاد بتحقيق شعيب الأرناؤوط وعبدالقادر الأرناؤوط، 1/337",
+      "sourceAr": "رواه بنحوه: أبو داود: 1430، والنسائي: 1699، والطبراني في \"المعجم الأوسط\": 8115، والدارقطني: 1659 و1660، وصححه الألباني في \"صحيح سنن أبي داود\": 1284.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2698,7 +2698,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 1/ 391، برقم 3712، وصححه الألباني في سلسلة الأحاديث الصحيحة، 1/ 337",
+      "sourceAr": "رواه أحمد: 3712، وابن أبي شيبة في \"المصنف\": 31289 واللفظ له، وصححه الألباني في \"السلسلة الصحيحة\": 199.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2712,9 +2712,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 158، برقم: 2893، كان الرسول -صلى الله عليه وسلم- يكثر من هذا الدعاء. انظر: البخاري مع الفتح، 11/173، وسيأتي ص 89، برقم 137",
+      "sourceAr": "كان  يُكثِر أن يدعو بهذا الدعاء. رواه البخاري: 2893.",
       "gradeAr": "صحيح",
-      "virtueAr": "كان الرسول -صلى الله عليه وسلم- يكثر من هذا الدعاء",
+      "virtueAr": "",
       "rotationEligible": true
     },
     {
@@ -2726,7 +2726,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 154، برقم 6345، ومسلم، 4/ 2092، برقم 2730",
+      "sourceAr": "رواه البخاري: 6346، ومسلم: 2730.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2740,8 +2740,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 324، برقم 5090، وأحمد، 5/ 42، برقم 20430، وحسّنه الألباني في صحيح أبي داود، 3/959",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 5090، والنسائي في \"السنن الكبرى\": 10412، وأحمد: 20430، وحسنه الألباني في \"صحيح الجامع\": 3388.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -2754,7 +2754,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 529، برقم 3505، والحاكم وصححه ووافقه الذهبي، 1/505، وانظر: صحيح الترمذي، 3/168",
+      "sourceAr": "رواه الترمذي: 3505، والنسائي في \"السنن الكبرى\": 10417، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1644.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2768,7 +2768,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 2/ 87، برقم 1525، وابن ماجه، برقم 3882، وانظر: صحيح ابن ماجه، 2/335",
+      "sourceAr": "رواه أبو داود: 1525، والنسائي في \"السنن الكبرى\": 10408، وابن ماجه: 3882، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1824.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2782,7 +2782,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 89، برقم 1537، وصححه الحاكم ووافقه الذهبي، 2/142",
+      "sourceAr": "رواه أبو داود: 1537، والنسائي في \"السنن الكبرى\": 10362، وصححه الألباني في \"صحيح سنن أبي داود\": 1375.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2796,7 +2796,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 42، برقم 2632، والترمذي، 5/ 572، برقم 3584، وانظر: صحيح الترمذي، 3/183",
+      "sourceAr": "رواه بنحوه: أبو داود: 2632، والترمذي: 3584، وصححه الألباني في \"صحيح سنن أبي داود\": 2366.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2810,7 +2810,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 5/ 172، برقم 4563",
+      "sourceAr": "رواه البخاري: 4563.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2824,7 +2824,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري في الأدب المفرد، برقم 707، وصححه الألباني في صحيح الأدب المفرد، برقم 545",
+      "sourceAr": "رواه البخاري في \"الأدب المفرد\": 707 واللفظ له، وابن أبي شيبة في \"المصنف\": 31134، وصححه الألباني في \"صحيح الترغيب والترهيب\": 2237، وهو موقوفٌ على عبدالله بن مسعودٍ  .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2838,7 +2838,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "البخاري في الأدب المفرد برقم 708، وصححه الألباني في صحيح الأدب المفرد، برقم 546",
+      "sourceAr": "رواه البخاري في \"الأدب المفرد\": 708، وابن أبي شيبة في \"المصنف\": 31136 واللفظ له، وصححه الألباني في \"صحيح الترغيب والترهيب\": 2238، وهو موقوفٌ على ابن عبَّاسٍ رضي الله عنهما.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2852,7 +2852,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 3/ 1362، برقم 1742",
+      "sourceAr": "رواه البخاري: 4115، ومسلم: 1742.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2866,7 +2866,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2300، برقم 3005",
+      "sourceAr": "رواه مسلم: 3005.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2908,7 +2908,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 119- 120، برقم 134",
+      "sourceAr": "رواه مسلم، برقم 134، وبمعناه البخاري، برقم 3276.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2923,7 +2923,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "سورة الحديد، الآية: 3. أبو داود، 4/ 329، برقم 5110، وحسنه الألباني في صحيح أبي داود، 3/962",
-      "gradeAr": "صحيح",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -2936,8 +2936,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 560، برقم 3563، وانظر: صحيح الترمذي، 3/180",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه الترمذي: 3563، وأحمد: 1319، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 1820.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -2950,7 +2950,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 158، برقم 2893، وتقدم ص 83، برقم 121",
+      "sourceAr": "رواه البخاري: 2893.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2964,7 +2964,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 1729، برقم 2203، من حديث عثمان بن أبي العاص -رضى الله عنه-، وفيه ففعلت ذلك، فأذهبه اللَّه عني",
+      "sourceAr": "رواه بنحوه مسلم: 2203، من حديث عثمان بن أبي العاص  ، وفيه: \"ففعلتُ ذلك، فأذهبَه الله عني\".",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -2978,7 +2978,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه ابن حبان في صحيحه، برقم 2427 (موارد)، وابن السني، برقم 351، وقال الحافظ: ((هذا حديث صحيح))، وصححه عبد القادر الأرناؤوط في تخريج الأذكار للنووي، ص106",
+      "sourceAr": "رواه ابن حبان: 974، وابن السني في \"عمل اليوم والليلة\": 351، وصححه الألباني في \"السلسلة الصحيحة\": 2886.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -2992,7 +2992,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 86، برقم 1521، والترمذي، 2/ 257، برقم 406، وصححه الألباني في صحيح أبي داود، 1/283",
+      "sourceAr": "رواه أبو داود: 1521 واللفظ له، والترمذي: 406، وصححه الألباني في \"صحيح سنن أبي داود\": 1361.",
       "gradeAr": "صحيح",
       "virtueAr": "مَا مِنْ عَبْدٍ يُذنِبُ ذَنْباً فَيُحْسِنُ الطُّهُورَ، ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ، ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلاَّ غَفَرَ اللَّهُ لَهُ",
       "rotationEligible": false
@@ -3006,7 +3006,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 203، برقم ، وابن ماجه، 1/ 265، برقم 807، وتقدم تخريجه برقم 31، وانظر: سورة المؤمنون، الآيتان: 97-98",
+      "sourceAr": "سورة المؤمنون، الآيتان: 97-98. أبو داود، برقم 764، وابن ماجه، برقم 807",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -3020,9 +3020,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 291، برقم 389، والبخاري، 1/ 151، برقم 608",
+      "sourceAr": "رواه البخاري، برقم 608، ومسلم، برقم 389.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "إذا نودي للصلاة أدبر الشيطان حتى لا يسمع التأذين",
       "rotationEligible": true
     },
     {
@@ -3034,9 +3034,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "لا تجعلوا بيوتكم مقابر، إن الشيطان ينفر من البيت الذي تُقرأ فيه سورة البقرة))، رواه مسلم، 1/ 539، برقم 780، ومما يطرد الشيطان أذكار الصباح والمساء، والنوم والاستيقاظ، وأذكار دخول المنزل والخروج منه، وأذكار دخول المسجد والخروج منه، وغير ذلك من الأذكار المشروعة، مثل: قراءة آية الكرسي عند النوم، والآيتين الأخيرتين من سورة البقرة، ومن قال: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير مائة مرة، كانت له حرزاً من الشيطان يومه كله، وكذا الأذان يطرد الشيطان",
+      "sourceAr": "رواه مسلم، برقم 780.",
       "gradeAr": "صحيح",
-      "virtueAr": "انقر مطولا",
+      "virtueAr": "الشيطان ينفر من البيت الذي تُقرأ فيه سورة البقرة",
       "rotationEligible": true
     },
     {
@@ -3048,7 +3048,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "((المؤمن القوي خير وأحبّ إلى اللَّه من المؤمن الضعيف، وفي كلٍّ خير، احرص على ما ينفعك، واستعن باللَّهِ ولا تعجز، وإن أصابك شيء فلا تقل: لو أني فعلت كان كذا وكذا، ولكن قل قدَرُ اللَّه وما شاء فعل، فإنَّ لو تفتح عمل الشيطان)). مسلم، 4/ 2052، برقم 2664",
+      "sourceAr": "المؤمن القويُّ خيرٌ وأحبُّ إلى الله من المؤمن الضعيف، وفي كلٍّ خيرٌ. احرِص على ما ينفعك، واستعِن بالله ولا تَعْجِزْ، وإن أصابك شيءٌ فلا تَقُلْ: لو أني فعلتُ كان كذا وكذا، ولكن قُلْ: قدَرُ الله، وما شاء فَعَلَ؛ فإنَّ لو تفتح عمل الشيطان . رواه مسلم: 2664.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3063,7 +3063,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "ذُكِرَ من كلام الحسن البصري. انظر: تحفة المودود لابن القيم، ص 20، وعزاه لابن المنذر في الأوسط",
-      "gradeAr": "حسن",
+      "gradeAr": "ضعيف",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3077,7 +3077,7 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "قاله النووي في الأذكار، ص349، وانظر: صحيح الأذكار للنووي، لسليم الهلالي، 2/713، وتمام التخريج في الذكر والدعاء والعلاج بالرقى للمؤلف، 1/ 416",
-      "gradeAr": "صحيح",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3090,7 +3090,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 4/ 119، برقم 3371، من حديث ابن عباس رَضِيَ اللَّهُ عَنْهُمَا",
+      "sourceAr": "رواه البخاري: 3371، وأبو داود: 4737 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3104,7 +3104,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 10/ 118، برقم 3616",
+      "sourceAr": "رواه البخاري: 3616.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3118,7 +3118,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 7,
       "timeOfDay": "any",
-      "sourceAr": "((ما من عبد مسلم يعود مريضاً لم يحضر أجله فيقول سبع مرات...)) الحديث.. إلاَّ عوفي. أخرجه الترمذي، برقم 2083، وأبو داود، برقم 3106، وانظر: صحيح الترمذي، 2/210، وصحيح الجامع، 5/180",
+      "sourceAr": "ما من عبدٍ مسلمٍ يَعُود مريضًا لم يَحْضُرْ أجلُه، فيقول سبعَ مراتٍ هذا الدعاء، إلا عُوفِيَ. رواه أبو داود: 3106، والترمذي: 2083، وصححه الألباني في \"صحيح الترغيب والترهيب\": 3480.",
       "gradeAr": "صحيح",
       "virtueAr": "ما من عبد مسلم يعود مريضاً لم يحضر أجله فيقول سبع مرات... الحديث.. إلاَّ عوفي",
       "rotationEligible": false
@@ -3132,9 +3132,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه الترمذي، برقم 969، وابن ماجه، برقم 1442، وأحمد، برقم 975، وانظر: صحيح ابن ماجه، 1/244 وصحيح الترمذي، 1/286، وصححه أيضاً أحمد شاكر",
+      "sourceAr": "رواه أبو داود: 3099، والترمذي: 969، والنسائي في \"السنن الكبرى\": 7452، وابن ماجه: 1442، وأحمد: 612 واللفظ له، وصححه الألباني في \"السلسلة الصحيحة\": 1367.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "يمشي عائد المريض في خرافة الجنة، وتغمره الرحمة، ويصلي عليه سبعون ألف ملك",
       "rotationEligible": false
     },
     {
@@ -3146,7 +3146,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 10، برقم 4435، ومسلم، 4/ 1893، برقم 2444",
+      "sourceAr": "رواه البخاري: 4440، ومسلم: 2444، والترمذي: 3496 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3160,7 +3160,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 8/ 144، برقم 4449، وفي الحديث ذكر السواك",
+      "sourceAr": "رواه البخاري: 4449.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3174,7 +3174,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه الترمذي، برقم 3430، وابن ماجه، برقم 3794، وصححه الألباني، انظر: صحيح الترمذي، 3/152، وصحيح ابن ماجه، 2/317",
+      "sourceAr": "رواه بنحوه: الترمذي: 3430، وابن ماجه: 3794، والنسائي في \"السنن الكبرى\": 9773 و10108، وصححه الألباني في \"صحيح الترغيب والترهيب\": 3481.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3202,7 +3202,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 632، برقم 918",
+      "sourceAr": "رواه مسلم: 918.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3216,7 +3216,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 663، برقم 963",
+      "sourceAr": "رواه بنحوه مسلم: 963.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3230,7 +3230,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 3201، والترمذي، برقم 1024، والنسائي، برقم 1985، وابن ماجه، 1/ 480، برقم 1498، وأحمد، 2/ 368، برقم 8809، وانظر: صحيح ابن ماجه، 1/251",
+      "sourceAr": "رواه أبو داود: 3201، والترمذي: 1024، والنسائي في \"السنن الكبرى\": 10853، وابن ماجه: 1498 واللفظ له، وصححه الألباني في \"أحكام الجنائز\": 81.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3244,7 +3244,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه ابن ماجه، برقم 1499، انظر: صحيح ابن ماجه، 1/251، ورواه أبو داود، 3/ 211، برقم 3202",
+      "sourceAr": "رواه أبو داود: 3202، وابن ماجه: 1499 واللفظ له، وصححه الألباني في \"صحيح موارد الظمآن\": 630.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3258,7 +3258,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه الحاكم وصححه ووافقه الذهبي، 1/359، وانظر: أحكام الجنائز للألباني، ص125",
+      "sourceAr": "رواه بنحوه الطبراني في \"المعجم الكبير\": 647، والحاكم: 1342، وصححه الألباني في \"أحكام الجنائز\": 81.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3273,8 +3273,8 @@ var CORPUS = {
       "repeatCount": 1,
       "timeOfDay": "any",
       "sourceAr": "((قال سعيد بن المسيب: صلّيتُ وراء أبي هريرة على صبيٍّ لم يعمل خطيئة قَطُّ، فسمعته يقول..)) الحديث. أخرجه مالك في الموطأ، 1/288، وابن أبي شيبة في المصنف، 3/217، والبيهقي، 4/9، وصحح إسناده شعيب الأرناؤوط في تحقيقه لشرح السنة للبغوي، 5/357",
-      "gradeAr": "صحيح",
-      "virtueAr": "قال سعيد بن المسيب: صلّيتُ وراء أبي هريرة على صبيٍّ لم يعمل خطيئة قَطُّ، فسمعته يقول...",
+      "gradeAr": "أثر صحيح الإسناد",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3300,9 +3300,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "كان الحسن يقرأ على الطفل بفاتحة الكتاب، ويقول... الحديث. أخرجه البغوي في شرح السنة، 5/357، وعبدالرزاق، برقم 6588، وعلقه البخاري في كتاب الجنائز، 65 باب قراءة فاتحة الكتاب على الجنازة، 2/ 113، قبل الحديث رقم 1335",
-      "gradeAr": "صحيح",
-      "virtueAr": "كان الحسن يقرأ على الطفل بفاتحة الكتاب، ويقول...",
+      "sourceAr": "كان الحسن يقرأ على الطفل بفاتحة الكتاب، ويقول ذلك. رواه البخاري: 2/ 89 مُعَلَّقًا، وعبدالرزاق في \"المصنف\": 6792.",
+      "gradeAr": "أثر",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3342,7 +3342,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 314، برقم 3215، بسند صحيح، وأحمد، برقم 5234، ورقم 4812 بلفظ: ((بسم اللَّه، وعلى ملّة رسول اللَّه))، وسنده صحيح",
+      "sourceAr": "رواه أبو داود: 3213، والترمذي: 1046 بنحوه، والنسائي في \"السنن الكبرى\": 10861، وصححه الألباني في \"أحكام الجنائز\": 105.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3356,9 +3356,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "كان النبي -صلى الله عليه وسلم- إذا فرغ من دفن الميت وقف عليه وقال: ((استغفروا لأخيكم، وسلوا له التثبيت؛ فإنه الآن يُسأل)). أبو داود، 3/ 315، برقم 3223، والحاكم وصححه، ووافقه الذهبي 1/370",
+      "sourceAr": "كان النبي  إذا فَرَغَ من دفن الميت وقف عليه، فقال: استغفروا لأخيكم، وسلوا له بالتثبيت؛ فإنه الآن يُسأل . رواه أبو داود: 3221، والحاكم: 1386، وصححه الألباني في \"صحيح الترغيب والترهيب\": 3511.",
       "gradeAr": "صحيح",
-      "virtueAr": "كان النبي -صلى الله عليه وسلم- إذا فرغ من دفن الميت وقف عليه وقال: ((استغفروا لأخيكم، وسلوا له التثبيت؛ فإنه الآن يُسأل))",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3370,7 +3370,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 671، برقم 975، وابن ماجه، 1/ 494، واللفظ له، برقم 1547 عن بريدة -رضى الله عنه-، وما بين المعقوفين من حديث عائشة ’ عند مسلم، 2/ 671، برقم 975",
+      "sourceAr": "رواه بنحوه: مسلم: 974 و975، والنسائي: 2040، وابن ماجه: 1547.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3384,7 +3384,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 4/ 326، برقم 5099، وابن ماجه، 2/ 1228، برقم 3727، وانظر: صحيح ابن ماجه، 2/305",
+      "sourceAr": "رواه مسلم: 899.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3398,7 +3398,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، واللفظ له، 2/ 666، برقم 899، والبخاري، 4/ 76 برقم 3206، ورقم 4829",
+      "sourceAr": "رواه مسلم: 899.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3412,9 +3412,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "كان عبد الله بن الزبير -رضى الله عنه- إذا سمع الرعد ترك الحديث وقال:... الحديث، الموطأ، 2/992، وقال الألباني في صحيح الكلم الطيب، 157: ((صحيح الإسناد موقوفاً))",
+      "sourceAr": "كان عبدالله بن الزُّبَير رضي الله عنهما إذا سمع الرعد ترك الحديث وقال هذا. رواه البخاري في \"الأدب المفرد\": 723، وصححه الألباني في \"صحيح الأدب المفرد\": 560.",
       "gradeAr": "صحيح",
-      "virtueAr": "كان عبد الله بن الزبير -رضى الله عنه- إذا سمع الرعد ترك الحديث وقال:...",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3426,7 +3426,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 303، برقم 1171، وصححه الألباني في صحيح أبي داود، 1/216",
+      "sourceAr": "رواه أبو داود: 1169 واللفظ له، وابن خزيمة: 1416، وصححه الألباني في \"صحيح سنن أبي داود\": 1060.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3440,7 +3440,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 224، برقم 1014، ومسلم، 2/ 613، برقم 897",
+      "sourceAr": "رواه البخاري: 1014، ومسلم: 897.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3454,8 +3454,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 1/ 305، برقم 1178، وحسنه الألباني في صحيح أبي داود، 1/218",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 1176، وحسنه الألباني في \"صحيح سنن أبي داود\": 1067.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3468,7 +3468,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 1/ 224، برقم 933، ومسلم، 2/ 614، برقم 897",
+      "sourceAr": "رواه البخاري: 1014 واللفظ له، ومسلم: 897.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3482,7 +3482,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 504، برقم 3451، والدارمي بلفظه، 1/336، وانظر: صحيح الترمذي، 3/157",
+      "sourceAr": "رواه بنحوه: الترمذي: 3451، وأحمد: 1397، والدارمي: 1729 و1730، وصححه الألباني في \"صحيح موارد الظمآن\": 2014.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3496,8 +3496,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 2/ 306، برقم 2359، وغيره. وانظر: صحيح الجامع، 4/209",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 2357، والنسائي في \"السنن الكبرى\": 3315، وحسنه الألباني في \"صحيح سنن أبي داود\": 2041.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3510,7 +3510,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه ابن ماجه، 1/ 557، برقم 1753 من دعاء عبد الله بن عمرو -رضى الله عنه-، وحسنه الحافظ في تخريج الأذكار. انظر: شرح الأذكار، 4/342",
+      "sourceAr": "رواه ابن ماجه: 1753، والحاكم في \"المستدرك\": 1547، من دعاء عبدالله بن عمرٍو رضي الله عنهما.",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
@@ -3524,7 +3524,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 3/ 347، برقم 3767، والترمذي، 4/ 288، برقم 1858، وانظر: صحيح الترمذي، 2/167",
+      "sourceAr": "رواه أبو داود: 3767، والترمذي: 1858 واللفظ له، وصححه الألباني في \"صحيح الجامع\": 380.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3538,8 +3538,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 506، برقم 3455، وانظر: صحيح الترمذي، 3/158",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 3730، والترمذي: 3455 واللفظ له، وحسنه الألباني في \"صحيح الجامع\": 381.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3552,8 +3552,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن إلا النسائي: أبو داود، برقم 4025، والترمذي، برقم 3458، وابن ماجه، برقم 3285، وانظر صحيح الترمذي، 3/159",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 4023، والترمذي: 3458 واللفظ له، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 2164.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3566,7 +3566,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 6/ 214، برقم 5458، والترمذي بلفظه، 5/ 507، برقم 3456",
+      "sourceAr": "رواه البخاري: 5458، وأبو داود: 3849 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3580,7 +3580,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 3/ 1615، برقم 2042",
+      "sourceAr": "رواه مسلم: 2042.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3594,7 +3594,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 3/ 1626، برقم 2055",
+      "sourceAr": "رواه مسلم: 2055.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3608,7 +3608,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود، 3/ 367، برقم 3856، وابن ماجه، 1/ 556، برقم 1747، والنسائي في عمل اليوم والليلة، برقم 296-298، ونصّ على أنه -صلى الله عليه وسلم- يقوله إذا أفطر عند أهل بيت، وصححه الألباني في صحيح أبي داود، 2/730",
+      "sourceAr": "رواه أبو داود: 3854، وابن ماجه: 1747، والنسائي في \"السنن الكبرى\": 10056، ونصَّ على أنه  يقوله إذا أفطر عند أهل بيتٍ، وصححه الألباني في \"صحيح الجامع\": 1137.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3622,9 +3622,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 1054، برقم 1150",
+      "sourceAr": "رواه مسلم: 1431.",
       "gradeAr": "صحيح",
-      "virtueAr": "وَمَعْنَى فَلْيُصَلِّ أَيْ فَلْيَدْعُ",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3636,7 +3636,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 2,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 4/ 103، برقم 1894، ومسلم، 2/ 806، برقم 1151",
+      "sourceAr": "رواه البخاري: 1894، ومسلم: 1151.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3650,7 +3650,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 1000، برقم 1373",
+      "sourceAr": "رواه مسلم: 1373.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3664,7 +3664,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 125، برقم 5870",
+      "sourceAr": "رواه البخاري: 6224.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3678,7 +3678,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 82، برقم 2741، وأحمد، 4/ 400، برقم 19586، وأبو داود، 4/ 308، برقم 5040، وانظر: صحيح الترمذي، 2/354",
+      "sourceAr": "رواه أبو داود: 5038، والترمذي: 2739، وصححه الألباني في \"إرواء الغليل\": 1277.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3692,7 +3692,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أصحاب السنن إلا النسائي: أبو داود، برقم 2130، والترمذي، برقم 1091، وابن ماجه، برقم 1905، والنسائي في عمل اليوم والليلة، برقم 259، وانظر: صحيح الترمذي، 1/316",
+      "sourceAr": "رواه أبو داود: 2130 واللفظ له، والترمذي: 1091، وصححه الألباني في \"صحيح سنن أبي داود\": 1850.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3706,8 +3706,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 248، برقم 2160، وابن ماجه، 1/ 617، برقم 1918، وانظر: صحيح ابن ماجه، 1/324",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه بنحوه: أبو داود: 2160، والنسائي في \"السنن الكبرى\": 10021، وابن ماجه: 2252، وحسنه الألباني في \"صحيح سنن أبي داود\": 1876.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -3720,7 +3720,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 6/ 141، برقم 141، ومسلم، 2/ 1028، برقم 1434",
+      "sourceAr": "رواه البخاري: 7396، ومسلم: 1434.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3734,7 +3734,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 99، برقم 3282، ومسلم، 4/ 2015، برقم 2610",
+      "sourceAr": "رواه البخاري: 6115، ومسلم: 2610.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -3748,7 +3748,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 494، و5/ 493، برقم 3432، وانظر: صحيح الترمذي، 3/153",
+      "sourceAr": "رواه الترمذي: 3431، وابن ماجه: 3892، وصححه الألباني في \"صحيح الترغيب والترهيب\": 3392.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3762,7 +3762,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 100,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3434، وابن ماجه، برقم 3814، وانظر: صحيح الترمذي، 3/153، وصحيح ابن ماجه، 2/321، ولفظه للترمذي",
+      "sourceAr": "رواه أبو داود: 1516، والترمذي: 3434 واللفظ له، وصححه الألباني في \"صحيح سنن أبي داود\": 1357.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3776,7 +3776,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أصحاب السنن: أبو داود، برقم 4858، والترمذي، برقم 3433، والنسائي، برقم 1344، وانظر صحيح الترمذي 3/153، وقد ثبت أن عائشة ’ قالت: ((ما جلس رسول اللَّه ﷺ مجلساً، ولا تَلا قرآناً، ولا صلَّى صلاةً إلا ختم ذلك بكلمات...)) الحديث، أخرجه النسائي في عمل اليوم والليلة، برقم 308، وأحمد، 6/ 77، برقم 24486، وصححه الدكتور فاروق حمادة في تحقيقه لعمل اليوم والليلة للنسائي، ص273",
+      "sourceAr": "رواه أبو داود: 4859، والترمذي: 3433، وصححه الألباني في \"صحيح الترغيب والترهيب\"، وقد ثبت أن عائشة رضي الله عنها قالت: \"ما جلس رسول اللَّه  مجلسًا قَطُّ، ولا تَلَا قرآنًا، ولا صلَّى صلاةً، إلا ختم ذلك بكلماتٍ...\" رواه النسائي في \"السنن الكبرى\": 10067، وأحمد: 24486، وصححه محققو المسند.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -3790,7 +3790,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 5/ 82، برقم 20778، والنسائي في عمل اليوم والليلة، ص218، برقم 421، تحقيق الدكتور فاروق حمادة",
+      "sourceAr": "رواه مسلم: 2346، والنسائي في \"السنن الكبرى\": 10183 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3804,7 +3804,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي: 2035",
+      "sourceAr": "رواه الترمذي: 2035، والنسائي في \"السنن الكبرى\": 9937، وصححه الألباني في \"صحيح الترغيب والترهيب\": 969.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3818,7 +3818,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 555، برقم 809، وفي رواية: من آخر سورة الكهف،1/ 556، برقم 809",
+      "sourceAr": "سورة الكهف، الآيات: 1-10. مسلم، برقم 809؛ وفي رواية: من آخر سورة الكهف",
       "gradeAr": "صحيح",
       "virtueAr": "مَنْ حَفِظَ عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنَ الدَّجَّالِ",
       "rotationEligible": false
@@ -3832,9 +3832,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "انظر: حديث رقم 55، وحديث 56، ص 41 من هذا الكتاب",
+      "sourceAr": "رواه البخاري، برقم 832، ومسلم، برقم 588 و589",
       "gradeAr": "صحيح",
-      "virtueAr": "صحيح البخاري: 832\nصحيح مسلم: 587\nسنن أبي داود: 880\nسنن النسائي: 1309\nمسند أحمد: 24578",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -3846,7 +3846,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود، 4/ 333، برقم 5125، وحسّنه الألباني في صحيح سنن أبي داود، 3/965",
+      "sourceAr": "رواه أبو داود: 5125، والنسائي في \"السنن الكبرى\": 9939، وصححه الألباني في \"صحيح موارد الظمآن\": 2132.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3860,7 +3860,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 4/ 288، برقم 2049",
+      "sourceAr": "رواه البخاري: 2049.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3874,7 +3874,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه النسائي في عمل اليوم والليلة، ص300، وابن ماجه، 2/ 809، برقم 2424، وانظر: صحيح ابن ماجه، 2/55",
+      "sourceAr": "رواه النسائي: 4683، وابن ماجه: 2424، وصححه الألباني في \"صحيح سنن النسائي\": 4366.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3888,7 +3888,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 4/ 403، برقم 19606، والأدب المفرد للبخاري، برقم 716، وانظر: صحيح الجامع، 3/233، وصحيح الترغيب والترهيب للألباني، 1/19",
+      "sourceAr": "رواه البخاري في \"الأدب المفرد\": 716، وأبو يعلى: 60، وصححه الألباني في \"صحيح الأدب المفرد\": 554.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -3902,7 +3902,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه ابن السني، ص138، برقم 278، وانظر: الوابل الصيب لابن القيم، ص304، تحقيق بشير محمد عيون",
+      "sourceAr": "رواه بنحوه النسائي في السنن الكبرى، برقم 10062، من أثر عائشة رضي الله عنها.",
       "gradeAr": "أثر",
       "virtueAr": "",
       "rotationEligible": false
@@ -3916,7 +3916,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 2/ 220، برقم 7045، وابن السني، برقم 292، وصححه الألباني في سلسلة الأحاديث الصحيحة، 3/54، برقم 1065، أما الفأل فكان يعجب النبي ﷺ؛ ولهذا سمع من رجل كلمة طيبة فأعجبته فقال: ((أخذنا فألك من فيك))، أبو داود، برقم 3719، وأحمد، برقم 9040، وصححه الألباني في سلسلة الأحاديث الصحيحة، 2/363، عند أبي الشيخ في أخلاق النبي ×، ص270",
+      "sourceAr": "رواه بنحوه: أحمد: 7045، والطبراني في \"المعجم الكبير\": 38، وصححه الألباني في \"السلسلة الصحيحة\": 1065. أما الفأل فكان يُعجب النبيَّ  ؛ ولهذا سَمِعَ  من رجلٍ كلمةً طيبةً فأعجبته، فقال: أَخَذْنا فَأْلَكَ مِن فِيكَ . رواه أبو داود: 3917، وأحمد: 9040، وصححه الألباني في \"السلسلة الصحيحة\": 726.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3925,12 +3925,12 @@ var CORPUS = {
       "id": "hisn-249",
       "chapterId": 95,
       "chapterAr": "دُعَاءُ الرُّكُوبِ",
-      "arabic": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبۡحَٰنَ ٱلَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُۥ مُقۡرِنِينَ ١٣ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ ١٤﴾",
+      "arabic": "بِسْمِ اللَّهِ، وَالْحَمْدُ للَّهِ ﴿سُبْحَـٰنَ ٱلَّذِى سَخَّرَ لَنَا هَـٰذَا وَمَا كُنَّا لَهُۥ مُقْرِنِينَ وَإِنَّآ إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ﴾",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 34، برقم 2602، والترمذي، 5/ 501، برقم 3446، وانظر: صحيح الترمذي، 3/156، الآيتان من سورة الزخرف:13- 14",
+      "sourceAr": "سورة الزخرف، الآيتان: 13-14. أبو داود، برقم 2602، والترمذي، برقم 3446، وصححه الألباني في صحيح سنن أبي داود، برقم 2342",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3944,7 +3944,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 34، برقم 2602، والترمذي، 5/ 501، برقم 3446، وانظر: صحيح الترمذي، 3/156، الآيتان من سورة الزخرف:13- 14",
+      "sourceAr": "سورة الزخرف، الآيتان: 13-14. أبو داود، برقم 2602، والترمذي، برقم 3446، وصححه الألباني في صحيح سنن أبي داود، برقم 2342",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3958,7 +3958,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 34، برقم 2602، والترمذي، 5/ 501، برقم 3446، وانظر: صحيح الترمذي، 3/156، الآيتان من سورة الزخرف:13- 14",
+      "sourceAr": "سورة الزخرف، الآيتان: 13-14. أبو داود، برقم 2602، والترمذي، برقم 3446، وصححه الألباني في صحيح سنن أبي داود، برقم 2342",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -3972,7 +3972,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 3/ 34، برقم 2602، والترمذي، 5/ 501، برقم 3446، وانظر: صحيح الترمذي، 3/156، الآيتان من سورة الزخرف:13- 14",
+      "sourceAr": "سورة الزخرف، الآيتان: 13-14. أبو داود، برقم 2602، والترمذي، برقم 3446، وصححه الألباني في صحيح سنن أبي داود، برقم 2342",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4000,7 +4000,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 978، برقم 1343",
+      "sourceAr": "سورة الزخرف، الآيتان: 13-14. مسلم، برقم 1342",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4014,8 +4014,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الحاكم وصححه ووافقه الذهبي، 2/100، وابن السني، برقم 524، وحسّنه الحافظ في تخريج الأذكار، 5/154، قال العلامة ابن باز ‘: ((ورواه النسائي بإسناد حسن)). انظر: تحفة الأخيار، ص37",
-      "gradeAr": "حسن",
+      "sourceAr": "رواه بنحوه: النسائي في \"السنن الكبرى\": 8776، وابن خزيمة: 2565، وصححه الألباني في \"التعليقات الحسان\": 2698.",
+      "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -4028,8 +4028,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3428، وابن ماجه، 5/ 291، برقم 3860، والحاكم، 1/538، وحسنه الألباني في صحيح ابن ماجه، 2/21، وفي صحيح الترمذي، 3/152",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه الترمذي: 3428، وابن ماجه: 2235، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 1694.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -4042,7 +4042,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 296، برقم 4982، وصححه الألباني في صحيح أبي داود، 3/941",
+      "sourceAr": "رواه أبو داود: 4982، والنسائي في \"السنن الكبرى\": 10313، وصححه الألباني في \"صحيح الترغيب والترهيب\": 3128.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4056,7 +4056,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 296، برقم 4982، وصححه الألباني في صحيح أبي داود، 3/941",
+      "sourceAr": "رواه بنحوه: ابن ماجه: 2825، والنسائي في \"السنن الكبرى\": 10269، وأحمد: 9230، وصححه الألباني في \"صحيح الجامع\": 958.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4070,7 +4070,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 2/ 7، برقم 4524، والترمذي، 5/ 499، برقم ،3443، وصححه الألباني في صحيح سنن الترمذي، 3/ 419",
+      "sourceAr": "رواه أبو داود: 2600، والترمذي: 3443، وصححه الألباني في \"صحيح سنن أبي داود\": 2340.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4084,8 +4084,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3444، وانظر: صحيح الترمذي، 3/155",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه الترمذي: 3444 واللفظ له، والبزَّار: 6933، وحسنه الألباني في \"صحيح الجامع\": 3579.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -4098,7 +4098,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 135، برقم 2993",
+      "sourceAr": "رواه البخاري: 2993.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4112,9 +4112,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2086، برقم 2718، ومعنى سَمعَ سامِعٌ: أي شهد شاهدٌ على حمدنا للَّه تعالى على نعمه، وحسن بلائه. ومعنى سَمَّعَ سامِعٌ: بلَّغ سامع قولي هذا لغيره، وقال مثله تنبيهاً على الذكر في السحر والدعاء. شرح النووي على صحيح مسلم، 17/39",
+      "sourceAr": "رواه مسلم: 2718. وروي بوجهين: الأول: سَمِعَ سامِعٌ ، ومعناه: شَهِدَ شاهدٌ على حمدنا لله تعالى على نِعَمِه وحُسن بلائه. والثاني: سَمَّعَ سامِعٌ ، ومعناه: بلَّغ سامعٌ قولي هذا لغيره، وقال مثله تنبيهًا على الذكر في السَّحَر والدعاء. يُنظر: \"المنهاج\" للنووي: 17/ 39.",
       "gradeAr": "صحيح",
-      "virtueAr": "ومعنى سَمعَ سامِعٌ: أي شهد شاهدٌ على حمدنا للَّه تعالى على نعمه، وحسن بلائه. ومعنى سَمَّعَ سامِعٌ: بلَّغ سامع قولي هذا لغيره، وقال مثله تنبيهاً على الذكر في السحر والدعاء",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -4126,7 +4126,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2080، برقم 2709",
+      "sourceAr": "رواه مسلم: 2708.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4140,9 +4140,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "كان النبي ﷺ يقوله إذا قَفَلَ من غزوٍ أو حجٍّ، البخاري، 7/ 163، برقم 1797، ومسلم، 2/ 980، برقم 1344",
+      "sourceAr": "كان النبي ﷺ يقوله إذا قفل من غزو أو حج أو عمرة. البخاري، برقم 1797، ومسلم، برقم 1344",
       "gradeAr": "صحيح",
-      "virtueAr": "كان النبي ﷺ يقوله إذا قَفَلَ من غزوٍ أو حجٍّ",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -4154,9 +4154,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "كان النبي ﷺ يقوله إذا قَفَلَ من غزوٍ أو حجٍّ، البخاري، 7/ 163، برقم 1797، ومسلم، 2/ 980، برقم 1345",
+      "sourceAr": "كان النبي ﷺ يقوله إذا قفل من غزو أو حج أو عمرة. البخاري، برقم 1797، ومسلم، برقم 1344",
       "gradeAr": "صحيح",
-      "virtueAr": "كان النبي ﷺ يقوله إذا قَفَلَ من غزوٍ أو حجٍّ",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -4168,7 +4168,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه ابن السني في عمل اليوم والليلة، برقم 377، والحاكم وصححه، 1/499، وصححه الألباني في صحيح الجامع، 4/201",
+      "sourceAr": "رواه ابن ماجه: 3803، والطبراني في \"المعجم الأوسط\": 6663، والحاكم: 1857 واللفظ له، وصححه الألباني في \"صحيح الجامع\": 4640.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4182,9 +4182,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه مسلم، 1/ 288، برقم 384",
+      "sourceAr": "رواه مسلم: 384.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "من صلى على النبي ﷺ صلاة صلى الله عليه بها عشراً",
       "rotationEligible": true
     },
     {
@@ -4196,7 +4196,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 218، برقم 2044، وأحمد، 2/ 367، برقم 8804، وصححه الألباني في صحيح أبي داود، 2/383",
+      "sourceAr": "رواه بنحوه: أبو داود: 2042، وأحمد: 8804، وصححه الألباني في \"صحيح سنن أبي داود\": 1780.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4210,7 +4210,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 551، برقم 3546، وغيره، وانظر: صحيح الجامع، 3/25، وصحيح الترمذي، 3/177",
+      "sourceAr": "رواه الترمذي: 3546، والنسائي في \"السنن الكبرى\": 8046 واللفظ له، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1683.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4224,7 +4224,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "النسائي، 3/ 43، برقم 1282، والحاكم، 2/421، وصححه الألباني في صحيح النسائي، 1/274",
+      "sourceAr": "رواه النسائي: 1282، وأحمد: 4320، وصححه الألباني في \"صحيح سنن النسائي\": 1215.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4238,8 +4238,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، برقم 2041، وحسنه الألباني في صحيح أبي داود، 1/383",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود: 2041 واللفظ له، وأحمد: 10815، وحسنه الألباني في \"صحيح سنن أبي داود\": 1779.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -4252,7 +4252,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/ 74، برقم 54، وأحمد، برقم 1430، واللفظ له، ولفظ مسلم: ((لا تدخلون...))",
+      "sourceAr": "رواه مسلم: 54، وأبو داود: 5193، والترمذي: 2688، وابن ماجه: 68 واللفظ له، ولفظ مسلم: لا تدخلون... .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4266,7 +4266,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 1/ 82،، برقم 28، عن عمار - رضى الله عنه - موقوفاً معلقاً",
+      "sourceAr": "رواه البخاري: 1/ 15 مُعَلَّقًا، موقوفًا على عمَّارٍ  .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4280,7 +4280,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 1/ 55، برقم 12، ومسلم، 1/ 65، برقم 39",
+      "sourceAr": "رواه البخاري: 12، ومسلم: 39.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4294,7 +4294,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 42، برقم 6258، ومسلم، 4/ 1705، برقم 2163",
+      "sourceAr": "رواه البخاري: 6258، ومسلم: 2163.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4308,7 +4308,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 350، برقم 3303، ومسلم، 4/ 2092، برقم 2729",
+      "sourceAr": "رواه البخاري: 3303 واللفظ له، ومسلم: 2729.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4322,7 +4322,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 4/ 327، برقم 5105، وأحمد، 3/ 306، برقم 14283، وصححه الألباني في صحيح أبي داود، 3/961",
+      "sourceAr": "رواه بنحوه: أبو داود: 5103، وأحمد: 14283، وصححه الألباني في \"صحيح الجامع\": 620.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4336,7 +4336,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 171، برقم 6361، ومسلم، 4/ 2007، برقم 396، ولفظه: ((فاجعلها له زكاةً ورحمةً))",
+      "sourceAr": "رواه البخاري: 6361 واللفظ له، ومسلم: 2601، وفي لفظٍ لمسلم: فاجعلها له زكاةً ورحمةً .",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4350,7 +4350,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه مسلم، 4/ 2296، برقم 3000",
+      "sourceAr": "رواه البخاري: 2662، ومسلم: 3000 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4364,7 +4364,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري في الأدب المفرد، برقم 761، وصحح إسناده الألباني في صحيح الأدب المفرد، برقم 585، وما بين المعقوفين زيادة للبيهقي في شعب الإيمان، 4/228 من طريق آخر",
+      "sourceAr": "رواه البخاري في \"الأدب المفرد\": 761، وابن أبي شيبة في \"المصنف\": 38446، والبيهقي في \"شعب الإيمان\": 4534 واللفظ له، وصححه الألباني في \"صحيح الأدب المفرد\": 589.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4378,7 +4378,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 3/ 408، برقم 1549، ومسلم، 2/ 841، برقم 1184",
+      "sourceAr": "رواه البخاري: 1549، ومسلم: 1184.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4387,14 +4387,14 @@ var CORPUS = {
       "id": "hisn-277",
       "chapterId": 116,
       "chapterAr": "التَّكْبِيرُ إِذَا أَتَى الْحَجَرَ الأَسْوَدَ",
-      "arabic": "كُلَّمَا تأَتَى الرُّكْنَ تشَر إِلَيْهِ بِشَيْءٍ وَتكَبَّرَ: الله أكبر",
+      "arabic": "طَافَ النَّبِيُّ ﷺ بِالْبَيْتِ عَلَى بَعِيرٍ، كُلَّمَا أَتَى الرُّكْنَ أَشَارَ إِلَيْهِ بِشَيْءٍ عِنْدَهُ وَكَبَّرَ",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 3/ 476، برقم 1613، والمراد بالشيء: المحجن. انظر: البخاري مع الفتح، 3/472",
+      "sourceAr": "رواه بنحوه البخاري: 1613. وفي لفظٍ: \"يستلم الرُّكن بمِحْجَنٍ\". رواه البخاري: 1607، ومسلم: 1272.",
       "gradeAr": "صحيح",
-      "virtueAr": "والمراد بالشيء: المحجن",
+      "virtueAr": "",
       "rotationEligible": false
     },
     {
@@ -4406,8 +4406,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 179، برقم 1894، وأحمد، 3/ 411، برقم 15398، والبغوي في شرح السنة، 7/128، وحسنه الألباني في صحيح أبي داود، 1/354، والآية من سورة البقرة: 201",
-      "gradeAr": "صحيح",
+      "sourceAr": "سورة البقرة، الآية: 201. أبو داود، برقم 1892، وأحمد، برقم 15399، وحسنه الألباني في صحيح سنن أبي داود، برقم 1653",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": false
     },
@@ -4415,12 +4415,12 @@ var CORPUS = {
       "id": "hisn-279",
       "chapterId": 118,
       "chapterAr": "دُعَاءُ الْوُقُوفِ عَلَى الصَّفَا وَالمَرْوَةِ",
-      "arabic": "((لَمَّا دَنَا النَّبِيُّ ﷺ مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَآئِرِ اللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ)) فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ",
+      "arabic": "((لَمَّا دَنَا النَّبِيُّ ﷺ مِنَ الصَّفَا قَرَأَ: ﴿إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ﴾ أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ)) فَبَدَأَ بِالصَّفَا فَرَقِيَ عَلَيْهِ حَتَّى رَأَى الْبَيْتَ، فَاسْتَقْبَلَ الْقِبْلَةَ",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 888، برقم 1218،والآية من سورة البقرة، رقم 158",
+      "sourceAr": "سورة البقرة، الآية: 158. مسلم، برقم 1218",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4434,7 +4434,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 888، برقم 1218،والآية من سورة البقرة، رقم 158",
+      "sourceAr": "سورة البقرة، الآية: 158. مسلم، برقم 1218",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4448,7 +4448,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 3,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 888، برقم 1218،والآية من سورة البقرة، رقم 158",
+      "sourceAr": "سورة البقرة، الآية: 158. مسلم، برقم 1218",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4462,9 +4462,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3585، وحسنه الألباني في صحيح الترمذي، 3/184، وفي سلسلة الأحاديث الصحيحة، 4/6",
-      "gradeAr": "صحيح",
-      "virtueAr": "قَالَ النَّبِيُّ ﷺ: ((خَيْرُ الدُّعَاءِ دُعَاءُ يَوْمِ عَرَفَةَ، وَخَيْرُ مَا قُلْتُ أَنَا وَالنَّبيُّونَ مِنْ قَبْلِي: لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ))",
+      "sourceAr": "رواه الترمذي: 3585، وحسنه الألباني في \"صحيح الجامع\": 1102.",
+      "gradeAr": "حسن",
+      "virtueAr": "خير الدعاء دعاء يوم عرفة، وهذا خير ما قاله النبي ﷺ والنبيون من قبله",
       "rotationEligible": false
     },
     {
@@ -4476,7 +4476,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 2/ 891، برقم 1218",
+      "sourceAr": "رواه مسلم: 1218.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4490,7 +4490,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 3/ 583، برقم 1751، وانظر لفظه هناك. والبخاري مع الفتح، 3/ 583، و3/ 584، و3/ 581، برقم 1753، ورواه مسلم أيضاً، برقم 1218",
+      "sourceAr": "رواه البخاري: 1751، 1753.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4504,7 +4504,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 1/ 210، و390، و414، برقم، 115، ورقم 3599، ورقم 6218، ومسلم، 4/ 1857، برقم 1674",
+      "sourceAr": "رواه البخاري: 115 و283، ومسلم: 371 و1675. رواه البخاري: 371 و3062، ومسلم: 111 و1242.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4518,7 +4518,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 8/ 441، برقم 4741، وبرقم 3062، والترمذي، برقم 2180، والنسائي في الكبرى، برقم 11185، وانظر: صحيح الترمذي،2/103، و2/235، ومسند أحمد،5/ 218، برقم 21900",
+      "sourceAr": "رواه البخاري: 115 و283، ومسلم: 371 و1675. رواه البخاري: 371 و3062، ومسلم: 111 و1242.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4532,7 +4532,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "رواه أهل السنن إلا النسائي: أبو داود، برقم 2774، والترمذي، برقم 1578، وابن ماجه، برقم 1394. انظر صحيح ابن ماجه، 1/233، وإرواء الغليل، 2/226",
+      "sourceAr": "رواه أبو داود: 2774، والترمذي: 1578، وابن ماجه: 1394. وصححه الألباني في \"صحيح سنن أبي داود\": 2479.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4569,12 +4569,12 @@ var CORPUS = {
       "id": "hisn-287",
       "chapterId": 125,
       "chapterAr": "دُعَاءُ مَنْ خَشِيَ أَنْ يُصِيبَ شَيْئاً بِعَيْنِهِ",
-      "arabic": "اللهم بارك فيما أعطيت",
+      "arabic": "إِذَا رَأَى أَحَدُكُمْ مِنْ أَخِيهِ، أَوْ مِنْ نَفْسِهِ، أَوْ مِنْ مَالِهِ مَا يُعْجِبُهُ، فَلْيَدْعُ لَهُ بِالْبَرَكَةِ؛ فَإِنَّ الْعَيْنَ حَقٌّ",
       "translation": "",
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد 4/447، برقم 15700، وابن ماجه، برقم 3508، ومالك، 3/ 118-119، وصححه الألباني في صحيح الجامع 1/212، وانظر تحقيق زاد المعاد للأرناؤوط 4/170",
+      "sourceAr": "رواه بنحوه: ابن ماجه: 3509، والنسائي في \"السنن الكبرى\": 7469، وأحمد: 15700، وصححه الألباني في \"صحيح الجامع\": 556 و4020.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4588,7 +4588,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 6/ 381، برقم 3346، ومسلم، 4/ 2208، برقم 2880",
+      "sourceAr": "رواه البخاري: 3346، ومسلم: 2880.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4602,7 +4602,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 3/ 1557، برقم 1967، والبيهقي، 9/287 وما بين المعقوفين للبيهقي، 9/287 وغيره، والجملة الأخيرة سقتها بالمعنى من رواية مسلم",
+      "sourceAr": "رواه بنحوه: مسلم: 1966 و1967، وأبو داود: 2795، وابن ماجه: 3121، وأحمد: 15022.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4616,7 +4616,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، 3/ 419، برقم 15461، بإسناد صحيح، وابن السني، برقم 637، وصحح إسناده الأرناؤوط في تخريجه للطحاوية، ص133، وانظر: مجمع الزوائد، 10/127",
+      "sourceAr": "رواه بنحوه: أحمد: 15461، وابن أبي شيبة في \"المصنف\": 25149، وصححه الألباني في \"السلسلة الصحيحة\": 840.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4630,7 +4630,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 101، برقم 6307",
+      "sourceAr": "رواه البخاري: 6307، والنسائي في \"السنن الكبرى\": 10197 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4644,7 +4644,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2076، برقم 2702",
+      "sourceAr": "رواه مسلم: 2702.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4658,9 +4658,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أبو داود، 2/ 85، برقم 1517، والترمذي، 5/ 569، برقم 3577، والحاكم وصححه ووافقه الذهبي، 1/511، وصححه الألباني، انظر: صحيح الترمذي، 3/182، وجامع الأصول لأحاديث الرسول ×، 4/389-390 بتحقيق الأرناؤوط",
+      "sourceAr": "رواه بنحوه: أبو داود: 1517، والترمذي: 3577، وصححه الألباني في \"صحيح سنن أبي داود\": 1358.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "غفر الله له وإن كان فر من الزحف",
       "rotationEligible": true
     },
     {
@@ -4672,7 +4672,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، برقم 3579، والنسائي، 1/ 279، برقم 572، والحاكم، 1/ 309، وانظر: صحيح الترمذي، 3/183، وجامع الأصول بتحقيق الأرناؤوط، 4/144",
+      "sourceAr": "رواه الترمذي: 3579 واللفظ له، والنسائي: 572، وصححه الألباني في \"صحيح الترغيب والترهيب\": 628.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4686,7 +4686,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 1/350، برقم 482",
+      "sourceAr": "رواه مسلم: 482.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4700,9 +4700,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه مسلم، 4/ 2075، برقم 2702، قال ابن الأثير: ((ليُغان على قلبي))، أي ليُغطَّى ويُغشى، والمراد به: السهو؛ لأنه كان × لا يزال في مزيد من الذكر والقربة ودوام المراقبة، فإذا سها عن شيء منها في بعض الأوقات، أو نسي، عَدّهُ ذَنباً على نفسه، ففزع إلى الاستغفار. انظر: جامع الأصول، 4/386",
+      "sourceAr": "رواه مسلم: 2702. قال ابن الأثير: \" ليُغان على قلبي أي: لَيُغَطَّى ويُغشى، والمراد به: السهو؛ لأنه كان  لا يزال في مزيدٍ من الذكر والقُربة ودوام المراقبة، فإذا سها عن شيءٍ منها في بعض الأوقات أو نَسِيَ عدَّه ذنبًا على نفسه، فَفَزِعَ إلى الاستغفار\". يُنظَر: \"جامع الأصول\" لابن الأثير: 4/ 386.",
       "gradeAr": "صحيح",
-      "virtueAr": "قال ابن الأثير: ((ليُغان على قلبي))، أي ليُغطَّى ويُغشى، والمراد به: السهو؛ لأنه كان صلى الله عليه وسلم لا يزال في مزيد من الذكر والقربة ودوام المراقبة، فإذا سها عن شيء منها في بعض الأوقات، أو نسي، عَدّهُ ذَنباً على نفسه، ففزع إلى الاستغفار.",
+      "virtueAr": "",
       "rotationEligible": true
     },
     {
@@ -4714,9 +4714,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 100,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 168، برقم 6405، ومسلم، 4/ 2071، برقم 2691، وانظر: فضل من قالها مائة مرة إذا أصبح وإذا أمسى، ص 65 من هذا الكتاب",
+      "sourceAr": "رواه البخاري: 6405، ومسلم: 2691 واللفظ له.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "حطت خطاياه ولو كانت مثل زبد البحر",
       "rotationEligible": true
     },
     {
@@ -4728,9 +4728,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 10,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 67، برقم 6404، ومسلم بلفظه، 4/ 2071، برقم 2693، وانظر: فضل من قالها في اليوم مائة مرة: الدعاء رقم 93، ص 66 من هذا الكتاب",
+      "sourceAr": "رواه البخاري: 6404، ومسلم: 2693 واللفظ له.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "كان كمن أعتق أربعة أنفس من ولد إسماعيل",
       "rotationEligible": true
     },
     {
@@ -4742,9 +4742,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري، 7/ 168، برقم 6404، ومسلم، 4/ 2072، برقم 2694",
+      "sourceAr": "رواه البخاري: 6682، ومسلم: 2694.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن",
       "rotationEligible": true
     },
     {
@@ -4756,9 +4756,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2072، برقم 2695",
+      "sourceAr": "رواه مسلم: 2695.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "أحب إلى النبي ﷺ مما طلعت عليه الشمس",
       "rotationEligible": true
     },
     {
@@ -4770,9 +4770,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2073، برقم 2698",
+      "sourceAr": "رواه مسلم: 2698.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "مائة تسبيحة يكتب بها ألف حسنة أو يحط بها ألف خطيئة",
       "rotationEligible": true
     },
     {
@@ -4784,9 +4784,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه، الترمذي، 5/ 511، برقم 3464، والحاكم، 1/501، وصححه ووافقه الذهبي، وانظر: صحيح الجامع، 5/531، وصحيح الترمذي، 3/160",
+      "sourceAr": "رواه الترمذي: 3464 واللفظ له، والنسائي في \"السنن الكبرى\": 10594، وصححه الألباني في \"صحيح الترغيب والترهيب\": 1540.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "غرست له نخلة في الجنة",
       "rotationEligible": true
     },
     {
@@ -4798,9 +4798,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 11/ 213، برقم 4206، ومسلم، 4/ 2076، برقم 2704",
+      "sourceAr": "رواه البخاري: 4205، ومسلم: 2704 واللفظ له.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "كنز من كنوز الجنة",
       "rotationEligible": true
     },
     {
@@ -4812,9 +4812,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 3/ 1685، برقم 2137",
+      "sourceAr": "رواه مسلم: 2137.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "أحب الكلام إلى الله أربع: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر",
       "rotationEligible": true
     },
     {
@@ -4826,7 +4826,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم، 4/ 2072، برقم 2696، وزاد أبو داود، 1/ 220، برقم 832: فلما ولّى الأعرابي قال النبي ﷺ: ((لقد ملأ يده من الخير))",
+      "sourceAr": "رواه مسلم: 2696 من حديث سعدٍ  ، وأبو داود: 832 من حديث ابن أبي أوفى  ، وفيه: فلما قام قال هكذا بيده، فقال رسول الله  : أما هذا فقد ملأ يده من الخير .",
       "gradeAr": "صحيح",
       "virtueAr": "فلما ولّى الأعرابي قال النبي ﷺ: ((لقد ملأ يده من الخير)).",
       "rotationEligible": true
@@ -4840,7 +4840,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم ، 4/ 2073، برقم 3697، وفي رواية له أيضاً: ((فإن هؤلاء تجمع لك دنياك وآخرتك)).",
+      "sourceAr": "رواه مسلم: 2697، وفي روايةٍ له: فإن هؤلاء تجمع لك دنياك وآخرتك .",
       "gradeAr": "صحيح",
       "virtueAr": "وفي رواية له أيضاً: ((فإن هؤلاء تجمع لك دنياك وآخرتك)).",
       "rotationEligible": true
@@ -4854,9 +4854,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الترمذي، 5/ 462، برقم 3383، وابن ماجه، 2/ 1249، برقم 3800، والحاكم، 1/503،وصححه ووافقه الذهبي، وانظر: صحيح الجامع، 1/362",
-      "gradeAr": "صحيح",
-      "virtueAr": "",
+      "sourceAr": "رواه بنحوه: الترمذي: 3383، والنسائي في \"السنن الكبرى\": 10599، وابن ماجه: 3800، وحسنه الألباني في \"صحيح الجامع\": 1526.",
+      "gradeAr": "حسن",
+      "virtueAr": "أفضل الدعاء الحمد لله، وأفضل الذكر لا إله إلا الله",
       "rotationEligible": true
     },
     {
@@ -4868,8 +4868,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أحمد، برقم 513، بترتيب أحمد شاكر، وانظر: مجمع الزوائد، 1/297، وعزاه ابن حجر في بلوغ المرام من رواية أبي سعيد إلى النسائي [في الكبرى]، برقم 10617، وقال: صححه ابن حبان، [برقم 840]، والحاكم [1/ 541].",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه بنحوه: النسائي في \"السنن الكبرى\": 10617، وابن أبي شيبة في \"المصنف\": 31712، وحسنه الألباني في \"صحيح الترغيب والترهيب\": 1567.",
+      "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -4882,7 +4882,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "أخرجه أبو داود بلفظه، 2/ 81، برقم 1502، والترمذي، 5/ 521، برقم 3486، وانظر: صحيح الجامع، 4/271، برقم 4865، وصححه الألباني في صحيح سنن أبي داود، 1/ 411",
+      "sourceAr": "رواه بنحوه: أبو داود: 1502، والترمذي: 3486، والنسائي: 1355، وصححه الألباني في \"صحيح سنن أبي داود\": 1346.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -4896,7 +4896,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح، 10/ 88، برقم 5623، ومسلم، 3/ 1595، برقم 2012.",
+      "sourceAr": "رواه بنحوه: البخاري: 5623، ومسلم: 2012.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4910,7 +4910,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسلم 2/ 634",
+      "sourceAr": "رواه بنحوه مسلم: 920.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4924,7 +4924,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري مع الفتح 2/ 518",
+      "sourceAr": "رواه البخاري: 1032، والنسائي: 1523، وأحمد: 24144 واللفظ له.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4938,7 +4938,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "البخاري 1/ 205، مسلم 1/ 83",
+      "sourceAr": "رواه البخاري: 846، ومسلم: 71.",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": false
@@ -4953,8 +4953,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:286",
-      "sourceEn": "Qur'an · 2:286",
+      "sourceAr": "سورة البقرة، الآية: 286",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 286 (2:286)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -4969,8 +4969,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:286",
-      "sourceEn": "Qur'an · 2:286",
+      "sourceAr": "سورة البقرة، الآية: 286",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 286 (2:286)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -4985,8 +4985,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:286",
-      "sourceEn": "Qur'an · 2:286",
+      "sourceAr": "سورة البقرة، الآية: 286",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 286 (2:286)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5001,8 +5001,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:16",
-      "sourceEn": "Qur'an · 3:16",
+      "sourceAr": "سورة آل عمران، الآية: 16",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 16 (3:16)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5017,8 +5017,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:147",
-      "sourceEn": "Qur'an · 3:147",
+      "sourceAr": "سورة آل عمران، الآية: 147",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 147 (3:147)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5033,8 +5033,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:193",
-      "sourceEn": "Qur'an · 3:193",
+      "sourceAr": "سورة آل عمران، الآية: 193",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 193 (3:193)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5049,8 +5049,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 7:151",
-      "sourceEn": "Qur'an · 7:151",
+      "sourceAr": "سورة الأعراف، الآية: 151",
+      "sourceEn": "Qur'an · Surah Al-A'raf, verse 151 (7:151)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5065,8 +5065,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 23:109",
-      "sourceEn": "Qur'an · 23:109",
+      "sourceAr": "سورة المؤمنون، الآية: 109",
+      "sourceEn": "Qur'an · Surah Al-Mu'minun, verse 109 (23:109)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5081,8 +5081,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 23:118",
-      "sourceEn": "Qur'an · 23:118",
+      "sourceAr": "سورة المؤمنون، الآية: 118",
+      "sourceEn": "Qur'an · Surah Al-Mu'minun, verse 118 (23:118)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5097,8 +5097,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 59:10",
-      "sourceEn": "Qur'an · 59:10",
+      "sourceAr": "سورة الحشر، الآية: 10",
+      "sourceEn": "Qur'an · Surah Al-Hashr, verse 10 (59:10)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5113,8 +5113,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 40:7",
-      "sourceEn": "Qur'an · 40:7",
+      "sourceAr": "سورة غافر، الآية: 7",
+      "sourceEn": "Qur'an · Surah Ghafir, verse 7 (40:7)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5129,8 +5129,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 7:23",
-      "sourceEn": "Qur'an · 7:23",
+      "sourceAr": "سورة الأعراف، الآية: 23",
+      "sourceEn": "Qur'an · Surah Al-A'raf, verse 23 (7:23)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5145,8 +5145,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 28:16",
-      "sourceEn": "Qur'an · 28:16",
+      "sourceAr": "سورة القصص، الآية: 16",
+      "sourceEn": "Qur'an · Surah Al-Qasas, verse 16 (28:16)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5161,8 +5161,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 21:87",
-      "sourceEn": "Qur'an · 21:87",
+      "sourceAr": "سورة الأنبياء، الآية: 87",
+      "sourceEn": "Qur'an · Surah Al-Anbiya, verse 87 (21:87)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5177,8 +5177,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:191",
-      "sourceEn": "Qur'an · 3:191",
+      "sourceAr": "سورة آل عمران، الآية: 191",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 191 (3:191)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5193,8 +5193,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:192",
-      "sourceEn": "Qur'an · 3:192",
+      "sourceAr": "سورة آل عمران، الآية: 192",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 192 (3:192)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5209,8 +5209,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 25:65-66",
-      "sourceEn": "Qur'an · 25:65-66",
+      "sourceAr": "سورة الفرقان، الآيتان: 65-66",
+      "sourceEn": "Qur'an · Surah Al-Furqan, verses 65-66 (25:65-66)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5225,8 +5225,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 4:75",
-      "sourceEn": "Qur'an · 4:75",
+      "sourceAr": "سورة النساء، الآية: 75",
+      "sourceEn": "Qur'an · Surah An-Nisa, verse 75 (4:75)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5241,8 +5241,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 7:47",
-      "sourceEn": "Qur'an · 7:47",
+      "sourceAr": "سورة الأعراف، الآية: 47",
+      "sourceEn": "Qur'an · Surah Al-A'raf, verse 47 (7:47)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5257,8 +5257,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 10:85-86",
-      "sourceEn": "Qur'an · 10:85-86",
+      "sourceAr": "سورة يونس، الآيتان: 85-86",
+      "sourceEn": "Qur'an · Surah Yunus, verses 85-86 (10:85-86)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5273,8 +5273,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 23:94",
-      "sourceEn": "Qur'an · 23:94",
+      "sourceAr": "سورة المؤمنون، الآية: 94",
+      "sourceEn": "Qur'an · Surah Al-Mu'minun, verse 94 (23:94)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5289,8 +5289,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 28:21",
-      "sourceEn": "Qur'an · 28:21",
+      "sourceAr": "سورة القصص، الآية: 21",
+      "sourceEn": "Qur'an · Surah Al-Qasas, verse 21 (28:21)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5305,8 +5305,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 66:11",
-      "sourceEn": "Qur'an · 66:11",
+      "sourceAr": "سورة التحريم، الآية: 11",
+      "sourceEn": "Qur'an · Surah At-Tahrim, verse 11 (66:11)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5321,8 +5321,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 40:27",
-      "sourceEn": "Qur'an · 40:27",
+      "sourceAr": "سورة غافر، الآية: 27",
+      "sourceEn": "Qur'an · Surah Ghafir, verse 27 (40:27)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5337,8 +5337,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:8",
-      "sourceEn": "Qur'an · 3:8",
+      "sourceAr": "سورة آل عمران، الآية: 8",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 8 (3:8)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5353,8 +5353,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 18:10",
-      "sourceEn": "Qur'an · 18:10",
+      "sourceAr": "سورة الكهف، الآية: 10",
+      "sourceEn": "Qur'an · Surah Al-Kahf, verse 10 (18:10)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5369,8 +5369,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:193",
-      "sourceEn": "Qur'an · 3:193",
+      "sourceAr": "سورة آل عمران، الآية: 193",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 193 (3:193)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5385,8 +5385,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 20:114",
-      "sourceEn": "Qur'an · 20:114",
+      "sourceAr": "سورة طه، الآية: 114",
+      "sourceEn": "Qur'an · Surah Taha, verse 114 (20:114)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5401,8 +5401,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 20:25-28",
-      "sourceEn": "Qur'an · 20:25-28",
+      "sourceAr": "سورة طه، الآيات: 25-28",
+      "sourceEn": "Qur'an · Surah Taha, verses 25-28 (20:25-28)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5417,8 +5417,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 11:47",
-      "sourceEn": "Qur'an · 11:47",
+      "sourceAr": "سورة هود، الآية: 47",
+      "sourceEn": "Qur'an · Surah Hud, verse 47 (11:47)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5433,8 +5433,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:38",
-      "sourceEn": "Qur'an · 3:38",
+      "sourceAr": "سورة آل عمران، الآية: 38",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 38 (3:38)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5449,8 +5449,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 25:74",
-      "sourceEn": "Qur'an · 25:74",
+      "sourceAr": "سورة الفرقان، الآية: 74",
+      "sourceEn": "Qur'an · Surah Al-Furqan, verse 74 (25:74)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5465,8 +5465,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 37:100",
-      "sourceEn": "Qur'an · 37:100",
+      "sourceAr": "سورة الصافات، الآية: 100",
+      "sourceEn": "Qur'an · Surah As-Saffat, verse 100 (37:100)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5481,8 +5481,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 17:24",
-      "sourceEn": "Qur'an · 17:24",
+      "sourceAr": "سورة الإسراء، الآية: 24",
+      "sourceEn": "Qur'an · Surah Al-Isra, verse 24 (17:24)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5497,8 +5497,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 14:41",
-      "sourceEn": "Qur'an · 14:41",
+      "sourceAr": "سورة إبراهيم، الآية: 41",
+      "sourceEn": "Qur'an · Surah Ibrahim, verse 41 (14:41)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5513,8 +5513,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 71:28",
-      "sourceEn": "Qur'an · 71:28",
+      "sourceAr": "سورة نوح، الآية: 28",
+      "sourceEn": "Qur'an · Surah Nuh, verse 28 (71:28)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5529,8 +5529,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:128",
-      "sourceEn": "Qur'an · 2:128",
+      "sourceAr": "سورة البقرة، الآية: 128",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 128 (2:128)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5545,8 +5545,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 14:35",
-      "sourceEn": "Qur'an · 14:35",
+      "sourceAr": "سورة إبراهيم، الآية: 35",
+      "sourceEn": "Qur'an · Surah Ibrahim, verse 35 (14:35)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5561,8 +5561,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 14:40",
-      "sourceEn": "Qur'an · 14:40",
+      "sourceAr": "سورة إبراهيم، الآية: 40",
+      "sourceEn": "Qur'an · Surah Ibrahim, verse 40 (14:40)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5577,8 +5577,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 46:15",
-      "sourceEn": "Qur'an · 46:15",
+      "sourceAr": "سورة الأحقاف، الآية: 15",
+      "sourceEn": "Qur'an · Surah Al-Ahqaf, verse 15 (46:15)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5593,8 +5593,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:250",
-      "sourceEn": "Qur'an · 2:250",
+      "sourceAr": "سورة البقرة، الآية: 250",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 250 (2:250)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5609,8 +5609,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 7:126",
-      "sourceEn": "Qur'an · 7:126",
+      "sourceAr": "سورة الأعراف، الآية: 126",
+      "sourceEn": "Qur'an · Surah Al-A'raf, verse 126 (7:126)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5625,8 +5625,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 20:45",
-      "sourceEn": "Qur'an · 20:45",
+      "sourceAr": "سورة طه، الآية: 45",
+      "sourceEn": "Qur'an · Surah Taha, verse 45 (20:45)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5641,8 +5641,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 7:89",
-      "sourceEn": "Qur'an · 7:89",
+      "sourceAr": "سورة الأعراف، الآية: 89",
+      "sourceEn": "Qur'an · Surah Al-A'raf, verse 89 (7:89)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5657,8 +5657,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 29:30",
-      "sourceEn": "Qur'an · 29:30",
+      "sourceAr": "سورة العنكبوت، الآية: 30",
+      "sourceEn": "Qur'an · Surah Al-'Ankabut, verse 30 (29:30)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5673,8 +5673,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:285",
-      "sourceEn": "Qur'an · 2:285",
+      "sourceAr": "سورة البقرة، الآية: 285",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 285 (2:285)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5689,8 +5689,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:9",
-      "sourceEn": "Qur'an · 3:9",
+      "sourceAr": "سورة آل عمران، الآية: 9",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 9 (3:9)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5705,8 +5705,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:53",
-      "sourceEn": "Qur'an · 3:53",
+      "sourceAr": "سورة آل عمران، الآية: 53",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 53 (3:53)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5721,8 +5721,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 5:83",
-      "sourceEn": "Qur'an · 5:83",
+      "sourceAr": "سورة المائدة، الآية: 83",
+      "sourceEn": "Qur'an · Surah Al-Ma'idah, verse 83 (5:83)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5737,8 +5737,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 18:14",
-      "sourceEn": "Qur'an · 18:14",
+      "sourceAr": "سورة الكهف، الآية: 14",
+      "sourceEn": "Qur'an · Surah Al-Kahf, verse 14 (18:14)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5753,8 +5753,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 60:4",
-      "sourceEn": "Qur'an · 60:4",
+      "sourceAr": "سورة الممتحنة، الآية: 4",
+      "sourceEn": "Qur'an · Surah Al-Mumtahanah, verse 4 (60:4)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5769,8 +5769,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 3:194",
-      "sourceEn": "Qur'an · 3:194",
+      "sourceAr": "سورة آل عمران، الآية: 194",
+      "sourceEn": "Qur'an · Surah Ali 'Imran, verse 194 (3:194)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5785,8 +5785,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 66:8",
-      "sourceEn": "Qur'an · 66:8",
+      "sourceAr": "سورة التحريم، الآية: 8",
+      "sourceEn": "Qur'an · Surah At-Tahrim, verse 8 (66:8)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5801,8 +5801,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 40:8-9",
-      "sourceEn": "Qur'an · 40:8-9",
+      "sourceAr": "سورة غافر، الآيتان: 8-9",
+      "sourceEn": "Qur'an · Surah Ghafir, verses 8-9 (40:8-9)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5817,8 +5817,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 21:83",
-      "sourceEn": "Qur'an · 21:83",
+      "sourceAr": "سورة الأنبياء، الآية: 83",
+      "sourceEn": "Qur'an · Surah Al-Anbiya, verse 83 (21:83)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5833,8 +5833,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 27:19",
-      "sourceEn": "Qur'an · 27:19",
+      "sourceAr": "سورة النمل، الآية: 19",
+      "sourceEn": "Qur'an · Surah An-Naml, verse 19 (27:19)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5849,8 +5849,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 35:34",
-      "sourceEn": "Qur'an · 35:34",
+      "sourceAr": "سورة فاطر، الآية: 34",
+      "sourceEn": "Qur'an · Surah Fatir, verse 34 (35:34)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5865,8 +5865,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 59:10",
-      "sourceEn": "Qur'an · 59:10",
+      "sourceAr": "سورة الحشر، الآية: 10",
+      "sourceEn": "Qur'an · Surah Al-Hashr, verse 10 (59:10)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5881,8 +5881,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 60:5",
-      "sourceEn": "Qur'an · 60:5",
+      "sourceAr": "سورة الممتحنة، الآية: 5",
+      "sourceEn": "Qur'an · Surah Al-Mumtahanah, verse 5 (60:5)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5897,8 +5897,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 2:127",
-      "sourceEn": "Qur'an · 2:127",
+      "sourceAr": "سورة البقرة، الآية: 127",
+      "sourceEn": "Qur'an · Surah Al-Baqarah, verse 127 (2:127)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5913,8 +5913,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 12:101",
-      "sourceEn": "Qur'an · 12:101",
+      "sourceAr": "سورة يوسف، الآية: 101",
+      "sourceEn": "Qur'an · Surah Yusuf, verse 101 (12:101)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5929,8 +5929,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 14:38",
-      "sourceEn": "Qur'an · 14:38",
+      "sourceAr": "سورة إبراهيم، الآية: 38",
+      "sourceEn": "Qur'an · Surah Ibrahim, verse 38 (14:38)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5945,8 +5945,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 21:89",
-      "sourceEn": "Qur'an · 21:89",
+      "sourceAr": "سورة الأنبياء، الآية: 89",
+      "sourceEn": "Qur'an · Surah Al-Anbiya, verse 89 (21:89)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5961,8 +5961,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 23:29",
-      "sourceEn": "Qur'an · 23:29",
+      "sourceAr": "سورة المؤمنون، الآية: 29",
+      "sourceEn": "Qur'an · Surah Al-Mu'minun, verse 29 (23:29)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5977,8 +5977,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 28:24",
-      "sourceEn": "Qur'an · 28:24",
+      "sourceAr": "سورة القصص، الآية: 24",
+      "sourceEn": "Qur'an · Surah Al-Qasas, verse 24 (28:24)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -5993,8 +5993,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 5:114",
-      "sourceEn": "Qur'an · 5:114",
+      "sourceAr": "سورة المائدة، الآية: 114",
+      "sourceEn": "Qur'an · Surah Al-Ma'idah, verse 114 (5:114)",
       "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
@@ -6174,7 +6174,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن ابن ماجه (3846)",
+      "sourceAr": "رواه ابن ماجه (3846)، وأحمد (25138)، والبخاري في الأدب المفرد (639)؛ وصححه الألباني في صحيح الأدب المفرد (497)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6189,7 +6189,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3551)",
+      "sourceAr": "رواه أبو داود (1510)، والترمذي (3551)، وابن ماجه (3830)؛ وصححه الألباني في صحيح ابن ماجه (3103)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6204,7 +6204,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3591)",
+      "sourceAr": "رواه الترمذي (3591)، وابن حبان (960)؛ وصححه الألباني في صحيح الترمذي (3591)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6234,8 +6234,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "الأدب المفرد للبخاري (650)، وجامع الترمذي (3604)",
-      "gradeAr": "حسن",
+      "sourceAr": "رواه الترمذي (3604)، والبخاري في الأدب المفرد (650)؛ وصححه الألباني بمجموع طرقه في السلسلة الصحيحة (3170)",
+      "gradeAr": "صحيح بمجموع طرقه",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6249,7 +6249,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (2140)",
+      "sourceAr": "رواه الترمذي (2140)، وقال: حديث حسن",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
@@ -6264,7 +6264,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3235)",
+      "sourceAr": "رواه الترمذي (3235)، وقال: حديث حسن صحيح",
       "gradeAr": "حسن صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6279,7 +6279,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3502)",
+      "sourceAr": "رواه الترمذي (3502)، والنسائي في السنن الكبرى (10234)؛ وحسنه الألباني في صحيح الترمذي (3502)",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
@@ -6294,8 +6294,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1544)",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود (1544)، والنسائي (5460)، وأحمد (8311)؛ وصحح شعيب الأرناؤوط إسناده على شرط مسلم",
+      "gradeAr": "إسناده صحيح على شرط مسلم",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6309,7 +6309,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1547)",
+      "sourceAr": "رواه أبو داود (1547)، والنسائي (5468)، وابن ماجه (3354)؛ وحسنه ابن حجر، وصححه ابن حبان والألباني",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
@@ -6324,8 +6324,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن النسائي (5481)",
-      "gradeAr": "صحيح",
+      "sourceAr": "رواه أبو داود (1539)، والنسائي (5481)، وابن ماجه (3844)؛ وصححه الألباني لغيره في صحيح النسائي (5496)",
+      "gradeAr": "صحيح لغيره",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6339,7 +6339,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1551)",
+      "sourceAr": "رواه أبو داود (1551)، والترمذي (3492)، والنسائي (5455)؛ وصححه الألباني في صحيح أبي داود (1551)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6354,7 +6354,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن النسائي (5475)، ومسند أحمد (6618)",
+      "sourceAr": "رواه النسائي (5475)، وأحمد (6618)؛ وصححه الألباني في صحيح النسائي (5502)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6369,7 +6369,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (3823)، وصحيح ابن حبان (959)",
+      "sourceAr": "رواه أحمد (3823)، وابن حبان (959)، والطبراني في الدعاء (404)؛ وصححه ابن حبان",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6384,7 +6384,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1554)، وسنن النسائي (5493)، ومسند أحمد (13027)",
+      "sourceAr": "رواه أبو داود (1554)، والنسائي (5493)، وأحمد (13027)؛ وصححه الألباني في صحيح أبي داود (1554)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6429,16 +6429,16 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (17114)",
+      "sourceAr": "رواه أحمد (17114)؛ وحسنه شعيب الأرناؤوط بطرقه",
       "gradeAr": "حسن بطرقه",
       "virtueAr": "",
       "rotationEligible": true
     },
     {
       "id": "prophetic-260",
-      "chapterId": 400,
-      "chapterAr": "جَوَامِعُ مِنْ أَدْعِيَةِ النَّبِيِّ ﷺ وَتَعَوُّذَاتِهِ",
-      "chapterEn": "Comprehensive Prophetic supplications",
+      "chapterId": 401,
+      "chapterAr": "دُعَاءٌ مَأْثُورٌ عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ",
+      "chapterEn": "Supplication of 'Abdullah ibn Mas'ud",
       "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ وَرَحْمَتِكَ، فَإِنَّهُ لَا يَمْلِكُهَا إِلَّا أَنْتَ",
       "translation": "",
       "transliteration": "",
@@ -6474,8 +6474,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "السنن الكبرى للنسائي (10639)، والمستدرك للحاكم (1952)",
-      "gradeAr": "صحيح الإسناد",
+      "sourceAr": "دعاء عبد الله بن مسعود رضي الله عنه؛ رواه النسائي في السنن الكبرى (10639)، وأحمد (4340)؛ وصححه شعيب الأرناؤوط بشواهده",
+      "gradeAr": "صحيح بشواهده",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6489,8 +6489,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1546)، وسنن النسائي (5471)",
-      "gradeAr": "صحيح لغيره",
+      "sourceAr": "رواه أبو داود (1546)، والنسائي (5471). صححه لغيره شعيب الأرناؤوط، وضعف إسناده الألباني.",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6504,7 +6504,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1552)، وسنن النسائي (5531)",
+      "sourceAr": "رواه أبو داود (1552)، والنسائي (5531)؛ وصححه الألباني في صحيح أبي داود (1552)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6519,8 +6519,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (16269)، وصحيح ابن حبان (901)",
-      "gradeAr": "إسناده صحيح",
+      "sourceAr": "رواه أحمد (16269)، وابن حبان (901)؛ وصحح شعيب الأرناؤوط إسناده على شرط مسلم",
+      "gradeAr": "إسناده صحيح على شرط مسلم",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6534,7 +6534,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "المعجم الكبير للطبراني، والمستدرك للحاكم (1924)؛ صحيح الجامع (1260)",
+      "sourceAr": "رواه الطبراني في الدعاء (1445)، والحاكم (1924)، والبيهقي في الدعوات الكبير (253)؛ وحسنه الألباني في صحيح الجامع (1260)",
       "gradeAr": "حسن",
       "virtueAr": "",
       "rotationEligible": true
@@ -6549,9 +6549,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن ابن ماجه (3851)",
+      "sourceAr": "رواه ابن ماجه (3851)؛ وصححه الألباني في صحيح ابن ماجه (3120)",
       "gradeAr": "صحيح",
-      "virtueAr": "",
+      "virtueAr": "ما من دعوة يدعو بها العبد أفضل منها",
       "rotationEligible": true
     },
     {
@@ -6564,8 +6564,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (24215)، وصحيح ابن خزيمة (849)",
-      "gradeAr": "إسناده جيد",
+      "sourceAr": "رواه أحمد (24215)، وابن خزيمة (849)، وابن حبان (7372). جوّد الألباني إسناده، وصحح شعيب الأرناؤوط الحديث دون جملة الدعاء.",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6579,7 +6579,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن النسائي؛ صححه الألباني في صحيح النسائي",
+      "sourceAr": "رواه النسائي (5519)، وأحمد (24369)؛ حسنه الألباني في صحيح الجامع (1305)، وصححه في صحيح النسائي (5534)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6594,7 +6594,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "السنن الكبرى للنسائي (10765)",
+      "sourceAr": "رواه النسائي في السنن الكبرى (10765)، وابن سعد في الطبقات (5/190)؛ وصحح ابن حجر إسناده من الطريقين",
       "gradeAr": "إسناده صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6609,7 +6609,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (18056)، والمعجم الكبير للطبراني (2524)",
+      "sourceAr": "رواه أحمد (18056)، والطبراني في المعجم الكبير (2524)؛ وقال الهيثمي: رجاله ثقات",
       "gradeAr": "رجاله ثقات",
       "virtueAr": "",
       "rotationEligible": true
@@ -6624,7 +6624,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (5054)",
+      "sourceAr": "رواه أبو داود (5054)، والطبراني في المعجم الكبير (758)، والحاكم (1982)؛ وصححه الألباني في صحيح أبي داود (5054)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6639,7 +6639,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3513)، وسنن ابن ماجه (3850)",
+      "sourceAr": "رواه الترمذي (3513)، والنسائي في السنن الكبرى (7712)، وابن ماجه (3850)؛ وصححه الألباني في صحيح ابن ماجه (3119)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6654,7 +6654,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (5074)، وسنن ابن ماجه (3871)",
+      "sourceAr": "رواه أبو داود (5074)، وابن ماجه (3871)، وأحمد (4785)؛ وصححه الألباني في صحيح أبي داود (5074)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6669,7 +6669,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن ابن ماجه (3843)، والسنن الكبرى للنسائي (7818)، وصحيح ابن حبان (82)",
+      "sourceAr": "رواه ابن ماجه (3843)، والنسائي في السنن الكبرى (7818)، وابن حبان (82)؛ وحسن الهيثمي إسناده",
       "gradeAr": "إسناده حسن",
       "virtueAr": "",
       "rotationEligible": true
@@ -6684,7 +6684,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود، وجامع الترمذي، وسنن النسائي",
+      "sourceAr": "رواه أبو داود (5067)، والترمذي (3392)، والنسائي في السنن الكبرى (7699)، وأحمد (51)؛ وصححه الألباني في صحيح أبي داود (5067)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6714,7 +6714,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (1543)",
+      "sourceAr": "رواه أبو داود (1543)، والبخاري (6377)، والنسائي في السنن الكبرى (7850)؛ وصححه الألباني في صحيح أبي داود (1543)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6729,7 +6729,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "مسند أحمد (2667)",
+      "sourceAr": "رواه أحمد (2667)، والطيالسي (2833)، والطبراني في المعجم الكبير (12779)؛ وصححه شعيب الأرناؤوط",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6744,7 +6744,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "سنن أبي داود (850)، وجامع الترمذي (284)، وسنن ابن ماجه (898)",
+      "sourceAr": "رواه أبو داود (850)، والترمذي (284)، وابن ماجه (898)؛ وصححه الألباني في صحيح ابن ماجه (740)",
       "gradeAr": "صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6759,7 +6759,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "جامع الترمذي (3547)، وصحيح مسلم (476) بمعناه",
+      "sourceAr": "رواه الترمذي (3547)، ومسلم (476) بمعناه؛ وقال الترمذي: حسن صحيح غريب",
       "gradeAr": "حسن صحيح",
       "virtueAr": "",
       "rotationEligible": true
@@ -6774,8 +6774,8 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "صحيح ابن خزيمة (2728)، والمستدرك للحاكم (1902)",
-      "gradeAr": "صحيح الإسناد",
+      "sourceAr": "رواه ابن خزيمة (2728)، والحاكم (1878). صحح الحاكم إسناده، وضعفه الألباني في السلسلة الضعيفة (6042).",
+      "gradeAr": "مختلف فيه",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6804,8 +6804,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 26:83-85",
-      "gradeAr": "قرآن",
+      "sourceAr": "سورة الشعراء، الآيات: 83-85",
+      "sourceEn": "Qur'an · Surah Ash-Shu'ara, verses 83-85 (26:83-85)",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6819,8 +6820,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 17:80",
-      "gradeAr": "قرآن",
+      "sourceAr": "سورة الإسراء، الآية: 80",
+      "sourceEn": "Qur'an · Surah Al-Isra, verse 80 (17:80)",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6834,8 +6836,9 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "القرآن الكريم · 23:97-98",
-      "gradeAr": "قرآن",
+      "sourceAr": "سورة المؤمنون، الآيتان: 97-98",
+      "sourceEn": "Qur'an · Surah Al-Mu'minun, verses 97-98 (23:97-98)",
+      "gradeAr": "",
       "virtueAr": "",
       "rotationEligible": true
     },
@@ -6849,7 +6852,7 @@ var CORPUS = {
       "transliteration": "",
       "repeatCount": 1,
       "timeOfDay": "any",
-      "sourceAr": "السنن الكبرى للنسائي (7868)، والسلسلة الصحيحة (3151)",
+      "sourceAr": "رواه النسائي في السنن الكبرى (7868)، والطبراني في الدعاء (1405)، والحاكم (1879)؛ وصححه الألباني على شرط مسلم في السلسلة الصحيحة (3151)",
       "gradeAr": "صحيح على شرط مسلم",
       "virtueAr": "",
       "rotationEligible": true

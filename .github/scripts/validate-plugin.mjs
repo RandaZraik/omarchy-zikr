@@ -1,10 +1,52 @@
 import fs from "node:fs"
+import crypto from "node:crypto"
 import vm from "node:vm"
 import { fileURLToPath } from "node:url"
 
 process.chdir(fileURLToPath(new URL("../..", import.meta.url)))
 
 const EXPECTED_ENTRY_COUNT = 457
+const EXPECTED_QURAN_AUDIT_SHA256 = "71c6580551a6acf68672d3778eccb8c789fe217ff1431d33e0ac4dc2c479323a"
+const EXPECTED_EMBEDDED_QURAN_AUDIT_SHA256 = "7009d46e544d521f3028a42c84284b1543e800950505e9f0802b61223b764654"
+const EMBEDDED_QURAN_REFERENCES = {
+  "hisn-002": "2:152", "hisn-003": "33:41", "hisn-004": "33:35", "hisn-005": "7:205",
+  "hisn-018": "3:190-200", "hisn-067": "23:14", "hisn-087": "112:1-4;113:1-5;114:1-6",
+  "hisn-088": "2:255", "hisn-325": "3:159", "hisn-093": "2:255",
+  "hisn-094": "112:1-4;113:1-5;114:1-6", "hisn-117": "2:255",
+  "hisn-118": "112:1-4;113:1-5;114:1-6", "hisn-137": "112:1-4;113:1-5;114:1-6",
+  "hisn-138": "2:255", "hisn-139": "2:285-286", "hisn-148": "32:1-30", "hisn-332": "67:1-30",
+  "hisn-177": "57:3", "hisn-241": "18:1-10", "hisn-249": "43:13-14", "hisn-278": "2:201",
+  "hisn-279": "2:158"
+}
+const QURAN_SURAH_NAMES = {
+  2: ["البقرة", "Al-Baqarah"],
+  3: ["آل عمران", "Ali 'Imran"],
+  4: ["النساء", "An-Nisa"],
+  5: ["المائدة", "Al-Ma'idah"],
+  7: ["الأعراف", "Al-A'raf"],
+  10: ["يونس", "Yunus"],
+  11: ["هود", "Hud"],
+  12: ["يوسف", "Yusuf"],
+  14: ["إبراهيم", "Ibrahim"],
+  17: ["الإسراء", "Al-Isra"],
+  18: ["الكهف", "Al-Kahf"],
+  20: ["طه", "Taha"],
+  21: ["الأنبياء", "Al-Anbiya"],
+  23: ["المؤمنون", "Al-Mu'minun"],
+  25: ["الفرقان", "Al-Furqan"],
+  26: ["الشعراء", "Ash-Shu'ara"],
+  27: ["النمل", "An-Naml"],
+  28: ["القصص", "Al-Qasas"],
+  29: ["العنكبوت", "Al-'Ankabut"],
+  35: ["فاطر", "Fatir"],
+  37: ["الصافات", "As-Saffat"],
+  40: ["غافر", "Ghafir"],
+  46: ["الأحقاف", "Al-Ahqaf"],
+  59: ["الحشر", "Al-Hashr"],
+  60: ["الممتحنة", "Al-Mumtahanah"],
+  66: ["التحريم", "At-Tahrim"],
+  71: ["نوح", "Nuh"]
+}
 const assert = (condition, message) => {
   if (!condition)
     throw new Error(message)
@@ -81,6 +123,40 @@ const normalizeArabic = value => String(value).normalize("NFKD")
   .replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
   .replace(/ـ/g, "").replace(/[^\u0621-\u063a\u0641-\u064a0-9]+/g, " ")
   .replace(/\s+/g, " ").trim()
+
+const quranAuditLines = []
+for (const entry of corpus.entries.filter(entry => entry.id.startsWith("quran-"))) {
+  const match = entry.sourceEn?.match(/\((\d+):(\d+)(?:-(\d+))?\)$/)
+  assert(match, `Missing structured Qur'an reference: ${entry.id}`)
+  const [, surahNumber, firstVerse, lastVerse = firstVerse] = match
+  const names = QURAN_SURAH_NAMES[surahNumber]
+  assert(names, `Unknown Qur'an surah number: ${surahNumber}`)
+  const verseCount = Number(lastVerse) - Number(firstVerse) + 1
+  const verseRange = firstVerse === lastVerse ? firstVerse : `${firstVerse}-${lastVerse}`
+  const arabicLabel = verseCount === 1 ? "الآية" : verseCount === 2 ? "الآيتان" : "الآيات"
+  const englishLabel = verseCount === 1 ? "verse" : "verses"
+  assert(entry.sourceAr === `سورة ${names[0]}، ${arabicLabel}: ${verseRange}`,
+    `Arabic Qur'an reference drift: ${entry.id}`)
+  assert(entry.sourceEn === `Qur'an · Surah ${names[1]}, ${englishLabel} ${verseRange} (${surahNumber}:${verseRange})`,
+    `English Qur'an reference drift: ${entry.id}`)
+  quranAuditLines.push(`${entry.id}|${surahNumber}:${verseRange}|${entry.arabic.normalize("NFC")}`)
+}
+assert(quranAuditLines.length === 69, `Unexpected Qur'anic entry count: ${quranAuditLines.length}`)
+const quranAuditHash = crypto.createHash("sha256").update(quranAuditLines.join("\n")).digest("hex")
+assert(quranAuditHash === EXPECTED_QURAN_AUDIT_SHA256,
+  "Qur'an text or references changed without a trusted-source review")
+
+const entryById = new Map(corpus.entries.map(entry => [entry.id, entry]))
+const embeddedQuranAuditLines = Object.entries(EMBEDDED_QURAN_REFERENCES).map(([id, reference]) => {
+  const entry = entryById.get(id)
+  assert(entry, `Missing embedded Qur'an entry: ${id}`)
+  return `${id}|${reference}|${entry.sourceAr.normalize("NFC")}|${entry.arabic.normalize("NFC")}`
+})
+const embeddedQuranAuditHash = crypto.createHash("sha256")
+  .update(embeddedQuranAuditLines.join("\n")).digest("hex")
+assert(embeddedQuranAuditHash === EXPECTED_EMBEDDED_QURAN_AUDIT_SHA256,
+  "Embedded Qur'an text or references changed without a trusted-source review")
+
 const textGroups = new Map()
 for (const entry of corpus.entries) {
   const key = normalizeArabic(entry.arabic)
