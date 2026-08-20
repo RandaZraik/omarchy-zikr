@@ -19,7 +19,7 @@ Left-click the bar text to open the reader. Right-click it for the next zikr.
 - Source references, available grading notes, repetition counts, and chapters.
 - Repetition counter, favorites, and saved progress.
 - Personal adhkar with editing, scheduled rotation, and clipboard backup.
-- Search the full library or browse favorites, personal entries, sources, and referenced topics.
+- Search the full library or filter by favorites, personal entries, and reading collections.
 - English translations and transliterations where available.
 - Sequential or no-repeat shuffle order with optional timed rotation.
 - Optional chapter context plus Arabic, translation, bilingual, chapter, and compact bar formats.
@@ -59,7 +59,7 @@ Change every option from Settings in the popup, Omarchy's bar editor, or
 |---|---|---|
 | `language` | `Auto`, `English`, `العربية` | `العربية` |
 | `numerals` | `Native`, `Latin` | `Native` |
-| `collection` | `Favorites`, `Personal`, `Automatic`, `All`, `Morning`, `Evening`, `After prayer`, `Sleep`, `Quranic`, `Prophetic` | `Automatic` |
+| `collection` | `Favorites`, `Personal`, `Automatic`, `All`, `Morning`, `Evening`, `Prayer`, `After prayer`, `Sleep`, `Hardship`, `Illness and loss`, `Food and fasting`, `Travel`, `Marriage and children`, `Wind and rain`, `Hajj and Umrah`, `Forgiveness`, `Remembrance`, `Quranic`, `Jawami` | `Automatic` |
 | `order` | `Sequential`, `Shuffle` | `Shuffle` |
 | `barFormat` | `Arabic`, `Translation`, `Both`, `Chapter`, `Compact`; English text appears only in English mode | `Arabic` |
 | `maxCharacters` | Bar text width, 12–160 characters | 72 |
