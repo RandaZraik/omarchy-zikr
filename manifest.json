@@ -57,7 +57,7 @@
         "type": "enum",
         "label": "Bar collection",
         "description": "Automatic chooses a suitable rotation by local time.",
-        "options": ["All", "Automatic", "Favorites", "Personal", "Morning", "Evening", "Prayer", "After prayer", "Sleep", "Hardship", "Illness and loss", "Food and fasting", "Travel", "Marriage and children", "Wind and rain", "Hajj and Umrah", "Forgiveness", "Remembrance", "Quranic", "Jawami"],
+        "options": ["All", "Automatic", "Favorites", "Personal", "Morning", "Evening", "Purification", "Home", "Mosque", "Prayer", "After prayer", "Sleep", "Hardship", "Protection", "Illness and loss", "Debt", "Food and fasting", "Travel", "Marriage and children", "Wind and rain", "Hajj and Umrah", "Forgiveness", "Praise", "Remembrance", "Quranic", "Jawami"],
         "defaultValue": "Automatic"
       },
       {

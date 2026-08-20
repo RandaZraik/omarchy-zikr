@@ -210,8 +210,6 @@ Item {
                 topPadding: Border.top(root.popupBorderSpec) + Style.spacing.hairline
                 bottomPadding: Border.bottom(root.popupBorderSpec) + Style.spacing.hairline
                 focus: true
-                LayoutMirroring.enabled: root.rightToLeft
-                LayoutMirroring.childrenInherit: true
 
                 background: BorderSurface {
                     color: root.background

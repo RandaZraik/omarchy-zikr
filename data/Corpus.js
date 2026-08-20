@@ -40,22 +40,145 @@
 
 var CORPUS = {
   "categories": [
-    { "id": "morning", "chapterIds": [29] },
-    { "id": "evening", "chapterIds": [30] },
-    { "id": "prayer", "chapterIds": [35, 36], "chapterRanges": [[17, 28]] },
-    { "id": "after-prayer", "chapterIds": [27] },
-    { "id": "sleep", "chapterRanges": [[31, 34]] },
-    { "id": "hardship", "chapterIds": [88, 92, 94, 125, 126, 128], "chapterRanges": [[37, 49]] },
-    { "id": "illness-loss", "chapterIds": [124, 133], "chapterRanges": [[52, 62]] },
-    { "id": "food-fasting", "chapterRanges": [[68, 76]] },
-    { "id": "travel", "chapterRanges": [[95, 105]] },
-    { "id": "marriage-children", "chapterIds": [50, 51], "chapterRanges": [[79, 81]] },
-    { "id": "wind-rain", "chapterIds": [134, 135], "chapterRanges": [[63, 67]] },
-    { "id": "hajj-umrah", "chapterRanges": [[115, 121]] },
-    { "id": "forgiveness", "chapterIds": [47, 129] },
-    { "id": "remembrance", "chapterIds": [2], "chapterRanges": [[130, 131]] },
-    { "id": "quranic", "idPrefix": "quran-" },
-    { "id": "jawami", "chapterIds": [400] }
+    { "id": "morning", "entryIds": [
+        "hisn-092", "hisn-093", "hisn-094", "hisn-095", "hisn-096", "hisn-097", "hisn-098", "hisn-099",
+        "hisn-100", "hisn-101", "hisn-102", "hisn-103", "hisn-104", "hisn-105", "hisn-106", "hisn-107",
+        "hisn-108", "hisn-109", "hisn-110", "hisn-111", "hisn-112", "hisn-113", "hisn-114", "hisn-115"
+      ] },
+    { "id": "evening", "entryIds": [
+        "hisn-116", "hisn-117", "hisn-118", "hisn-119", "hisn-120", "hisn-121", "hisn-122", "hisn-123",
+        "hisn-124", "hisn-125", "hisn-126", "hisn-127", "hisn-128", "hisn-129", "hisn-130", "hisn-131",
+        "hisn-132", "hisn-133", "hisn-134", "hisn-135", "hisn-342", "hisn-136"
+      ] },
+    { "id": "prayer", "entryIds": [
+        "hisn-039", "hisn-040", "hisn-041", "hisn-042", "hisn-043", "hisn-044", "hisn-045", "hisn-046",
+        "hisn-047", "hisn-048", "hisn-315", "hisn-316", "hisn-317", "hisn-049", "hisn-050", "hisn-051",
+        "hisn-052", "hisn-053", "hisn-054", "hisn-055", "hisn-056", "hisn-057", "hisn-058", "hisn-059",
+        "hisn-060", "hisn-061", "hisn-062", "hisn-063", "hisn-064", "hisn-065", "hisn-066", "hisn-067",
+        "hisn-068", "hisn-069", "hisn-070", "hisn-071", "hisn-072", "hisn-073", "hisn-074", "hisn-075",
+        "hisn-076", "hisn-077", "hisn-078", "hisn-079", "hisn-080", "hisn-081", "hisn-082", "hisn-083",
+        "hisn-318", "hisn-084", "hisn-341", "hisn-085", "hisn-086", "hisn-319", "hisn-320", "hisn-321",
+        "hisn-087", "hisn-088", "hisn-089", "hisn-090", "hisn-091", "hisn-324", "hisn-325", "hisn-157",
+        "hisn-158", "hisn-159", "hisn-160", "hisn-180"
+      ] },
+    { "id": "after-prayer", "entryIds": [
+        "hisn-083", "hisn-318", "hisn-084", "hisn-341", "hisn-085", "hisn-086", "hisn-319", "hisn-320",
+        "hisn-321", "hisn-087", "hisn-088", "hisn-089", "hisn-090"
+      ] },
+    { "id": "sleep", "entryIds": [
+        "hisn-137", "hisn-138", "hisn-139", "hisn-140", "hisn-141", "hisn-142", "hisn-143", "hisn-144",
+        "hisn-330", "hisn-331", "hisn-145", "hisn-146", "hisn-147", "hisn-148", "hisn-332", "hisn-149",
+        "hisn-150", "hisn-151", "hisn-152", "hisn-153", "hisn-154", "hisn-155", "hisn-156"
+      ] },
+    { "id": "purification", "entryIds": [
+        "hisn-024", "hisn-025", "hisn-026", "hisn-027", "hisn-028", "hisn-029"
+      ] },
+    { "id": "home", "entryIds": ["hisn-030", "hisn-031", "hisn-032"] },
+    { "id": "mosque", "entryIds": [
+        "hisn-033", "hisn-034", "hisn-035", "hisn-036", "hisn-037", "hisn-038"
+      ] },
+    { "id": "hardship", "entryIds": [
+        "hisn-161", "hisn-162", "hisn-163", "hisn-164", "hisn-165", "hisn-166", "hisn-167", "hisn-168",
+        "hisn-169", "hisn-170", "hisn-171", "hisn-172", "hisn-173", "hisn-178", "hisn-179", "hisn-181",
+        "hisn-186", "hisn-288"
+      ] },
+    { "id": "protection", "entryIds": [
+        "hisn-174", "hisn-175", "hisn-176", "hisn-177", "hisn-183", "hisn-184", "hisn-185", "hisn-241",
+        "hisn-242", "hisn-246", "hisn-248", "hisn-272", "hisn-287", "hisn-290", "quran-314", "quran-315",
+        "quran-316", "quran-317", "quran-318", "quran-319", "quran-320", "quran-321", "quran-322", "quran-367",
+        "quran-358", "quran-368", "quran-369", "quran-370"
+      ] },
+    { "id": "illness-loss", "entryIds": [
+        "hisn-190", "hisn-191", "hisn-192", "hisn-193", "hisn-194", "hisn-195", "hisn-196", "hisn-197",
+        "hisn-198", "hisn-199", "hisn-200", "hisn-201", "hisn-202", "hisn-203", "hisn-204", "hisn-205",
+        "hisn-206", "hisn-207", "hisn-208", "hisn-209", "hisn-286", "hisn-340", "hisn-312"
+      ] },
+    { "id": "food-fasting", "entryIds": [
+        "hisn-218", "hisn-219", "hisn-220", "hisn-221", "hisn-222", "hisn-223", "hisn-224", "hisn-225",
+        "hisn-226", "hisn-227", "hisn-228", "hisn-229"
+      ] },
+    { "id": "travel", "entryIds": [
+        "hisn-249", "hisn-333", "hisn-334", "hisn-335", "hisn-250", "hisn-336", "hisn-251", "hisn-252",
+        "hisn-253", "hisn-254", "hisn-255", "hisn-256", "hisn-257", "hisn-258", "hisn-259", "hisn-260",
+        "hisn-337"
+      ] },
+    { "id": "marriage-children", "entryIds": [
+        "hisn-187", "hisn-188", "hisn-189", "hisn-232", "hisn-233", "hisn-234", "quran-329", "quran-330",
+        "quran-331", "quran-335", "quran-336", "quran-337", "quran-338"
+      ] },
+    { "id": "wind-rain", "entryIds": [
+        "hisn-210", "hisn-211", "hisn-212", "hisn-213", "hisn-214", "hisn-215", "hisn-216", "hisn-217",
+        "hisn-313", "hisn-314"
+      ] },
+    { "id": "hajj-umrah", "entryIds": [
+        "hisn-276", "hisn-277", "hisn-278", "hisn-279", "hisn-338", "hisn-339", "hisn-280", "hisn-281",
+        "hisn-282"
+      ] },
+    { "id": "debt", "entryIds": ["hisn-178", "hisn-179"] },
+    { "id": "forgiveness", "entryIds": [
+        "hisn-182", "hisn-291", "hisn-292", "hisn-293", "hisn-294", "hisn-295", "hisn-296", "quran-300",
+        "quran-301", "quran-302", "quran-303", "quran-304", "quran-305", "quran-306", "quran-307", "quran-308",
+        "quran-309", "quran-310", "hisn-097", "hisn-121"
+      ] },
+    { "id": "praise", "entryIds": [
+        "hisn-297", "hisn-298", "hisn-299", "hisn-300", "hisn-301", "hisn-302", "hisn-303", "hisn-304",
+        "hisn-305", "hisn-306", "hisn-307", "hisn-308", "hisn-309"
+      ] },
+    { "id": "remembrance", "entryIds": [
+        "hisn-002", "hisn-003", "hisn-004", "hisn-005", "hisn-006", "hisn-007", "hisn-008", "hisn-009",
+        "hisn-010", "hisn-011", "hisn-012", "hisn-013", "hisn-014"
+      ] },
+    { "id": "quranic", "entryIds": [
+        "hisn-002", "hisn-003", "hisn-004", "hisn-005", "quran-300", "quran-301", "quran-302", "quran-303",
+        "quran-304", "quran-305", "quran-306", "quran-307", "quran-308", "quran-309", "quran-310", "quran-311",
+        "quran-312", "quran-313", "quran-314", "quran-315", "quran-316", "quran-317", "quran-318", "quran-319",
+        "quran-320", "quran-321", "quran-322", "quran-367", "quran-323", "quran-324", "quran-325", "quran-326",
+        "quran-327", "quran-328", "quran-329", "quran-330", "quran-331", "quran-332", "quran-333", "quran-334",
+        "quran-335", "quran-336", "quran-337", "quran-338", "quran-339", "quran-340", "quran-341", "quran-342",
+        "quran-343", "quran-344", "quran-345", "quran-346", "quran-347", "quran-348", "quran-349", "quran-351",
+        "quran-352", "quran-353", "quran-354", "quran-355", "quran-356", "quran-357", "quran-358", "quran-359",
+        "quran-360", "quran-361", "quran-362", "quran-363", "quran-364", "quran-365", "quran-368", "quran-369",
+        "quran-370"
+      ] },
+    { "id": "jawami", "entryIds": [
+        "prophetic-229", "prophetic-230", "prophetic-231", "prophetic-232", "prophetic-233", "prophetic-234", "prophetic-235", "prophetic-236",
+        "prophetic-238", "prophetic-240", "prophetic-241", "prophetic-242", "prophetic-243", "prophetic-244", "prophetic-245", "prophetic-246",
+        "prophetic-247", "prophetic-248", "prophetic-249", "prophetic-250", "prophetic-251", "prophetic-252", "prophetic-253", "prophetic-254",
+        "prophetic-255", "prophetic-256", "prophetic-257", "prophetic-258", "prophetic-259", "prophetic-260", "prophetic-261", "prophetic-262",
+        "prophetic-263", "prophetic-264", "prophetic-265", "prophetic-266", "prophetic-267", "prophetic-268", "prophetic-269", "prophetic-270",
+        "prophetic-271", "prophetic-272", "prophetic-273", "prophetic-274", "prophetic-275", "prophetic-276", "prophetic-277", "prophetic-278",
+        "prophetic-279", "prophetic-280", "prophetic-281", "prophetic-282", "prophetic-283"
+      ] }
+  ],
+  "reviewedTextVariants": [
+    ["hisn-023", "hisn-026", "hisn-253"],
+    ["hisn-029", "hisn-238"],
+    ["hisn-051", "hisn-059"],
+    ["hisn-052", "hisn-060"],
+    ["hisn-054", "hisn-062"],
+    ["hisn-064", "hisn-158"],
+    ["hisn-084", "hisn-321", "hisn-110", "hisn-111", "hisn-134"],
+    ["hisn-086", "hisn-144", "hisn-283"],
+    ["hisn-319", "hisn-330", "hisn-333"],
+    ["hisn-320", "hisn-331", "hisn-334", "hisn-250", "hisn-284"],
+    ["hisn-087", "hisn-094", "hisn-118"],
+    ["hisn-088", "hisn-093", "hisn-117", "hisn-138"],
+    ["hisn-092", "hisn-116"],
+    ["hisn-097", "hisn-121"],
+    ["hisn-100", "hisn-124"],
+    ["hisn-101", "hisn-125"],
+    ["hisn-102", "hisn-126"],
+    ["hisn-103", "hisn-127", "hisn-147"],
+    ["hisn-104", "hisn-128"],
+    ["hisn-105", "hisn-129"],
+    ["hisn-106", "hisn-130"],
+    ["hisn-109", "hisn-133"],
+    ["hisn-114", "hisn-342"],
+    ["hisn-115", "hisn-136"],
+    ["hisn-135", "hisn-259"],
+    ["hisn-162", "hisn-179"],
+    ["hisn-196", "hisn-288"],
+    ["hisn-235", "hisn-272"]
   ],
   "entries": [
     {

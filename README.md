@@ -14,7 +14,7 @@ Left-click the bar text to open the reader. Right-click it for the next zikr.
 
 ## Features
 
-- 457 Arabic adhkar and supplications with Qur'an and Hadith references.
+- 457 Arabic adhkar and supplications with their source contexts and references.
 - Context-aware morning, evening, after-prayer, sleep, and general rotations.
 - Source references, available grading notes, repetition counts, and chapters.
 - Repetition counter, favorites, and saved progress.
@@ -60,7 +60,7 @@ Change every option from Settings in the popup, Omarchy's bar editor, or
 |---|---|---|
 | `language` | `Auto`, `English`, `العربية` | `العربية` |
 | `numerals` | `Native`, `Latin` | `Native` |
-| `collection` | `All`, `Automatic`, `Favorites`, `Personal`, `Morning`, `Evening`, `Prayer`, `After prayer`, `Sleep`, `Hardship`, `Illness and loss`, `Food and fasting`, `Travel`, `Marriage and children`, `Wind and rain`, `Hajj and Umrah`, `Forgiveness`, `Remembrance`, `Quranic`, `Jawami` | `Automatic` |
+| `collection` | `All`, `Automatic`, `Favorites`, `Personal`, `Morning`, `Evening`, `Purification`, `Home`, `Mosque`, `Prayer`, `After prayer`, `Sleep`, `Hardship`, `Protection`, `Illness and loss`, `Debt`, `Food and fasting`, `Travel`, `Marriage and children`, `Wind and rain`, `Hajj and Umrah`, `Forgiveness`, `Praise`, `Remembrance`, `Quranic`, `Jawami` | `Automatic` |
 | `order` | `Sequential`, `Shuffle` | `Shuffle` |
 | `barFormat` | `Arabic`, `Translation`, `Both`, `Chapter`, `Compact`; English text appears only in English mode | `Arabic` |
 | `maxCharacters` | Bar text width, 12–160 characters | 72 |
