@@ -32,6 +32,11 @@ Item {
     function close() { popup.close(); }
     function toggle() { popup.opened ? popup.close() : popup.open(); }
 
+    onVisibleChanged: {
+        if (!visible)
+            close();
+    }
+
     function optionValue(option) {
         return option && typeof option === "object" ? String(option.value) : String(option);
     }

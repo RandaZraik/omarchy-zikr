@@ -38,6 +38,7 @@ Left-click the bar text to open the reader. Right-click it for the next zikr.
 | `←` / `P`, `→` / `N` | Previous / next |
 | `C` | Copy Arabic and source; English mode also includes an available translation |
 | `F` | Toggle favorite |
+| `G` | Open the reading-collection picker |
 | `/` | Open and focus the library search |
 | `Esc` | Close; in library search, clear the search first |
 

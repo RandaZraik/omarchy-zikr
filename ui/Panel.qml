@@ -41,9 +41,14 @@ Panel {
     readonly property int currentCount: StateModel.entryCount(state, currentEntry)
     readonly property bool currentComplete: StateModel.isCompleted(state, currentEntry)
     readonly property bool favorite: currentEntry ? StateModel.isFavorite(state, currentEntry.id) : false
-    readonly property bool blockedByControl: libraryPane.controlBlocked
+    readonly property var collectionOptions: Presentation.collectionSettingOptions(language)
+    readonly property bool blockedByControl: libraryPane.controlBlocked || collectionPicker.popupOpen
 
     onConfiguredShowDetailsChanged: showDetails = configuredShowDetails
+    onOpenedChanged: {
+        if (!opened)
+            collectionPicker.close();
+    }
 
     function next() {
         if (hostWidget)
@@ -73,6 +78,15 @@ Panel {
         if (hostWidget)
             hostWidget.togglePaused();
 
+    }
+
+    function selectCollection(value) {
+        if (!hostWidget)
+            return;
+
+        var selected = Library.normalizeCollection(value);
+        if (selected !== collection)
+            hostWidget.persistSettings({ collection: selected });
     }
 
     function selectEntry(entry) {
@@ -274,6 +288,8 @@ Panel {
                     root.copyCurrent();
                 else if (value === "f" || value === "F")
                     root.toggleFavorite();
+                else if ((value === "g" || value === "G") && root.mode === "reader")
+                    collectionPicker.open();
             }
 
             Column {
@@ -338,23 +354,54 @@ Panel {
 
                     }
 
-                    Button {
-                        id: pauseButton
-
+                    Row {
                         visible: root.mode === "reader" || root.mode === "library"
-                        width: Style.space(38)
                         height: Style.space(36)
+                        spacing: Style.space(6)
+                        layoutDirection: root.rightToLeft ? Qt.LeftToRight : Qt.RightToLeft
                         x: root.rightToLeft ? 0 : parent.width - width
                         anchors.verticalCenter: parent.verticalCenter
-                        iconText: root.state.paused ? "▶" : "Ⅱ"
-                        tooltipText: Presentation.text(root.state.paused ? "resume" : "pause", root.language)
-                        selected: root.state.paused === true
-                        bordered: true
-                        foreground: root.contentForeground
-                        fontFamily: root.interfaceFont
-                        horizontalPadding: 0
-                        verticalPadding: 0
-                        onClicked: root.togglePaused()
+
+                        Button {
+                            id: pauseButton
+
+                            width: Style.space(38)
+                            height: parent.height
+                            iconText: root.state.paused ? "▶" : "Ⅱ"
+                            tooltipText: Presentation.text(root.state.paused ? "resume" : "pause", root.language)
+                            selected: root.state.paused === true
+                            bordered: true
+                            foreground: root.contentForeground
+                            fontFamily: root.interfaceFont
+                            horizontalPadding: 0
+                            verticalPadding: 0
+                            onClicked: root.togglePaused()
+                        }
+
+                        ScrollableDropdown {
+                            id: collectionPicker
+
+                            visible: root.mode === "reader"
+                            width: Style.space(220)
+                            height: parent.height
+                            showLabel: false
+                            rowHeight: parent.height
+                            value: root.collection
+                            options: root.collectionOptions
+                            foreground: root.contentForeground
+                            accent: root.accentColor
+                            fontFamily: root.interfaceFont
+                            LayoutMirroring.enabled: root.rightToLeft
+                            LayoutMirroring.childrenInherit: true
+                            onPopupOpenChanged: {
+                                if (!popupOpen)
+                                    Qt.callLater(function() {
+                                        if (root.opened && root.mode === "reader")
+                                            keyCatcher.forceActiveFocus();
+                                    });
+                            }
+                            onChanged: function(value) { root.selectCollection(value); }
+                        }
                     }
 
                     Row {
