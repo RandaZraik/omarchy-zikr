@@ -99,8 +99,8 @@ Item {
                     root.toggle();
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Escape && popup.opened) {
-                    root.close();
                     event.accepted = true;
+                    Qt.callLater(root.close);
                 }
             }
 
@@ -209,8 +209,8 @@ Item {
                     Keys.priority: Keys.BeforeItem
                     Keys.onPressed: function(event) {
                         if (event.key === Qt.Key_Escape) {
-                            root.close();
                             event.accepted = true;
+                            Qt.callLater(root.close);
                         } else if (event.key === Qt.Key_Down || event.text === "j") {
                             optionList.moveSelection(1);
                             event.accepted = true;

@@ -228,6 +228,9 @@ BarWidget {
     }
 
     function syncCollection() {
+        if (!stateStore.loaded)
+            return;
+
         var latest = stateStore.latestState();
         var nextState = StateModel.ensureCurrent(latest, collection, order, new Date());
         commit(nextState);
