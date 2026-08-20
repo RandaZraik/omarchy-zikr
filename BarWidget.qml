@@ -1,4 +1,6 @@
-import "lib/Model.js" as Model
+import "lib/Presentation.js" as Presentation
+import "lib/Library.js" as Library
+import "lib/State.js" as StateModel
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -11,46 +13,55 @@ BarWidget {
     id: root
 
     property date now: new Date()
-    readonly property var settingDefaults: Model.settingsDefaults()
-    readonly property string language: Model.normalizeLanguage(setting("language", settingDefaults.language), Qt.locale().name)
-    readonly property string numerals: Model.normalizeNumerals(setting("numerals", settingDefaults.numerals))
-    readonly property string collection: Model.normalizeCollection(setting("collection", settingDefaults.collection))
-    readonly property string order: Model.normalizeOrder(setting("order", settingDefaults.order))
-    readonly property string barFormat: Model.normalizeBarFormat(setting("barFormat", settingDefaults.barFormat))
-    readonly property int maxCharacters: Model.clampInteger(setting("maxCharacters", settingDefaults.maxCharacters), 12, 160, settingDefaults.maxCharacters)
-    readonly property bool showContext: Model.booleanValue(setting("showContext", settingDefaults.showContext), settingDefaults.showContext)
-    readonly property int intervalMs: Model.intervalMilliseconds(setting("interval", settingDefaults.interval))
-    readonly property bool pauseWhileOpen: Model.booleanValue(setting("pauseWhileOpen", settingDefaults.pauseWhileOpen), settingDefaults.pauseWhileOpen)
-    readonly property bool showCounter: Model.booleanValue(setting("showCounter", settingDefaults.showCounter), settingDefaults.showCounter)
+    readonly property var settingDefaults: Presentation.settingsDefaults()
+    readonly property string language: Presentation.normalizeLanguage(setting("language", settingDefaults.language), Qt.locale().name)
+    readonly property string numerals: Presentation.normalizeNumerals(setting("numerals", settingDefaults.numerals))
+    readonly property string collection: Library.normalizeCollection(setting("collection", settingDefaults.collection))
+    readonly property string order: StateModel.normalizeOrder(setting("order", settingDefaults.order))
+    readonly property string barFormat: Presentation.normalizeBarFormat(setting("barFormat", settingDefaults.barFormat))
+    readonly property int maxCharacters: Library.clampInteger(setting("maxCharacters", settingDefaults.maxCharacters), 12, 160, settingDefaults.maxCharacters)
+    readonly property bool showContext: Presentation.booleanValue(setting("showContext", settingDefaults.showContext), settingDefaults.showContext)
+    readonly property int intervalMs: Presentation.intervalMilliseconds(setting("interval", settingDefaults.interval))
+    readonly property bool pauseWhileOpen: Presentation.booleanValue(setting("pauseWhileOpen", settingDefaults.pauseWhileOpen), settingDefaults.pauseWhileOpen)
+    readonly property bool showCounter: Presentation.booleanValue(setting("showCounter", settingDefaults.showCounter), settingDefaults.showCounter)
     readonly property string configuredFont: String(setting("fontFamily", settingDefaults.fontFamily))
     readonly property string configuredArabicFont: String(setting("arabicFontFamily", settingDefaults.arabicFontFamily))
     readonly property var state: stateStore.state
-    readonly property string dayKey: Model.dateKey(now)
-    readonly property var currentEntry: Model.currentEntry(state, collection, now)
-    readonly property int currentCount: Model.entryCount(state, currentEntry)
+    readonly property string dayKey: StateModel.dateKey(now)
+    readonly property var currentEntry: Library.currentEntry(state, collection, now)
+    readonly property int currentCount: StateModel.entryCount(state, currentEntry)
     readonly property bool paused: state && state.paused === true
-    readonly property string automaticPeriod: Model.automaticPeriod(now)
+    readonly property string automaticPeriod: Library.automaticPeriod(now)
     readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
     readonly property bool popoutSwitchClosing: panelLoader.item ? panelLoader.item.popoutSwitchClosing === true : false
     readonly property real openPanelIndicatorWidth: barLabel.visible ? barLabel.implicitWidth : 0
     readonly property real openPanelIndicatorHeight: Math.max(Style.space(10), Math.round(Style.bar.iconSlot * 0.55))
-    readonly property string baseText: Model.barContent(currentEntry, barFormat, language)
-    readonly property string contextText: showContext && barFormat !== "Chapter" && barFormat !== "Compact" ? Model.contextLabel(currentEntry, language) : ""
-    readonly property string counterText: currentEntry ? Model.progressText(currentCount, currentEntry.repeatCount, language, numerals) : ""
+    readonly property string baseText: Presentation.barContent(currentEntry, barFormat, language)
+    readonly property string contextText: showContext && barFormat !== "Chapter" && barFormat !== "Compact" ? Presentation.contextLabel(currentEntry, language) : ""
+    readonly property string counterText: currentEntry ? Presentation.progressText(currentCount, currentEntry.repeatCount, language, numerals) : ""
     readonly property string counterSuffix: showCounter && currentEntry && currentEntry.repeatCount > 1 ? counterText : ""
     readonly property string emptyCollectionText: collection === "Personal"
-        ? Model.text("addPersonal", language)
-        : Model.text(collection === "Favorites" ? "noFavorites" : "noResults", language)
+        ? Presentation.text("addPersonal", language)
+        : Presentation.text(collection === "Favorites" ? "noFavorites" : "noResults", language)
     readonly property string horizontalText: currentEntry
-        ? Model.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
-        : Model.composeBarText(emptyCollectionText, "", "", maxCharacters)
+        ? Presentation.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
+        : Presentation.composeBarText(emptyCollectionText, "", "", maxCharacters)
     readonly property string verticalText: currentEntry
         ? (language === "ar" ? "ذِكر" : "Zikr")
             + (showCounter && currentEntry.repeatCount > 1 ? "\n" + counterText : "")
         : "+"
     readonly property string contentFont: configuredFont !== "" ? configuredFont : (bar ? bar.fontFamily : Style.font.family)
     readonly property string arabicFont: configuredArabicFont !== "" ? configuredArabicFont : "Noto Naskh Arabic"
-    readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Model.containsArabic(horizontalText) ? "Noto Sans Arabic" : contentFont)
+    readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Presentation.containsArabic(horizontalText) ? "Noto Sans Arabic" : contentFont)
+
+    function requestPanel(action) {
+        if (panelLoader.item) {
+            action(panelLoader.item);
+            return;
+        }
+        panelLoader.pendingActions.push(action);
+        panelLoader.active = true;
+    }
 
     function commit(nextState) {
         var latest = stateStore.latestState();
@@ -66,24 +77,24 @@ BarWidget {
     }
 
     function next() {
-        commit(Model.nextEntryState(stateStore.latestState(), collection, order, new Date()));
+        commit(StateModel.nextEntryState(stateStore.latestState(), collection, order, new Date()));
     }
 
     function previous() {
-        commit(Model.previousEntryState(stateStore.latestState(), collection, order, new Date()));
+        commit(StateModel.previousEntryState(stateStore.latestState(), collection, order, new Date()));
     }
 
     function selectEntry(id) {
-        commit(Model.selectEntryState(stateStore.latestState(), id, new Date()));
+        commit(StateModel.selectEntryState(stateStore.latestState(), id, new Date()));
     }
 
     function toggleFavorite() {
         if (!currentEntry)
             return ;
 
-        var nextState = Model.toggleFavoriteState(stateStore.latestState(), currentEntry.id, new Date());
+        var nextState = StateModel.toggleFavoriteState(stateStore.latestState(), currentEntry.id, new Date());
         if (collection === "Favorites")
-            nextState = Model.ensureCurrent(nextState, collection, order, new Date());
+            nextState = StateModel.ensureCurrent(nextState, collection, order, new Date());
 
         commit(nextState);
     }
@@ -92,11 +103,11 @@ BarWidget {
         if (!currentEntry)
             return ;
 
-        commit(Model.incrementCountState(stateStore.latestState(), currentEntry, new Date()));
+        commit(StateModel.incrementCountState(stateStore.latestState(), currentEntry, new Date()));
     }
 
     function togglePaused() {
-        commit(Model.togglePausedState(stateStore.latestState(), new Date()));
+        commit(StateModel.togglePausedState(stateStore.latestState(), new Date()));
     }
 
     function copyCurrent() {
@@ -115,12 +126,12 @@ BarWidget {
 
     function savePersonalEntry(id, values) {
         var latest = stateStore.latestState();
-        var nextState = Model.savePersonalEntryState(latest, id, values, new Date());
+        var nextState = StateModel.savePersonalEntryState(latest, id, values, new Date());
         if (nextState === latest)
             return "";
 
-        var requested = Model.entryById(id, nextState);
-        var savedId = Model.isPersonalEntry(requested)
+        var requested = Library.entryById(id, nextState);
+        var savedId = Library.isPersonalEntry(requested)
             ? requested.id : nextState.personalEntries[nextState.personalEntries.length - 1].id;
         commit(nextState);
         return savedId;
@@ -128,74 +139,72 @@ BarWidget {
 
     function deletePersonalEntry(id) {
         var latest = stateStore.latestState();
-        var nextState = Model.deletePersonalEntryState(latest, id, new Date());
+        var nextState = StateModel.deletePersonalEntryState(latest, id, new Date());
         if (nextState === latest)
             return false;
 
-        nextState = Model.ensureCurrent(nextState, collection, order, new Date());
+        nextState = StateModel.ensureCurrent(nextState, collection, order, new Date());
         commit(nextState);
         return true;
     }
 
     function copyPersonalBackup() {
-        Quickshell.clipboardText = Model.personalBackupText(stateStore.latestState());
+        Quickshell.clipboardText = Library.personalBackupText(stateStore.latestState());
         return stateStore.latestState().personalEntries.length;
     }
 
     function importPersonalBackup(raw) {
-        var result = Model.importPersonalBackupState(stateStore.latestState(), raw, new Date());
+        var result = StateModel.importPersonalBackupState(stateStore.latestState(), raw, new Date());
         if (!result.ok)
             return result;
 
-        result.state = Model.ensureCurrent(result.state, collection, order, new Date());
+        result.state = StateModel.ensureCurrent(result.state, collection, order, new Date());
         commit(result.state);
         return result;
     }
 
     function open() {
-        if (panelLoader.item)
-            panelLoader.item.open();
-
+        requestPanel(function(target) { target.open(); });
     }
 
     function openLibrary() {
-        if (panelLoader.item)
-            panelLoader.item.openLibrary();
-
+        requestPanel(function(target) { target.openLibrary(); });
     }
 
     function openPersonal() {
-        if (panelLoader.item)
-            panelLoader.item.openPersonalEditor(null);
-
+        requestPanel(function(target) { target.openPersonalEditor(null); });
     }
 
     function openEmptyCollection() {
-        if (!panelLoader.item)
-            return;
-        if (collection === "Personal") {
-            panelLoader.item.openPersonalEditor(null);
-            return;
-        }
-        panelLoader.item.libraryFilter = collection === "Favorites" ? "Favorites" : "All";
-        panelLoader.item.openLibrary();
+        requestPanel(function(target) {
+            if (collection === "Personal") {
+                target.openPersonalEditor(null);
+                return;
+            }
+            target.libraryFilter = collection === "Favorites" ? "Favorites" : "All";
+            target.openLibrary();
+        });
     }
 
     function close() {
-        if (panelLoader.item)
+        if (panelLoader.item) {
             panelLoader.item.close();
+        } else {
+            panelLoader.pendingActions = [];
+        }
 
     }
 
     function togglePanel() {
-        if (panelLoader.item)
-            panelLoader.item.toggle();
-
+        requestPanel(function(target) { target.toggle(); });
     }
 
     function closeForPopoutSwitch() {
-        if (panelLoader.item)
+        if (panelLoader.item) {
             panelLoader.item.closeForPopoutSwitch();
+        } else {
+            panelLoader.pendingActions = [];
+        }
 
     }
 
@@ -208,7 +217,7 @@ BarWidget {
         }
         for (var key in values)
             entry[key] = values[key];
-        var effectiveLanguage = Model.normalizeLanguage(entry.language, Qt.locale().name);
+        var effectiveLanguage = Presentation.normalizeLanguage(entry.language, Qt.locale().name);
         if (effectiveLanguage !== "en"
                 && (entry.barFormat === "Translation" || entry.barFormat === "Both"))
             entry.barFormat = "Arabic";
@@ -220,10 +229,8 @@ BarWidget {
 
     function syncCollection() {
         var latest = stateStore.latestState();
-        var nextState = Model.ensureCurrent(latest, collection, order, new Date());
-        if (JSON.stringify(nextState) !== JSON.stringify(latest))
-            commit(nextState);
-
+        var nextState = StateModel.ensureCurrent(latest, collection, order, new Date());
+        commit(nextState);
     }
 
     function injectPanel() {
@@ -300,12 +307,16 @@ BarWidget {
     Loader {
         id: panelLoader
 
-        active: true
+        property var pendingActions: []
+
+        active: false
         source: Qt.resolvedUrl("ui/Panel.qml")
         visible: false
         onLoaded: {
             root.injectPanel();
-            Qt.callLater(root.injectPanel);
+            var actions = pendingActions;
+            pendingActions = [];
+            actions.forEach(function(action) { action(item); });
         }
     }
 
@@ -384,9 +395,9 @@ BarWidget {
         fontFamily: root.barTextFont
         dimmed: root.paused
         tooltipText: root.currentEntry
-            ? (Model.isPersonalEntry(root.currentEntry)
-                ? Model.text("personalBadge", root.language)
-                : Model.tooltipText(root.currentEntry, root.state, root.language, root.numerals))
+            ? (Library.isPersonalEntry(root.currentEntry)
+                ? Presentation.text("personalBadge", root.language)
+                : Presentation.tooltipText(root.currentEntry, root.currentCount, root.language, root.numerals))
             : root.emptyCollectionText
         onPressed: function(buttonCode) {
             if (buttonCode === Qt.RightButton)

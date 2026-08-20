@@ -69,19 +69,27 @@ jobs:
           const fs = require("node:fs")
           const vm = require("node:vm")
 
+          const moduleSource = file => fs.readFileSync(file, "utf8")
+            .replace(/^\s*\.pragma\s+library\s*$/gm, "")
+            .replace(/^\s*\.import\s+.*$/gm, "")
+
           const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"))
           const requiredFiles = [
             manifest.entryPoints.barWidget,
             "LICENSE",
             "README.md",
             "data/Corpus.js",
-            "lib/Model.js",
+            "lib/Library.js",
+            "lib/Presentation.js",
             "lib/Session.js",
+            "lib/State.js",
             "state/StateStore.qml",
             "ui/DetailBlock.qml",
             "ui/FormTextArea.qml",
+            "ui/LibraryPane.qml",
             "ui/Panel.qml",
             "ui/PersonalEntryPane.qml",
+            "ui/ReaderPane.qml",
             "ui/ScrollableDropdown.qml",
             "ui/SettingsPane.qml"
           ]
@@ -92,11 +100,10 @@ jobs:
             }
           }
 
-          for (const file of ["data/Corpus.js", "lib/Model.js", "lib/Session.js"]) {
-            const source = fs.readFileSync(file, "utf8")
-              .replace(/^\s*\.pragma\s+library\s*$/gm, "")
-              .replace(/^\s*\.import\s+.*$/gm, "")
-            new vm.Script(source, { filename: file })
+          const javascriptFiles = ["data/Corpus.js", ...fs.readdirSync("lib")
+            .filter(file => file.endsWith(".js")).map(file => `lib/${file}`)]
+          for (const file of javascriptFiles) {
+            new vm.Script(moduleSource(file), { filename: file })
           }
 
           const corpusSource = fs.readFileSync("data/Corpus.js", "utf8")
@@ -107,6 +114,55 @@ jobs:
           if (!Array.isArray(context.CORPUS?.entries) || context.CORPUS.entries.length === 0) {
             throw new Error("The packaged corpus has no entries")
           }
+
+          const runModule = (file, globals = {}) => {
+            const moduleContext = { ...globals }
+            vm.runInNewContext(moduleSource(file), moduleContext, { filename: file })
+            return moduleContext
+          }
+          const library = runModule("lib/Library.js", { Corpus: { CORPUS: context.CORPUS } })
+          const state = runModule("lib/State.js", { Library: library })
+          const presentation = runModule("lib/Presentation.js", { Library: library, State: state })
+          const schema = Object.fromEntries(manifest.barWidget.schema.map(field => [field.key, field]))
+          const runtimeKeys = Object.keys(presentation.SETTINGS_DEFAULTS).sort()
+          const defaultKeys = Object.keys(manifest.barWidget.defaults).sort()
+          const schemaKeys = Object.keys(schema).sort()
+          if (JSON.stringify(runtimeKeys) !== JSON.stringify(defaultKeys)
+              || JSON.stringify(runtimeKeys) !== JSON.stringify(schemaKeys))
+            throw new Error("Manifest setting keys differ from runtime settings")
+          for (const [key, value] of Object.entries(presentation.SETTINGS_DEFAULTS)) {
+            if (!schema[key] || schema[key].defaultValue !== value
+                || manifest.barWidget.defaults[key] !== value) {
+              throw new Error(`Manifest setting drift: ${key}`)
+            }
+          }
+          for (const field of manifest.barWidget.schema) {
+            if (field.type === "enum" && !field.options.includes(field.defaultValue))
+              throw new Error(`Invalid enum default: ${field.key}`)
+          }
+          const runtimeOptions = {
+            language: presentation.LANGUAGE_CHOICES,
+            numerals: presentation.NUMERAL_CHOICES,
+            collection: library.COLLECTION_VALUES,
+            order: state.ORDER_CHOICES,
+            barFormat: presentation.BAR_FORMAT_CHOICES,
+            interval: presentation.INTERVAL_CHOICES,
+            panelPosition: presentation.PANEL_POSITION_CHOICES,
+            textSize: presentation.TEXT_SIZE_CHOICES
+          }
+          for (const [key, options] of Object.entries(runtimeOptions)) {
+            if (JSON.stringify(schema[key].options) !== JSON.stringify(options))
+              throw new Error(`Manifest enum choices differ from runtime: ${key}`)
+          }
+          for (const definition of library.READER_COLLECTION_DEFINITIONS) {
+            if (definition.sourceCategory && !library.SOURCE_CATEGORY_BY_ID[definition.sourceCategory])
+              throw new Error(`Unknown source category: ${definition.sourceCategory}`)
+          }
+          const now = new Date("2026-08-20T07:00:00Z")
+          const initial = state.defaultState(now)
+          const ready = state.ensureCurrent(initial, "Morning", "Sequential", now)
+          if (!ready.currentId || state.ensureCurrent(ready, "Morning", "Sequential", now) !== ready)
+            throw new Error("State reducer smoke test failed")
           NODE
 
       - name: Create draft release

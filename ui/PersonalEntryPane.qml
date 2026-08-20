@@ -1,4 +1,5 @@
-import "../lib/Model.js" as Model
+import "../lib/Library.js" as Library
+import "../lib/Presentation.js" as Presentation
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
@@ -21,7 +22,7 @@ FocusScope {
     signal closeRequested()
 
     function load(entry) {
-        var draft = Model.personalEntryDraft(entry);
+        var draft = Library.personalEntryDraft(entry);
         editingId = draft.id;
         arabicField.text = draft.arabic;
         titleField.text = draft.title;
@@ -50,9 +51,9 @@ FocusScope {
 
     function save() {
         var draft = values();
-        var validationError = Model.personalEntryValidationError(draft);
+        var validationError = Library.personalEntryValidationError(draft);
         if (validationError !== "") {
-            validationText.text = Model.text(validationError, root.language);
+            validationText.text = Presentation.text(validationError, root.language);
             arabicField.forceEditorFocus();
             return;
         }
@@ -104,7 +105,7 @@ FocusScope {
                 Text {
                     x: root.rightToLeft ? parent.width - width : 0
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Model.text(root.editingId === "" ? "addPersonal" : "editPersonal", root.language)
+                    text: Presentation.text(root.editingId === "" ? "addPersonal" : "editPersonal", root.language)
                     color: root.foreground
                     font.family: root.language === "ar" ? root.arabicFont : root.contentFont
                     font.pixelSize: Style.font.subtitle
@@ -115,7 +116,7 @@ FocusScope {
                     x: root.rightToLeft ? 0 : parent.width - width
                     anchors.verticalCenter: parent.verticalCenter
                     height: Style.space(34)
-                    text: Model.text("cancel", root.language)
+                    text: Presentation.text("cancel", root.language)
                     foreground: root.foreground
                     fontFamily: root.contentFont
                     focusable: true
@@ -128,7 +129,7 @@ FocusScope {
                 objectName: "personalArabicField"
 
                 width: parent.width
-                label: Model.text("personalText", root.language)
+                label: Presentation.text("personalText", root.language)
                 fieldHeight: Style.space(120)
                 foreground: root.foreground
                 accent: root.accent
@@ -142,7 +143,7 @@ FocusScope {
                 objectName: "personalTitleField"
 
                 width: parent.width
-                placeholderText: Model.text("personalTitle", root.language)
+                placeholderText: Presentation.text("personalTitle", root.language)
                 foreground: root.foreground
                 font.family: root.language === "ar" ? root.arabicFont : root.contentFont
                 horizontalAlignment: root.rightToLeft ? Text.AlignRight : Text.AlignLeft
@@ -162,7 +163,7 @@ FocusScope {
 
                     Text {
                         width: parent.width
-                        text: Model.text("personalCategory", root.language)
+                        text: Presentation.text("personalCategory", root.language)
                         color: root.foreground
                         font.family: root.language === "ar" ? root.arabicFont : root.contentFont
                         font.pixelSize: Style.font.bodySmall
@@ -176,7 +177,7 @@ FocusScope {
 
                         width: parent.width
                         showLabel: false
-                        options: Model.personalCategoryOptions(root.language)
+                        options: Presentation.personalCategoryOptions(root.language)
                         value: "General"
                         foreground: root.foreground
                         fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
@@ -189,7 +190,7 @@ FocusScope {
                     objectName: "personalRepeatField"
 
                     width: Style.space(150)
-                    label: Model.text("personalRepeat", root.language)
+                    label: Presentation.text("personalRepeat", root.language)
                     from: 1
                     to: 1000
                     value: 1
@@ -205,7 +206,7 @@ FocusScope {
                 objectName: "personalRotationToggle"
 
                 width: parent.width
-                label: Model.text("includeRotation", root.language)
+                label: Presentation.text("includeRotation", root.language)
                 checked: false
                 foreground: root.foreground
                 accent: root.accent
@@ -218,7 +219,7 @@ FocusScope {
                 objectName: "personalTranslationField"
 
                 width: parent.width
-                label: Model.text("personalTranslation", root.language)
+                label: Presentation.text("personalTranslation", root.language)
                 foreground: root.foreground
                 accent: root.accent
                 fontFamily: root.contentFont
@@ -230,7 +231,7 @@ FocusScope {
                 objectName: "personalNotesField"
 
                 width: parent.width
-                label: Model.text("personalNotes", root.language)
+                label: Presentation.text("personalNotes", root.language)
                 fieldHeight: Style.space(76)
                 foreground: root.foreground
                 accent: root.accent
@@ -274,7 +275,7 @@ FocusScope {
                 id: saveButton
                 objectName: "personalSaveButton"
                 height: parent.height
-                text: Model.text("save", root.language)
+                text: Presentation.text("save", root.language)
                 selected: true
                 foreground: root.foreground
                 accent: root.accent
@@ -288,7 +289,7 @@ FocusScope {
                 objectName: "personalDeleteButton"
                 visible: root.editingId !== ""
                 height: parent.height
-                text: Model.text("deletePersonal", root.language)
+                text: Presentation.text("deletePersonal", root.language)
                 bordered: true
                 foreground: Color.urgent
                 accent: Color.urgent
@@ -309,9 +310,9 @@ FocusScope {
         anchors.fill: parent
         z: 20
         opened: root.deleteConfirmOpen
-        message: Model.text("deletePersonalPrompt", root.language)
-        cancelText: Model.text("cancel", root.language)
-        confirmText: Model.text("deletePersonal", root.language)
+        message: Presentation.text("deletePersonalPrompt", root.language)
+        cancelText: Presentation.text("cancel", root.language)
+        confirmText: Presentation.text("deletePersonal", root.language)
         foreground: root.foreground
         selectedText: root.accent
         fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont

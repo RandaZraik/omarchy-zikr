@@ -1,4 +1,5 @@
-import "../lib/Model.js" as Model
+import "../lib/Library.js" as Library
+import "../lib/State.js" as StateModel
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -7,7 +8,7 @@ import "../lib/Session.js" as Session
 QtObject {
     id: root
 
-    property var state: Model.defaultState(new Date())
+    property var state: StateModel.defaultState(new Date())
     property bool loaded: false
     property bool progressReady: false
     property bool personalReady: false
@@ -61,7 +62,7 @@ QtObject {
     }
 
     function personalText(value) {
-        return Model.personalBackupText(value) + "\n";
+        return Library.personalBackupText(value) + "\n";
     }
 
     function adoptSharedState() {
@@ -84,7 +85,7 @@ QtObject {
             ? stagedProgress.personalEntries : [];
         var entries = personalFilePresent ? stagedPersonalEntries : legacyEntries;
         var combined = Object.assign({}, stagedProgress, { personalEntries: entries });
-        apply(Model.normalizeState(combined, new Date()), false);
+        apply(StateModel.normalizeState(combined, new Date()), false);
         savedProgressText = progressText(state);
         personalDirty = false;
         if (!personalFilePresent && legacyEntries.length > 0) {
@@ -126,7 +127,7 @@ QtObject {
             return ;
         var payload = String(raw || "");
         if (present && payload.trim() !== "") {
-            var parsed = Model.parsePersonalBackup(payload);
+            var parsed = Library.parsePersonalBackup(payload);
             if (parsed.ok) {
                 stagedPersonalEntries = parsed.entries;
                 personalFilePresent = true;
