@@ -124,6 +124,7 @@ FocusScope {
                 options: Presentation.libraryFilterOptions(root.language)
                 foreground: root.foreground
                 fontFamily: root.interfaceFont
+                rightToLeft: root.rightToLeft
                 onChanged: function(value) { root.filterRequested(value); }
             }
 

@@ -275,6 +275,7 @@ FocusScope {
                 foreground: root.foreground
                 accent: root.accent
                 fontFamily: root.fontFamily
+                rightToLeft: root.rightToLeft
                 onChanged: function(value) { root.setValue(parent.field.key, value); }
             }
         }

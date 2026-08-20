@@ -60,7 +60,7 @@ Change every option from Settings in the popup, Omarchy's bar editor, or
 |---|---|---|
 | `language` | `Auto`, `English`, `العربية` | `العربية` |
 | `numerals` | `Native`, `Latin` | `Native` |
-| `collection` | `Favorites`, `Personal`, `Automatic`, `All`, `Morning`, `Evening`, `Prayer`, `After prayer`, `Sleep`, `Hardship`, `Illness and loss`, `Food and fasting`, `Travel`, `Marriage and children`, `Wind and rain`, `Hajj and Umrah`, `Forgiveness`, `Remembrance`, `Quranic`, `Jawami` | `Automatic` |
+| `collection` | `All`, `Automatic`, `Favorites`, `Personal`, `Morning`, `Evening`, `Prayer`, `After prayer`, `Sleep`, `Hardship`, `Illness and loss`, `Food and fasting`, `Travel`, `Marriage and children`, `Wind and rain`, `Hajj and Umrah`, `Forgiveness`, `Remembrance`, `Quranic`, `Jawami` | `Automatic` |
 | `order` | `Sequential`, `Shuffle` | `Shuffle` |
 | `barFormat` | `Arabic`, `Translation`, `Both`, `Chapter`, `Compact`; English text appears only in English mode | `Arabic` |
 | `maxCharacters` | Bar text width, 12–160 characters | 72 |

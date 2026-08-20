@@ -181,6 +181,7 @@ FocusScope {
                         value: "General"
                         foreground: root.foreground
                         fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
+                        rightToLeft: root.rightToLeft
                         onChanged: function(value) { categoryPicker.value = value; }
                     }
                 }

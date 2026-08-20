@@ -391,8 +391,7 @@ Panel {
                             foreground: root.contentForeground
                             accent: root.accentColor
                             fontFamily: root.interfaceFont
-                            LayoutMirroring.enabled: root.rightToLeft
-                            LayoutMirroring.childrenInherit: true
+                            rightToLeft: root.rightToLeft
                             onPopupOpenChanged: {
                                 if (!popupOpen)
                                     Qt.callLater(function() {
