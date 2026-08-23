@@ -5,9 +5,12 @@ import { fileURLToPath } from "node:url"
 
 process.chdir(fileURLToPath(new URL("../..", import.meta.url)))
 
-const EXPECTED_ENTRY_COUNT = 456
-const EXPECTED_QURAN_AUDIT_SHA256 = "71c6580551a6acf68672d3778eccb8c789fe217ff1431d33e0ac4dc2c479323a"
-const EXPECTED_EMBEDDED_QURAN_AUDIT_SHA256 = "7009d46e544d521f3028a42c84284b1543e800950505e9f0802b61223b764654"
+const EXPECTED_ENTRY_COUNT = 465
+// Verified against Tanzil Uthmani 1.1 with pause/sajdah marks and tatweel enabled.
+// Text SHA-256: 6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f
+// Metadata SHA-256: 8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a
+const EXPECTED_QURAN_AUDIT_SHA256 = "a5836079e4e53a5a020c2b51774af8c3a15d61ad075bde8a951eea58e6e369cc"
+const EXPECTED_EMBEDDED_QURAN_AUDIT_SHA256 = "346b9201ee0daba6e8ad497b33907dff2c24e2e0028c7863fbdac6e9b1acf6c5"
 const EMBEDDED_QURAN_REFERENCES = {
   "hisn-002": "2:152", "hisn-003": "33:41", "hisn-004": "33:35", "hisn-005": "7:205",
   "hisn-018": "3:190-200", "hisn-067": "23:14", "hisn-087": "112:1-4;113:1-5;114:1-6",
@@ -15,37 +18,48 @@ const EMBEDDED_QURAN_REFERENCES = {
   "hisn-094": "112:1-4;113:1-5;114:1-6", "hisn-117": "2:255",
   "hisn-118": "112:1-4;113:1-5;114:1-6", "hisn-137": "112:1-4;113:1-5;114:1-6",
   "hisn-138": "2:255", "hisn-139": "2:285-286", "hisn-148": "32:1-30", "hisn-332": "67:1-30",
-  "hisn-177": "57:3", "hisn-241": "18:1-10", "hisn-249": "43:13-14", "hisn-278": "2:201",
+  "hisn-177": "57:3", "hisn-241": "18:1-10", "hisn-249": "43:13-14", "hisn-336": "43:13-14", "hisn-278": "2:201",
   "hisn-279": "2:158"
 }
 const QURAN_SURAH_NAMES = {
-  2: ["البقرة", "Al-Baqarah"],
-  3: ["آل عمران", "Ali 'Imran"],
-  4: ["النساء", "An-Nisa"],
-  5: ["المائدة", "Al-Ma'idah"],
-  7: ["الأعراف", "Al-A'raf"],
-  10: ["يونس", "Yunus"],
-  11: ["هود", "Hud"],
-  12: ["يوسف", "Yusuf"],
-  14: ["إبراهيم", "Ibrahim"],
-  17: ["الإسراء", "Al-Isra"],
-  18: ["الكهف", "Al-Kahf"],
-  20: ["طه", "Taha"],
-  21: ["الأنبياء", "Al-Anbiya"],
-  23: ["المؤمنون", "Al-Mu'minun"],
-  25: ["الفرقان", "Al-Furqan"],
-  26: ["الشعراء", "Ash-Shu'ara"],
-  27: ["النمل", "An-Naml"],
-  28: ["القصص", "Al-Qasas"],
-  29: ["العنكبوت", "Al-'Ankabut"],
-  35: ["فاطر", "Fatir"],
-  37: ["الصافات", "As-Saffat"],
-  40: ["غافر", "Ghafir"],
-  46: ["الأحقاف", "Al-Ahqaf"],
-  59: ["الحشر", "Al-Hashr"],
-  60: ["الممتحنة", "Al-Mumtahanah"],
-  66: ["التحريم", "At-Tahrim"],
-  71: ["نوح", "Nuh"]
+  2: ["البقرة", "Al-Baqarah", 286],
+  3: ["آل عمران", "Ali 'Imran", 200],
+  4: ["النساء", "An-Nisa", 176],
+  5: ["المائدة", "Al-Ma'idah", 120],
+  7: ["الأعراف", "Al-A'raf", 206],
+  10: ["يونس", "Yunus", 109],
+  11: ["هود", "Hud", 123],
+  12: ["يوسف", "Yusuf", 111],
+  13: ["الرعد", "Ar-Ra'd", 43],
+  14: ["إبراهيم", "Ibrahim", 52],
+  17: ["الإسراء", "Al-Isra", 111],
+  18: ["الكهف", "Al-Kahf", 110],
+  20: ["طه", "Taha", 135],
+  21: ["الأنبياء", "Al-Anbiya", 112],
+  23: ["المؤمنون", "Al-Mu'minun", 118],
+  25: ["الفرقان", "Al-Furqan", 77],
+  26: ["الشعراء", "Ash-Shu'ara", 227],
+  27: ["النمل", "An-Naml", 93],
+  28: ["القصص", "Al-Qasas", 88],
+  29: ["العنكبوت", "Al-'Ankabut", 69],
+  32: ["السجدة", "As-Sajdah", 30],
+  33: ["الأحزاب", "Al-Ahzab", 73],
+  35: ["فاطر", "Fatir", 45],
+  37: ["الصافات", "As-Saffat", 182],
+  39: ["الزمر", "Az-Zumar", 75],
+  40: ["غافر", "Ghafir", 85],
+  43: ["الزخرف", "Az-Zukhruf", 89],
+  46: ["الأحقاف", "Al-Ahqaf", 35],
+  57: ["الحديد", "Al-Hadid", 29],
+  59: ["الحشر", "Al-Hashr", 24],
+  60: ["الممتحنة", "Al-Mumtahanah", 13],
+  65: ["الطلاق", "At-Talaq", 12],
+  66: ["التحريم", "At-Tahrim", 12],
+  67: ["الملك", "Al-Mulk", 30],
+  71: ["نوح", "Nuh", 28],
+  112: ["الإخلاص", "Al-Ikhlas", 4],
+  113: ["الفلق", "Al-Falaq", 5],
+  114: ["الناس", "An-Nas", 6]
 }
 const assert = (condition, message) => {
   if (!condition)
@@ -100,9 +114,23 @@ assert(Array.isArray(corpus?.entries) && corpus.entries.length === EXPECTED_ENTR
   `Unexpected source-record count: ${corpus?.entries?.length ?? "missing"}`)
 
 const entryIds = new Set()
+const chapterMetadataById = new Map()
+const chapterIdByMetadata = new Map()
 for (const entry of corpus.entries) {
   assert(entry?.id && !entryIds.has(entry.id), `Invalid or duplicate entry id: ${entry?.id}`)
   entryIds.add(entry.id)
+
+  assert(Number.isInteger(entry.chapterId) && entry.chapterId > 0 && entry.chapterAr,
+    `Invalid chapter metadata: ${entry.id}`)
+  const chapterMetadata = JSON.stringify([entry.chapterAr, entry.chapterEn || ""])
+  assert(!chapterMetadataById.has(entry.chapterId)
+      || chapterMetadataById.get(entry.chapterId) === chapterMetadata,
+    `Chapter id maps to multiple titles: ${entry.chapterId}`)
+  assert(!chapterIdByMetadata.has(chapterMetadata)
+      || chapterIdByMetadata.get(chapterMetadata) === entry.chapterId,
+    `Chapter title maps to multiple ids: ${entry.chapterAr}`)
+  chapterMetadataById.set(entry.chapterId, chapterMetadata)
+  chapterIdByMetadata.set(chapterMetadata, entry.chapterId)
 }
 
 const categoryIds = new Set()
@@ -123,16 +151,41 @@ const normalizeArabic = value => String(value).normalize("NFKD")
   .replace(/[ٱأإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
   .replace(/ـ/g, "").replace(/[^\u0621-\u063a\u0641-\u064a0-9]+/g, " ")
   .replace(/\s+/g, " ").trim()
+const arabicIndicNumber = value => Number([...value]
+  .map(digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit)).join(""))
+const ayahMarkers = value => [...String(value).matchAll(/۝([٠-٩]+)/g)]
+  .map(match => arabicIndicNumber(match[1]))
 
 const quranAuditLines = []
+const quranicIds = new Set(corpus.categories
+  .find(category => category.id === "quranic")?.entryIds || [])
 for (const entry of corpus.entries.filter(entry => entry.id.startsWith("quran-"))) {
+  assert(quranicIds.has(entry.id), `Qur'an entry missing from Quranic collection: ${entry.id}`)
+  assert(entry.chapterEn && entry.gradeAr === "" && entry.virtueAr === "",
+    `Invalid Qur'an descriptive metadata: ${entry.id}`)
+  assert(entry.repeatCount === 1 && entry.timeOfDay === "any"
+      && entry.rotationEligible === true,
+    `Invalid Qur'an reading metadata: ${entry.id}`)
   const match = entry.sourceEn?.match(/\((\d+):(\d+)(?:-(\d+))?\)$/)
   assert(match, `Missing structured Qur'an reference: ${entry.id}`)
   const [, surahNumber, firstVerse, lastVerse = firstVerse] = match
   const names = QURAN_SURAH_NAMES[surahNumber]
   assert(names, `Unknown Qur'an surah number: ${surahNumber}`)
+  const firstVerseNumber = Number(firstVerse)
+  const lastVerseNumber = Number(lastVerse)
+  assert(firstVerseNumber >= 1 && lastVerseNumber >= firstVerseNumber
+      && lastVerseNumber <= names[2],
+    `Invalid Qur'an verse range: ${entry.id}`)
   const verseCount = Number(lastVerse) - Number(firstVerse) + 1
   const verseRange = firstVerse === lastVerse ? firstVerse : `${firstVerse}-${lastVerse}`
+  const entryAyahMarkers = ayahMarkers(entry.arabic)
+  if (verseCount > 1) {
+    const internalMarkers = Array.from(
+      { length: verseCount - 1 }, (_, index) => Number(firstVerse) + index)
+    assert(same(entryAyahMarkers, internalMarkers)
+        || same(entryAyahMarkers, [...internalMarkers, Number(lastVerse)]),
+      `Invalid Qur'an ayah boundaries: ${entry.id}`)
+  }
   const arabicLabel = verseCount === 1 ? "الآية" : verseCount === 2 ? "الآيتان" : "الآيات"
   const englishLabel = verseCount === 1 ? "verse" : "verses"
   assert(entry.sourceAr === `سورة ${names[0]}، ${arabicLabel}: ${verseRange}`,
@@ -141,7 +194,7 @@ for (const entry of corpus.entries.filter(entry => entry.id.startsWith("quran-")
     `English Qur'an reference drift: ${entry.id}`)
   quranAuditLines.push(`${entry.id}|${surahNumber}:${verseRange}|${entry.arabic.normalize("NFC")}`)
 }
-assert(quranAuditLines.length === 69, `Unexpected Qur'anic entry count: ${quranAuditLines.length}`)
+assert(quranAuditLines.length === 78, `Unexpected Qur'anic entry count: ${quranAuditLines.length}`)
 const quranAuditHash = crypto.createHash("sha256").update(quranAuditLines.join("\n")).digest("hex")
 assert(quranAuditHash === EXPECTED_QURAN_AUDIT_SHA256,
   "Qur'an text or references changed without a trusted-source review")
@@ -150,6 +203,22 @@ const entryById = new Map(corpus.entries.map(entry => [entry.id, entry]))
 const embeddedQuranAuditLines = Object.entries(EMBEDDED_QURAN_REFERENCES).map(([id, reference]) => {
   const entry = entryById.get(id)
   assert(entry, `Missing embedded Qur'an entry: ${id}`)
+  const expectedMarkers = reference.split(";").flatMap(part => {
+    const match = part.match(/^(\d+):(\d+)(?:-(\d+))?$/)
+    assert(match, `Invalid embedded Qur'an reference: ${id}`)
+    const [, surahNumber, firstVerse, lastVerse = firstVerse] = match
+    const names = QURAN_SURAH_NAMES[surahNumber]
+    assert(names && Number(firstVerse) >= 1 && Number(lastVerse) >= Number(firstVerse)
+        && Number(lastVerse) <= names[2],
+      `Invalid embedded Qur'an verse range: ${id}`)
+    if (firstVerse === lastVerse)
+      return []
+    const first = Number(firstVerse)
+    return Array.from({ length: Number(lastVerse) - first + 1 }, (_, index) => first + index)
+  })
+  if (expectedMarkers.length > 0)
+    assert(same(ayahMarkers(entry.arabic), expectedMarkers),
+      `Invalid embedded Qur'an ayah boundaries: ${id}`)
   return `${id}|${reference}|${entry.sourceAr.normalize("NFC")}|${entry.arabic.normalize("NFC")}`
 })
 const embeddedQuranAuditHash = crypto.createHash("sha256")
