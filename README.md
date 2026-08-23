@@ -45,7 +45,7 @@ Open the widget and select **Settings** to:
 
 - Choose the adhkar collection and sequential or random order.
 - Control what appears in the bar, how often it changes, or switch to icon-only mode.
-- Enable or disable notifications and choose their minute, hour, or day schedule.
+- Enable or disable notifications and choose their schedule and on-screen duration.
 - Adjust the reader, source details, text size, panel position, and fonts.
 
 ![Notification schedule in Zikr settings](settings.png)

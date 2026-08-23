@@ -288,6 +288,16 @@ assert(schema.notificationFrequency.min === notifications.MIN_FREQUENCY
 assert(schema.notificationHour.min === notifications.MIN_HOUR
     && schema.notificationHour.max === notifications.MAX_HOUR,
   "Manifest notification hour range differs from runtime")
+assert(schema.notificationDurationSeconds.min === notifications.MIN_DURATION_SECONDS
+    && schema.notificationDurationSeconds.max === notifications.MAX_DURATION_SECONDS,
+  "Manifest notification duration range differs from runtime")
+assert(notifications.durationMilliseconds(notifications.DEFAULT_DURATION_SECONDS)
+      === notifications.DEFAULT_DURATION_SECONDS * 1000
+    && notifications.durationMilliseconds(notifications.MIN_DURATION_SECONDS - 1)
+      === notifications.MIN_DURATION_SECONDS * 1000
+    && notifications.durationMilliseconds(notifications.MAX_DURATION_SECONDS + 1)
+      === notifications.MAX_DURATION_SECONDS * 1000,
+  "Notification duration normalization is incorrect")
 
 const runtimeCategoryIds = []
 for (const definition of library.READER_COLLECTION_DEFINITIONS) {

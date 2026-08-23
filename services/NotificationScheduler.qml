@@ -15,6 +15,7 @@ QtObject {
     required property int frequency
     required property string unit
     required property int deliveryHour
+    required property int durationSeconds
     required property string collection
     required property string language
 
@@ -42,7 +43,7 @@ QtObject {
             "--exec", clickCommand,
             title,
             body,
-            "--expire-time", String(Notifications.POPUP_DURATION_MS)
+            "--expire-time", String(Notifications.durationMilliseconds(durationSeconds))
         ]);
     }
 

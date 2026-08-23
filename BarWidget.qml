@@ -33,6 +33,7 @@ BarWidget {
     readonly property int notificationFrequency: Notifications.normalizeFrequency(setting("notificationFrequency", settingDefaults.notificationFrequency))
     readonly property string notificationUnit: Notifications.normalizeUnit(setting("notificationUnit", settingDefaults.notificationUnit))
     readonly property int notificationHour: Notifications.normalizeHour(setting("notificationHour", settingDefaults.notificationHour))
+    readonly property int notificationDurationSeconds: Notifications.normalizeDuration(setting("notificationDurationSeconds", settingDefaults.notificationDurationSeconds))
     readonly property string configuredFont: String(setting("fontFamily", settingDefaults.fontFamily))
     readonly property string configuredArabicFont: String(setting("arabicFontFamily", settingDefaults.arabicFontFamily))
     readonly property var state: stateStore.state
@@ -305,6 +306,7 @@ BarWidget {
         frequency: root.notificationFrequency
         unit: root.notificationUnit
         deliveryHour: root.notificationHour
+        durationSeconds: root.notificationDurationSeconds
         collection: root.collection
         language: root.language
         onCommitRequested: function(state) { root.commit(state); }

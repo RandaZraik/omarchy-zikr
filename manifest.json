@@ -40,7 +40,8 @@
       "notificationsEnabled": true,
       "notificationFrequency": 1,
       "notificationUnit": "Days",
-      "notificationHour": 12
+      "notificationHour": 12,
+      "notificationDurationSeconds": 20
     },
     "schema": [
       {
@@ -156,6 +157,16 @@
         "max": 23,
         "step": 1,
         "defaultValue": 12
+      },
+      {
+        "key": "notificationDurationSeconds",
+        "type": "integer",
+        "label": "Visible for (seconds)",
+        "description": "How long each notification remains visible.",
+        "min": 5,
+        "max": 30,
+        "step": 1,
+        "defaultValue": 20
       },
       {
         "key": "showTranslation",
