@@ -221,4 +221,64 @@ const ready = state.ensureCurrent(initial, "Morning", "Sequential", now)
 assert(ready.currentId && state.ensureCurrent(ready, "Morning", "Sequential", now) === ready,
   "State reducer smoke test failed")
 
+const morningPool = library.entriesForCollection("Morning", now, initial)
+const shuffleInitial = { ...state.defaultState(now), shuffleSeed: 0x12345678 }
+const expectedShuffle = state.shuffledIds(morningPool, "", shuffleInitial.shuffleSeed)
+const alternateShuffle = state.shuffledIds(morningPool, "", 0x87654321)
+assert(!same(expectedShuffle.ids, alternateShuffle.ids),
+  "Shuffle seed does not affect queue order")
+const shuffledReady = state.ensureCurrent(shuffleInitial, "Morning", "Shuffle", now)
+assert(shuffledReady.currentId === expectedShuffle.ids[0]
+    && same(shuffledReady.queue, expectedShuffle.ids.slice(1)),
+  "Shuffle does not start from the randomized queue")
+
+let rotated = shuffledReady
+const seen = new Set([rotated.currentId])
+for (let index = 1; index < morningPool.length; index++) {
+  rotated = state.nextEntryState(rotated, "Morning", "Shuffle", now)
+  assert(!seen.has(rotated.currentId), "Shuffle repeated before exhausting its queue")
+  seen.add(rotated.currentId)
+}
+assert(seen.size === morningPool.length, "Shuffle did not cover the complete collection")
+const afterCycle = state.nextEntryState(rotated, "Morning", "Shuffle", now)
+assert(morningPool.length < 2 || afterCycle.currentId !== rotated.currentId,
+  "Shuffle repeated at a queue boundary")
+
+const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000)
+const persisted = { ...shuffledReady, counts: { [shuffledReady.currentId]: 1 } }
+const reloaded = state.normalizeState(persisted, tomorrow)
+const nextDay = state.ensureCurrent(reloaded, "Morning", "Shuffle", tomorrow)
+assert(nextDay.dayKey === state.dateKey(tomorrow)
+    && (morningPool.length < 2 || nextDay.currentId !== shuffledReady.currentId)
+    && Object.keys(nextDay.counts).length === 0,
+  "Day rollover did not advance to a fresh zikr")
+assert(state.defaultState(now).shuffleSeed
+    !== state.defaultState(new Date(now.getTime() + 1)).shuffleSeed,
+  "Fresh state uses a fixed shuffle seed")
+
+const sequentialNextDay = state.ensureCurrent(ready, "Morning", "Sequential", tomorrow)
+const readyIndex = morningPool.findIndex(entry => entry.id === ready.currentId)
+assert(sequentialNextDay.currentId
+    === morningPool[(readyIndex + 1) % morningPool.length].id
+    && state.ensureCurrent(
+      sequentialNextDay, "Morning", "Sequential", tomorrow) === sequentialNextDay,
+  "Sequential day rollover did not advance exactly once")
+
+const evening = new Date(now)
+evening.setHours(17)
+const eveningPool = library.entriesForCollection("Automatic", evening, shuffledReady)
+const eveningIds = new Set(eveningPool.map(entry => entry.id))
+const morningOnly = morningPool.find(entry => !eveningIds.has(entry.id))
+assert(morningOnly, "Automatic rotation test needs distinct period entries")
+const beforeEvening = {
+  ...shuffledReady, currentId: morningOnly.id, history: [], queue: [], counts: {}
+}
+const expectedEvening = state.shuffledIds(
+  eveningPool, "", beforeEvening.shuffleSeed)
+const eveningReady = state.ensureCurrent(
+  beforeEvening, "Automatic", "Shuffle", evening)
+assert(eveningReady.currentId === expectedEvening.ids[0]
+    && same(eveningReady.queue, expectedEvening.ids.slice(1)),
+  "Automatic period change did not start from a shuffled queue")
+
 console.log(`Validated ${EXPECTED_ENTRY_COUNT} entries and ${categoryIds.size} collections`)

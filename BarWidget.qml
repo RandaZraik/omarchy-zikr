@@ -270,7 +270,7 @@ BarWidget {
     onOpenedChanged: Session.setPanelOpen(root, opened)
     onCollectionChanged: Qt.callLater(syncCollection)
     onOrderChanged: Qt.callLater(syncCollection)
-    onDayKeyChanged: Qt.callLater(syncCollection)
+    onDayKeyChanged: syncCollection()
     onAutomaticPeriodChanged: {
         if (collection === "Automatic")
             syncCollection();
