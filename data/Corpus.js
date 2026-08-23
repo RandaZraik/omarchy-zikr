@@ -103,7 +103,7 @@ var CORPUS = {
         "hisn-337"
       ] },
     { "id": "marriage-children", "entryIds": [
-        "hisn-187", "hisn-188", "hisn-189", "hisn-232", "hisn-233", "hisn-234", "quran-329", "quran-330",
+        "hisn-188", "hisn-189", "hisn-232", "hisn-233", "hisn-234", "quran-329", "quran-330",
         "quran-331", "quran-335", "quran-336", "quran-337", "quran-338"
       ] },
     { "id": "wind-rain", "entryIds": [
@@ -3050,20 +3050,6 @@ var CORPUS = {
       "timeOfDay": "any",
       "sourceAr": "المؤمن القويُّ خيرٌ وأحبُّ إلى الله من المؤمن الضعيف، وفي كلٍّ خيرٌ. احرِص على ما ينفعك، واستعِن بالله ولا تَعْجِزْ، وإن أصابك شيءٌ فلا تَقُلْ: لو أني فعلتُ كان كذا وكذا، ولكن قُلْ: قدَرُ الله، وما شاء فَعَلَ؛ فإنَّ لو تفتح عمل الشيطان . رواه مسلم: 2664.",
       "gradeAr": "صحيح",
-      "virtueAr": "",
-      "rotationEligible": false
-    },
-    {
-      "id": "hisn-187",
-      "chapterId": 50,
-      "chapterAr": "تَهْنِئَةُ المَوْلُودِ لَهُ وَجَوَابُهُ",
-      "arabic": "بَارَكَ اللَّهُ لَكَ فِي الْمَوْهُوبِ لَكَ، وَشَكَرْتَ الْوَاهِبَ، وَبَلَغَ أَشُدَّهُ، وَرُزِقْتَ بِرَّهُ",
-      "translation": "",
-      "transliteration": "",
-      "repeatCount": 1,
-      "timeOfDay": "any",
-      "sourceAr": "ذُكِرَ من كلام الحسن البصري. انظر: تحفة المودود لابن القيم، ص 20، وعزاه لابن المنذر في الأوسط",
-      "gradeAr": "ضعيف",
       "virtueAr": "",
       "rotationEligible": false
     },
