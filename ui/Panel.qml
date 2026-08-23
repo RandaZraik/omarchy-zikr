@@ -36,8 +36,10 @@ Panel {
     readonly property string contentFont: hostWidget ? hostWidget.contentFont : Style.font.family
     readonly property string arabicFont: hostWidget ? hostWidget.arabicFont : "Noto Naskh Arabic"
     readonly property string interfaceFont: language === "ar" ? (hostWidget ? hostWidget.barTextFont : "Noto Sans Arabic") : contentFont
-    readonly property color contentForeground: bar ? bar.foreground : Color.foreground
-    readonly property color accentColor: Color.accent
+    readonly property ZikrTheme visualTheme: hostWidget && hostWidget.visualTheme
+        ? hostWidget.visualTheme : fallbackTheme
+    readonly property color contentForeground: visualTheme.text
+    readonly property color accentColor: visualTheme.accent
     readonly property int currentCount: StateModel.entryCount(state, currentEntry)
     readonly property bool currentComplete: StateModel.isCompleted(state, currentEntry)
     readonly property bool favorite: currentEntry ? StateModel.isFavorite(state, currentEntry.id) : false
@@ -232,6 +234,10 @@ Panel {
         onTriggered: root.libraryNotice = ""
     }
 
+    ZikrTheme {
+        id: fallbackTheme
+    }
+
     KeyboardPanel {
         id: panel
 
@@ -241,6 +247,7 @@ Panel {
         open: root.opened
         centerOnBar: root.centerPanel
         focusTarget: keyCatcher
+        borderSpec: Border.flat(root.visualTheme.hairline, root.visualTheme.borderWidth)
         contentWidth: panel.fittedContentWidth(Style.space(690), Style.space(790))
         contentHeight: root.mode === "reader" ? panel.fittedContentHeight(
             Math.max(Style.space(240) - panel.verticalContentInset,
@@ -305,8 +312,8 @@ Panel {
                     Rectangle {
                         anchors.fill: navigationTabs
                         anchors.margins: -Style.space(3)
-                        radius: Style.cornerRadius
-                        color: Util.alpha(root.contentForeground, 0.04)
+                        radius: root.visualTheme.radius
+                        color: root.visualTheme.navigationSurface
                     }
 
                     Row {
@@ -323,6 +330,7 @@ Panel {
                             text: Presentation.text("reader", root.language)
                             selected: root.mode === "reader"
                             foreground: root.contentForeground
+                            accent: root.accentColor
                             fontFamily: root.interfaceFont
                             horizontalPadding: Style.space(12)
                             verticalPadding: Style.space(5)
@@ -334,6 +342,7 @@ Panel {
                             text: Presentation.text("library", root.language)
                             selected: root.mode === "library" || root.mode === "personal"
                             foreground: root.contentForeground
+                            accent: root.accentColor
                             fontFamily: root.interfaceFont
                             horizontalPadding: Style.space(12)
                             verticalPadding: Style.space(5)
@@ -346,6 +355,7 @@ Panel {
                             iconText: "󰒓"
                             selected: root.mode === "settings"
                             foreground: root.contentForeground
+                            accent: root.accentColor
                             fontFamily: root.interfaceFont
                             horizontalPadding: Style.space(12)
                             verticalPadding: Style.space(5)
@@ -365,13 +375,14 @@ Panel {
                         Button {
                             id: pauseButton
 
-                            width: Style.space(38)
+                            width: Style.space(36)
                             height: parent.height
                             iconText: root.state.paused ? "▶" : "Ⅱ"
                             tooltipText: Presentation.text(root.state.paused ? "resume" : "pause", root.language)
                             selected: root.state.paused === true
                             bordered: true
                             foreground: root.contentForeground
+                            accent: root.accentColor
                             fontFamily: root.interfaceFont
                             horizontalPadding: 0
                             verticalPadding: 0
@@ -388,8 +399,7 @@ Panel {
                             rowHeight: parent.height
                             value: root.collection
                             options: root.collectionOptions
-                            foreground: root.contentForeground
-                            accent: root.accentColor
+                            theme: root.visualTheme
                             fontFamily: root.interfaceFont
                             rightToLeft: root.rightToLeft
                             onPopupOpenChanged: {
@@ -419,7 +429,7 @@ Panel {
                             bordered: true
                             focusable: true
                             enabled: settingsPane.dirty
-                            opacity: enabled ? 1 : 0.42
+                            opacity: enabled ? 1 : root.visualTheme.disabledOpacity
                             horizontalPadding: Style.space(10)
                             verticalPadding: Style.space(5)
                             onClicked: settingsPane.reset()
@@ -436,7 +446,7 @@ Panel {
                             bordered: true
                             focusable: true
                             enabled: settingsPane.dirty
-                            opacity: enabled ? 1 : 0.42
+                            opacity: enabled ? 1 : root.visualTheme.disabledOpacity
                             horizontalPadding: Style.space(12)
                             verticalPadding: Style.space(5)
                             onClicked: settingsPane.apply()
@@ -448,7 +458,7 @@ Panel {
                 PanelSeparator {
                     width: parent.width
                     foreground: root.contentForeground
-                    strength: 0.13
+                    strength: root.visualTheme.controlDividerStrength
                 }
 
                 Item {
@@ -467,8 +477,7 @@ Panel {
                         contentFont: root.contentFont
                         arabicFont: root.arabicFont
                         interfaceFont: root.interfaceFont
-                        foreground: root.contentForeground
-                        accent: root.accentColor
+                        theme: root.visualTheme
                         textScale: root.textScale
                         showTranslation: root.showTranslation
                         showTransliteration: root.showTransliteration
@@ -499,8 +508,7 @@ Panel {
                         contentFont: root.contentFont
                         arabicFont: root.arabicFont
                         interfaceFont: root.interfaceFont
-                        foreground: root.contentForeground
-                        accent: root.accentColor
+                        theme: root.visualTheme
                         onEntryRequested: function(entry) { root.selectEntry(entry); }
                         onFilterRequested: function(value) { root.libraryFilter = value; }
                         onAddPersonalRequested: root.openPersonalEditor(null)
@@ -517,8 +525,7 @@ Panel {
                         language: root.language
                         contentFont: root.contentFont
                         arabicFont: root.arabicFont
-                        foreground: root.contentForeground
-                        accent: root.accentColor
+                        theme: root.visualTheme
                         onSaveRequested: function(id, values) { root.savePersonalEntry(id, values); }
                         onCancelRequested: root.openLibrary()
                         onCloseRequested: root.close()
@@ -535,8 +542,7 @@ Panel {
                         defaults: Presentation.settingsDefaults()
                         fields: Presentation.settingsFields(root.language)
                         fontFamily: root.interfaceFont
-                        foreground: root.contentForeground
-                        accent: root.accentColor
+                        theme: root.visualTheme
                         rightToLeft: root.rightToLeft
                         numberFormatter: function(value) {
                             return Presentation.localizeNumber(value, root.language, root.numerals);

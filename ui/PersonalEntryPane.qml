@@ -8,14 +8,15 @@ import qs.Ui
 FocusScope {
     id: root
 
+    required property ZikrTheme theme
     property string language: "ar"
     property string contentFont: Style.font.family
     property string arabicFont: "Noto Naskh Arabic"
-    property color foreground: Color.foreground
-    property color accent: Color.accent
     property string editingId: ""
     property bool deleteConfirmOpen: false
     readonly property bool rightToLeft: language === "ar"
+    readonly property color foreground: theme.text
+    readonly property color accent: theme.accent
     signal saveRequested(string id, var values)
     signal cancelRequested()
     signal deleteRequested(string id)
@@ -131,8 +132,7 @@ FocusScope {
                 width: parent.width
                 label: Presentation.text("personalText", root.language)
                 fieldHeight: Style.space(120)
-                foreground: root.foreground
-                accent: root.accent
+                theme: root.theme
                 fontFamily: root.arabicFont
                 fontSize: Style.font.subtitle
                 rightToLeft: true
@@ -179,7 +179,7 @@ FocusScope {
                         showLabel: false
                         options: Presentation.personalCategoryOptions(root.language)
                         value: "General"
-                        foreground: root.foreground
+                        theme: root.theme
                         fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
                         rightToLeft: root.rightToLeft
                         onChanged: function(value) { categoryPicker.value = value; }
@@ -221,8 +221,7 @@ FocusScope {
 
                 width: parent.width
                 label: Presentation.text("personalTranslation", root.language)
-                foreground: root.foreground
-                accent: root.accent
+                theme: root.theme
                 fontFamily: root.contentFont
                 rightToLeft: false
             }
@@ -234,8 +233,7 @@ FocusScope {
                 width: parent.width
                 label: Presentation.text("personalNotes", root.language)
                 fieldHeight: Style.space(76)
-                foreground: root.foreground
-                accent: root.accent
+                theme: root.theme
                 fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
                 rightToLeft: root.rightToLeft
             }
@@ -260,7 +258,7 @@ FocusScope {
 
             visible: text !== ""
             width: parent.width
-            color: Color.urgent
+            color: root.theme.danger
             font.family: root.language === "ar" ? root.arabicFont : root.contentFont
             font.pixelSize: Style.font.bodySmall
             horizontalAlignment: root.rightToLeft ? Text.AlignRight : Text.AlignLeft
@@ -292,8 +290,8 @@ FocusScope {
                 height: parent.height
                 text: Presentation.text("deletePersonal", root.language)
                 bordered: true
-                foreground: Color.urgent
-                accent: Color.urgent
+                foreground: root.theme.danger
+                accent: root.theme.danger
                 fontFamily: root.language === "ar" ? root.arabicFont : root.contentFont
                 focusable: true
                 onClicked: {

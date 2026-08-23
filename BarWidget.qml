@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "lib/Session.js" as Session
 import "state" as State
+import "ui"
 import qs.Commons
 import qs.Ui
 
@@ -30,6 +31,7 @@ BarWidget {
     readonly property string dayKey: StateModel.dateKey(now)
     readonly property var currentEntry: Library.currentEntry(state, collection, now)
     readonly property int currentCount: StateModel.entryCount(state, currentEntry)
+    readonly property real completionRatio: StateModel.progressRatio(currentCount, currentEntry)
     readonly property bool paused: state && state.paused === true
     readonly property string automaticPeriod: Library.automaticPeriod(now)
     readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
@@ -53,6 +55,11 @@ BarWidget {
     readonly property string contentFont: configuredFont !== "" ? configuredFont : (bar ? bar.fontFamily : Style.font.family)
     readonly property string arabicFont: configuredArabicFont !== "" ? configuredArabicFont : "Noto Naskh Arabic"
     readonly property string barTextFont: configuredFont !== "" ? configuredFont : (Presentation.containsArabic(horizontalText) ? "Noto Sans Arabic" : contentFont)
+    readonly property ZikrTheme visualTheme: zikrTheme
+
+    ZikrTheme {
+        id: zikrTheme
+    }
 
     function requestPanel(action) {
         if (panelLoader.item) {
@@ -419,6 +426,16 @@ BarWidget {
                 root.next();
         }
 
+        Rectangle {
+            visible: !root.vertical && root.opened
+            width: Math.max(Style.space(28), root.openPanelIndicatorWidth + Style.space(14))
+            height: root.openPanelIndicatorHeight
+            anchors.centerIn: parent
+            radius: height / 2
+            color: root.visualTheme.barOpenSurface
+
+        }
+
         Text {
             id: barLabel
 
@@ -432,6 +449,36 @@ BarWidget {
             renderType: Text.NativeRendering
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
+        }
+
+        Rectangle {
+            visible: !root.vertical && root.showCounter && root.currentEntry
+                && root.currentEntry.repeatCount > 1
+            width: root.openPanelIndicatorWidth
+            height: root.visualTheme.borderWidth
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: Style.space(2)
+            radius: height / 2
+            color: root.visualTheme.barTrack(button.foreground)
+
+            Rectangle {
+                width: parent.width * root.completionRatio
+                height: parent.height
+                x: root.language === "ar" ? parent.width - width : 0
+                radius: height / 2
+                color: root.visualTheme.accent
+            }
+        }
+
+        Rectangle {
+            visible: root.vertical && root.opened
+            width: root.visualTheme.borderWidth
+            height: root.openPanelIndicatorHeight
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            radius: width / 2
+            color: root.visualTheme.accent
         }
 
         Column {
@@ -450,7 +497,7 @@ BarWidget {
                     fontFamily: root.barTextFont
                     fontSize: modelData.length > 5 ? button.fontSize * 0.72 : button.fontSize * 0.86
                     color: button.foreground
-                    opacity: root.paused ? 0.5 : 1
+                    opacity: root.paused ? root.visualTheme.dimmedOpacity : 1
                 }
 
             }

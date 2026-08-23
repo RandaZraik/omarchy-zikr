@@ -14,7 +14,7 @@ Left-click the bar text to open the reader. Right-click it for the next zikr.
 
 ## Features
 
-- 457 Arabic adhkar and supplications with their source contexts and references.
+- 456 Arabic adhkar and supplications with their source contexts and references.
 - Context-aware morning, evening, after-prayer, sleep, and general rotations.
 - Source references, available grading notes, repetition counts, and chapters.
 - Repetition counter, favorites, and saved progress.

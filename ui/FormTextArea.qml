@@ -6,15 +6,16 @@ import qs.Ui
 Column {
     id: root
 
+    required property ZikrTheme theme
     property string label: ""
     property string placeholderText: ""
     property alias text: editor.text
-    property color foreground: Color.foreground
-    property color accent: Color.accent
     property string fontFamily: Style.font.family
     property real fontSize: Style.font.body
     property bool rightToLeft: false
     property int fieldHeight: Style.space(92)
+    readonly property color foreground: theme.text
+    readonly property color accent: theme.accent
     function forceEditorFocus() {
         editor.forceActiveFocus();
     }

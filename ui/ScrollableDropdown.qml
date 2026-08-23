@@ -8,22 +8,25 @@ import qs.Ui
 Item {
     id: root
 
+    required property ZikrTheme theme
     property string label: ""
     property string value: ""
     property var options: []
-    property color foreground: Color.popups.text
-    property color background: Color.popups.background
-    property color popupBorder: Color.popups.border
-    property color accent: Color.accent
     property string fontFamily: Style.font.family
     property int rowHeight: Style.spacing.controlHeight
     property int popupRowHeight: Style.spacing.popupRowHeight
     property bool showLabel: true
     property bool hasCursor: false
     property bool rightToLeft: false
+    property bool outlined: true
 
+    readonly property color foreground: theme.text
+    readonly property color popupForeground: theme.popupText
+    readonly property color background: theme.popupBackground
+    readonly property color popupBorder: theme.popupBorder
+    readonly property color accent: theme.accent
     readonly property var popupBorderSpec: Border.localOrSurfaceSpec(
-        "popups", "border", popupBorder, Color.popups.border, Style.normalBorderWidth)
+        "popups", "border", popupBorder, theme.popupBorder, Style.normalBorderWidth)
     readonly property bool popupOpen: popup.opened
 
     signal changed(string value)
@@ -115,8 +118,11 @@ Item {
                 focused ? "focus" : hot ? "hover-cursor" : "normal",
                 root.foreground, root.accent)
 
-            color: Style.controlFill(focused, hot, root.foreground, root.accent)
-            borderSpec: stateBorder
+            color: !root.outlined && !focused && !hot
+                ? root.theme.surface
+                : Style.controlFill(focused, hot, root.foreground, root.accent)
+            borderSpec: root.outlined
+                ? stateBorder : Border.flat(root.theme.transparent, 0)
 
             HoverHandler {
                 id: triggerHover
@@ -289,14 +295,14 @@ Item {
                         contentItem: Rectangle {
                             implicitWidth: Style.spacing.md
                             radius: width / 2
-                            color: Util.alpha(root.foreground,
-                                scrollBar.pressed ? 0.72 : scrollBar.hovered ? 0.58 : 0.46)
+                            color: root.theme.popupScrollThumb(
+                                scrollBar.pressed, scrollBar.hovered)
                         }
 
                         background: Rectangle {
                             implicitWidth: Style.spacing.md
                             radius: width / 2
-                            color: Util.alpha(root.foreground, 0.10)
+                            color: root.theme.popupScrollTrack
                         }
                     }
 
@@ -315,8 +321,8 @@ Item {
                             anchors.top: parent.top
                             anchors.leftMargin: Style.spacing.controlPaddingX
                             anchors.rightMargin: Style.spacing.controlPaddingX
-                            foreground: root.foreground
-                            strength: 0.16
+                            foreground: root.popupForeground
+                            strength: root.theme.controlDividerStrength
                         }
 
                         Rectangle {
@@ -327,8 +333,8 @@ Item {
                             LayoutMirroring.enabled: false
                             LayoutMirroring.childrenInherit: true
                             color: parent.index === optionList.currentIndex
-                                ? Style.hoverFillFor(root.foreground, root.accent)
-                                : "transparent"
+                                ? Style.hoverFillFor(root.popupForeground, root.accent)
+                                : root.theme.transparent
 
                             Text {
                                 id: optionIcon
@@ -342,8 +348,8 @@ Item {
                                 anchors.rightMargin: Style.spacing.controlPaddingX
                                 text: root.optionIcon(parent.parent.modelData)
                                 color: parent.parent.index === optionList.currentIndex
-                                    ? Style.hoverStateColor(root.foreground, root.accent)
-                                    : root.foreground
+                                    ? Style.hoverStateColor(root.popupForeground, root.accent)
+                                    : root.popupForeground
                                 font.family: Style.font.family
                                 font.pixelSize: Style.font.iconSmall
                                 horizontalAlignment: Text.AlignHCenter
@@ -363,8 +369,8 @@ Item {
                                         + (scrollBar.visible ? scrollBar.width + Style.spacing.md : 0)
                                 text: root.optionLabel(parent.parent.modelData)
                                 color: parent.parent.index === optionList.currentIndex
-                                    ? Style.hoverStateColor(root.foreground, root.accent)
-                                    : root.foreground
+                                    ? Style.hoverStateColor(root.popupForeground, root.accent)
+                                    : root.popupForeground
                                 font.family: root.fontFamily
                                 font.pixelSize: Style.font.body
                                 elide: Text.ElideRight

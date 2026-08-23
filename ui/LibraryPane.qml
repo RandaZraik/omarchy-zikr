@@ -8,6 +8,7 @@ import qs.Ui
 FocusScope {
     id: root
 
+    required property ZikrTheme theme
     property var state: ({ personalEntries: [], favorites: [] })
     property string filter: "All"
     property string notice: ""
@@ -16,11 +17,11 @@ FocusScope {
     property string contentFont: Style.font.family
     property string arabicFont: "Noto Naskh Arabic"
     property string interfaceFont: Style.font.family
-    property color foreground: Color.foreground
-    property color accent: Color.accent
 
     readonly property bool rightToLeft: language === "ar"
-    readonly property color mutedForeground: Util.alpha(foreground, 0.68)
+    readonly property color foreground: theme.text
+    readonly property color accent: theme.accent
+    readonly property color mutedForeground: theme.mutedText
     readonly property var pool: visible ? Library.libraryPool(filter, state) : []
     readonly property var entries: visible ? Library.searchEntries(
         searchField.text, pool, Presentation.searchAliases) : []
@@ -122,7 +123,7 @@ FocusScope {
                 showLabel: false
                 value: root.filter
                 options: Presentation.libraryFilterOptions(root.language)
-                foreground: root.foreground
+                theme: root.theme
                 fontFamily: root.interfaceFont
                 rightToLeft: root.rightToLeft
                 onChanged: function(value) { root.filterRequested(value); }
@@ -176,12 +177,14 @@ FocusScope {
             }
         }
 
-        Item {
+        Rectangle {
             width: parent.width
             height: Style.space(18)
+            radius: height / 2
+            color: root.theme.surface
 
             Text {
-                x: root.rightToLeft ? parent.width - width : 0
+                x: root.rightToLeft ? parent.width - width - Style.space(8) : Style.space(8)
                 text: Presentation.localizeNumber(root.entries.length,
                     root.language, root.numerals) + " / "
                     + Presentation.localizeNumber(root.pool.length,
@@ -193,9 +196,9 @@ FocusScope {
 
             Text {
                 visible: root.notice !== ""
-                x: root.rightToLeft ? 0 : parent.width - width
+                x: root.rightToLeft ? Style.space(8) : parent.width - width - Style.space(8)
                 text: root.notice
-                color: root.accent
+                color: root.theme.accent
                 font.family: root.interfaceFont
                 font.pixelSize: Style.font.bodySmall
             }
@@ -209,7 +212,7 @@ FocusScope {
             height: parent.height - searchControls.height - Style.space(38)
             model: root.entries
             clip: true
-            spacing: Style.space(2)
+            spacing: Style.space(5)
             boundsBehavior: Flickable.StopAtBounds
             currentIndex: root.entries.length > 0 ? 0 : -1
             Keys.onReturnPressed: root.activateSelection()
@@ -237,10 +240,16 @@ FocusScope {
 
                 width: resultList.width
                 height: Math.max(Style.space(64), resultContent.implicitHeight + Style.space(20))
-                radius: Style.cornerRadius
-                color: index === resultList.currentIndex
-                    ? Util.alpha(root.foreground, 0.065)
-                    : rowHover.hovered ? Util.alpha(root.foreground, 0.035) : "transparent"
+                radius: root.theme.radius
+                color: root.theme.libraryRowSurface(
+                    index === resultList.currentIndex, rowHover.hovered)
+                border.width: root.theme.borderWidth
+                border.color: root.theme.libraryRowBorder(
+                    index === resultList.currentIndex, rowHover.hovered)
+
+                Behavior on color {
+                    ColorAnimation { duration: root.theme.fastMotionDuration }
+                }
 
                 Rectangle {
                     visible: resultRow.index === resultList.currentIndex || rowHover.hovered
@@ -249,8 +258,8 @@ FocusScope {
                     x: root.rightToLeft ? parent.width - width : 0
                     anchors.verticalCenter: parent.verticalCenter
                     radius: width / 2
-                    color: Util.alpha(root.accent,
-                        resultRow.index === resultList.currentIndex ? 0.82 : 0.38)
+                    color: resultRow.index === resultList.currentIndex
+                        ? root.theme.chapterMarker : root.theme.rowHoverMarker
                 }
 
                 Column {

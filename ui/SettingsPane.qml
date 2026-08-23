@@ -6,13 +6,12 @@ import qs.Ui
 FocusScope {
     id: root
 
+    required property ZikrTheme theme
     property QtObject bar: null
     property var settings: ({})
     property var defaults: ({})
     property var fields: []
     property string fontFamily: Style.font.family
-    property color foreground: Color.foreground
-    property color accent: Color.accent
     property bool rightToLeft: false
     property var numberFormatter: function(value) { return String(value) }
 
@@ -22,6 +21,8 @@ FocusScope {
 
     readonly property bool dirty: JSON.stringify(draft) !== JSON.stringify(savedValues)
     readonly property var fieldGroups: groupFields(fields)
+    readonly property color foreground: theme.text
+    readonly property color accent: theme.accent
 
     signal applyRequested(var values)
     signal closeRequested()
@@ -142,10 +143,8 @@ FocusScope {
 
                     width: form.width
                     height: groupContent.implicitHeight + Style.space(24)
-                    radius: Style.cornerRadius
-                    color: Util.alpha(root.foreground, 0.028)
-                    border.width: 1
-                    border.color: Util.alpha(root.foreground, 0.16)
+                    radius: root.theme.radius
+                    color: root.theme.surface
 
                     Column {
                         id: groupContent
@@ -164,7 +163,7 @@ FocusScope {
                                 anchors.left: parent.left
                                 anchors.verticalCenter: parent.verticalCenter
                                 radius: width / 2
-                                color: Util.alpha(root.accent, 0.92)
+                                color: root.theme.chapterMarker
                             }
 
                             Text {
@@ -185,7 +184,7 @@ FocusScope {
                         PanelSeparator {
                             width: parent.width
                             foreground: root.foreground
-                            strength: 0.16
+                            strength: root.theme.controlDividerStrength
                         }
 
                         Column {
@@ -208,7 +207,7 @@ FocusScope {
                                         visible: fieldDelegate.index > 0
                                         width: parent.width
                                         foreground: root.foreground
-                                        strength: 0.08
+                                        strength: root.theme.subtleDividerStrength
                                     }
 
                                     Loader {
@@ -256,7 +255,7 @@ FocusScope {
                     visible: text !== ""
                     width: parent.width
                     text: enumEditorRoot.field.description || ""
-                    color: Util.alpha(root.foreground, 0.62)
+                    color: root.theme.mutedText
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.caption
                     wrapMode: Text.WordWrap
@@ -272,8 +271,7 @@ FocusScope {
                 value: root.valueFor(parent.field.key)
                 options: parent.field.options || []
                 rowHeight: Style.space(36)
-                foreground: root.foreground
-                accent: root.accent
+                theme: root.theme
                 fontFamily: root.fontFamily
                 rightToLeft: root.rightToLeft
                 onChanged: function(value) { root.setValue(parent.field.key, value); }
@@ -309,7 +307,7 @@ FocusScope {
             readonly property var field: parent.field
             activeFocusOnTab: true
             radius: Style.cornerRadius
-            color: Util.alpha(root.foreground, 0.035)
+            color: root.theme.surface
             borderSpec: Border.controlSpec(activeFocus ? "focus" : "normal", root.foreground, root.accent)
 
             function stepBy(delta) {
@@ -349,7 +347,7 @@ FocusScope {
                 anchors.rightMargin: Style.space(12)
                 anchors.topMargin: Style.space(4)
                 text: parent.field.description || ""
-                color: Util.alpha(root.foreground, 0.62)
+                color: root.theme.mutedText
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 wrapMode: Text.WordWrap
@@ -419,7 +417,7 @@ FocusScope {
                     visible: text !== ""
                     width: parent.width
                     text: stringEditorRoot.field.description || ""
-                    color: Util.alpha(root.foreground, 0.62)
+                    color: root.theme.mutedText
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.caption
                     wrapMode: Text.WordWrap

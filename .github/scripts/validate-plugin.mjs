@@ -78,14 +78,14 @@ const requiredFiles = [
   "lib/Session.js",
   "lib/State.js",
   "state/StateStore.qml",
-  "ui/DetailBlock.qml",
   "ui/FormTextArea.qml",
   "ui/LibraryPane.qml",
   "ui/Panel.qml",
   "ui/PersonalEntryPane.qml",
   "ui/ReaderPane.qml",
   "ui/ScrollableDropdown.qml",
-  "ui/SettingsPane.qml"
+  "ui/SettingsPane.qml",
+  "ui/ZikrTheme.qml"
 ]
 for (const file of requiredFiles)
   assert(file && fs.existsSync(file), `Missing packaged file: ${file || "manifest entry point"}`)
