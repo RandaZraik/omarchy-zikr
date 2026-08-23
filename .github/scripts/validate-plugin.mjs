@@ -88,10 +88,13 @@ const requiredFiles = [
   "README.md",
   "data/Corpus.js",
   "lib/Library.js",
+  "lib/Notifications.js",
+  "lib/Plugin.js",
   "lib/Presentation.js",
   "lib/Session.js",
   "lib/State.js",
   "state/StateStore.qml",
+  "services/NotificationScheduler.qml",
   "ui/FormTextArea.qml",
   "ui/LibraryPane.qml",
   "ui/Panel.qml",
@@ -238,15 +241,24 @@ const collisions = signatures([...textGroups.values()].filter(group => group.len
 const reviewed = signatures(corpus.reviewedTextVariants || [])
 assert(same(collisions, reviewed), "Arabic text collisions changed without review")
 
+const plugin = runModule("lib/Plugin.js")
 const library = runModule("lib/Library.js", { Corpus: { CORPUS: corpus } })
 const state = runModule("lib/State.js", { Library: library })
-const presentation = runModule("lib/Presentation.js", { Library: library, State: state })
+const notifications = runModule("lib/Notifications.js", { Library: library, State: state })
+const session = runModule("lib/Session.js")
+const presentation = runModule("lib/Presentation.js", {
+  Library: library, Notifications: notifications, State: state
+})
 const schema = Object.fromEntries(manifest.barWidget.schema.map(field => [field.key, field]))
+assert(manifest.id === plugin.ID, "Manifest id differs from runtime plugin id")
 const runtimeKeys = Object.keys(presentation.SETTINGS_DEFAULTS).sort()
 const defaultKeys = Object.keys(manifest.barWidget.defaults).sort()
 const schemaKeys = Object.keys(schema).sort()
 assert(same(runtimeKeys, defaultKeys) && same(runtimeKeys, schemaKeys),
   "Manifest setting keys differ from runtime settings")
+const settingsFieldKeys = presentation.settingsFields("en").map(field => field.key).sort()
+assert(same(runtimeKeys, settingsFieldKeys),
+  "Runtime setting is missing from the in-widget settings form")
 
 for (const [key, value] of Object.entries(presentation.SETTINGS_DEFAULTS)) {
   assert(schema[key]?.defaultValue === value && manifest.barWidget.defaults[key] === value,
@@ -264,11 +276,18 @@ const runtimeOptions = {
   order: state.ORDER_CHOICES,
   barFormat: presentation.BAR_FORMAT_CHOICES,
   interval: presentation.INTERVAL_CHOICES,
+  notificationUnit: notifications.UNIT_CHOICES,
   panelPosition: presentation.PANEL_POSITION_CHOICES,
   textSize: presentation.TEXT_SIZE_CHOICES
 }
 for (const [key, options] of Object.entries(runtimeOptions))
   assert(same(schema[key].options, options), `Manifest enum choices differ from runtime: ${key}`)
+assert(schema.notificationFrequency.min === notifications.MIN_FREQUENCY
+    && schema.notificationFrequency.max === notifications.MAX_FREQUENCY,
+  "Manifest notification frequency range differs from runtime")
+assert(schema.notificationHour.min === notifications.MIN_HOUR
+    && schema.notificationHour.max === notifications.MAX_HOUR,
+  "Manifest notification hour range differs from runtime")
 
 const runtimeCategoryIds = []
 for (const definition of library.READER_COLLECTION_DEFINITIONS) {
@@ -324,6 +343,43 @@ assert(nextDay.dayKey === state.dateKey(tomorrow)
 assert(state.defaultState(now).shuffleSeed
     !== state.defaultState(new Date(now.getTime() + 1)).shuffleSeed,
   "Fresh state uses a fixed shuffle seed")
+
+const beforeNoon = new Date(2026, 7, 20, 10, 30)
+const noonToday = new Date(2026, 7, 20, 12, 0).getTime()
+const noonTomorrow = new Date(2026, 7, 21, 12, 0).getTime()
+assert(notifications.firstScheduledAt(beforeNoon, 1, "Days", 12) === noonToday,
+  "Daily notifications do not start at the next selected hour")
+assert(notifications.firstScheduledAt(new Date(2026, 7, 20, 12, 30), 1, "Days", 12)
+    === noonTomorrow,
+  "Daily notifications do not roll past an elapsed selected hour")
+assert(notifications.firstScheduledAt(beforeNoon, 3, "Hours", 12)
+    === beforeNoon.getTime() + 3 * 60 * 60 * 1000,
+  "Hourly notification interval is incorrect")
+assert(notifications.firstScheduledAt(beforeNoon, 15, "Minutes", 12)
+    === beforeNoon.getTime() + 15 * 60 * 1000,
+  "Minute notification interval is incorrect")
+assert(notifications.firstScheduledAt(beforeNoon, 2, "Days", 9)
+    === new Date(2026, 7, 22, 9, 0).getTime(),
+  "Multi-day notification interval is incorrect")
+assert(notifications.followingScheduledAt(
+  new Date(2026, 7, 25, 13, 0), noonToday, 2, "Days", 12)
+    === new Date(2026, 7, 26, 12, 0).getTime(),
+  "Missed multi-day notifications do not resume at one future occurrence")
+
+const scheduleInitial = notifications.scheduleState(initial, beforeNoon, 1, "Days", 12)
+assert(scheduleInitial.notificationNextAt === noonToday
+    && scheduleInitial.notificationScheduleSignature === "Days:1:12"
+    && notifications.scheduleState(scheduleInitial, beforeNoon, 1, "Days", 12) === scheduleInitial,
+  "Notification schedule initialization is not stable")
+const firstNotification = notifications.chooseEntry(morningPool, "", 0x12345678)
+const secondNotification = notifications.chooseEntry(
+  morningPool, firstNotification.entry.id, firstNotification.seed)
+assert(firstNotification.entry && secondNotification.entry
+    && (morningPool.length < 2 || firstNotification.entry.id !== secondNotification.entry.id),
+  "Random notifications repeat the previous zikr")
+assert(session.claimNotification("daily:1") && !session.claimNotification("daily:1")
+    && session.claimNotification("daily:2"),
+  "Multiple bar instances can claim the same notification")
 
 const sequentialNextDay = state.ensureCurrent(ready, "Morning", "Sequential", tomorrow)
 const readyIndex = morningPool.findIndex(entry => entry.id === ready.currentId)

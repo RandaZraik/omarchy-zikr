@@ -1,5 +1,6 @@
 import "../lib/Presentation.js" as Presentation
 import "../lib/Library.js" as Library
+import "../lib/Plugin.js" as Plugin
 import "../lib/State.js" as StateModel
 import QtQuick
 import Quickshell
@@ -216,8 +217,8 @@ Panel {
         return false;
     }
 
-    moduleName: "io.github.randazraik.zikr"
-    ipcTarget: "io.github.randazraik.zikr"
+    moduleName: Plugin.ID
+    ipcTarget: Plugin.ID
     manageIpc: false
 
     Timer {

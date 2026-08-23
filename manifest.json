@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "io.github.randazraik.zikr",
   "name": "Zikr",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": "Randa Zraik",
   "license": "GPL-3.0-only",
-  "description": "Adhkar and du'a for the Omarchy bar.",
+  "description": "Islamic adhkar, du'a, Qur'an ayat, and referenced hadith for the Omarchy bar, reader, and desktop notifications.",
   "kinds": [
     "bar-widget"
   ],
@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Zikr",
-    "description": "Adhkar reader, counter, favorites, and searchable library.",
+    "description": "Show adhkar, du'a, Qur'an ayat, and referenced hadith in the Omarchy bar with a reader and configurable notifications.",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "center",
@@ -26,6 +26,7 @@
       "barFormat": "Arabic",
       "maxCharacters": 72,
       "showContext": true,
+      "showBarText": true,
       "interval": "2 minutes",
       "pauseWhileOpen": true,
       "showCounter": true,
@@ -35,7 +36,11 @@
       "panelPosition": "Anchored",
       "textSize": "Medium",
       "fontFamily": "",
-      "arabicFontFamily": ""
+      "arabicFontFamily": "",
+      "notificationsEnabled": true,
+      "notificationFrequency": 1,
+      "notificationUnit": "Days",
+      "notificationHour": 12
     },
     "schema": [
       {
@@ -93,6 +98,13 @@
         "defaultValue": true
       },
       {
+        "key": "showBarText",
+        "type": "boolean",
+        "label": "Show zikr text in bar",
+        "description": "Turn off to show a compact zikr icon instead.",
+        "defaultValue": true
+      },
+      {
         "key": "interval",
         "type": "enum",
         "label": "Automatic advance",
@@ -110,6 +122,40 @@
         "type": "boolean",
         "label": "Show repetition progress in bar",
         "defaultValue": true
+      },
+      {
+        "key": "notificationsEnabled",
+        "type": "boolean",
+        "label": "Zikr notifications",
+        "description": "Send a random zikr from the selected collection as a clickable desktop notification.",
+        "defaultValue": true
+      },
+      {
+        "key": "notificationFrequency",
+        "type": "integer",
+        "label": "Notification frequency",
+        "description": "Number of minutes, hours, or days between reminders.",
+        "min": 1,
+        "max": 59,
+        "step": 1,
+        "defaultValue": 1
+      },
+      {
+        "key": "notificationUnit",
+        "type": "enum",
+        "label": "Notification interval unit",
+        "options": ["Minutes", "Hours", "Days"],
+        "defaultValue": "Days"
+      },
+      {
+        "key": "notificationHour",
+        "type": "integer",
+        "label": "Day-based notification hour",
+        "description": "Local hour in 24-hour format; 12 is noon. Used for day-based reminders.",
+        "min": 0,
+        "max": 23,
+        "step": 1,
+        "defaultValue": 12
       },
       {
         "key": "showTranslation",

@@ -20,18 +20,48 @@ FocusScope {
     property bool editorsActive: false
 
     readonly property bool dirty: JSON.stringify(draft) !== JSON.stringify(savedValues)
-    readonly property var fieldGroups: groupFields(fields)
+    property var fieldGroups: []
     readonly property color foreground: theme.text
     readonly property color accent: theme.accent
 
     signal applyRequested(var values)
     signal closeRequested()
 
-    function groupFields(values) {
+    function conditionsFor(field) {
+        var requested = field.visibleWhen;
+        return !requested ? [] : Array.isArray(requested) ? requested : [requested];
+    }
+
+    function fieldVisible(field, values) {
+        var conditions = conditionsFor(field);
+        for (var index = 0; index < conditions.length; index++) {
+            var condition = conditions[index];
+            var current = values && values[condition.key] !== undefined
+                ? values[condition.key] : defaults[condition.key];
+            if (condition.values && condition.values.indexOf(current) < 0)
+                return false;
+        }
+        return true;
+    }
+
+    function fieldAffectsVisibility(key) {
+        var source = fields || [];
+        for (var fieldIndex = 0; fieldIndex < source.length; fieldIndex++) {
+            var conditions = conditionsFor(source[fieldIndex]);
+            for (var conditionIndex = 0; conditionIndex < conditions.length; conditionIndex++)
+                if (conditions[conditionIndex].key === key)
+                    return true;
+        }
+        return false;
+    }
+
+    function groupFields(values, currentValues) {
         var groups = [];
         var source = values || [];
         for (var index = 0; index < source.length; index++) {
             var field = source[index];
+            if (!fieldVisible(field, currentValues))
+                continue;
             var last = groups.length > 0 ? groups[groups.length - 1] : null;
             if (!last || last.title !== field.group) {
                 last = { title: field.group, fields: [] };
@@ -40,6 +70,10 @@ FocusScope {
             last.fields.push(field);
         }
         return groups;
+    }
+
+    function rebuildGroups() {
+        fieldGroups = groupFields(fields, draft);
     }
 
     function mergedValues(source) {
@@ -64,6 +98,7 @@ FocusScope {
     function reload() {
         savedValues = mergedValues(settings);
         draft = Util.cloneJson(savedValues);
+        rebuildGroups();
         rebuildEditors();
     }
 
@@ -77,10 +112,13 @@ FocusScope {
         var next = Util.cloneJson(draft);
         next[key] = value;
         draft = next;
+        if (fieldAffectsVisibility(key))
+            rebuildGroups();
     }
 
     function reset() {
         draft = Util.cloneJson(defaults || {});
+        rebuildGroups();
         rebuildEditors();
     }
 
@@ -105,6 +143,8 @@ FocusScope {
     }
 
     onSettingsChanged: if (visible) reload()
+    onFieldsChanged: rebuildGroups()
+    onDefaultsChanged: rebuildGroups()
     onVisibleChanged: visible ? reload() : deactivate()
     Keys.onEscapePressed: root.closeRequested()
 
@@ -172,7 +212,7 @@ FocusScope {
                                 anchors.leftMargin: Style.space(12)
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: groupCard.modelData.title
-                                color: root.foreground
+                                color: root.accent
                                 font.family: root.fontFamily
                                 font.pixelSize: Style.font.subtitle
                                 font.bold: true
@@ -287,7 +327,7 @@ FocusScope {
             readonly property var field: parent.field
             label: field.label
             description: field.description || ""
-            checked: root.valueFor(field.key) === true
+            checked: root.valueFor(field.key) === true || root.valueFor(field.key) === "true"
             foreground: root.foreground
             accent: root.accent
             fontFamily: root.fontFamily

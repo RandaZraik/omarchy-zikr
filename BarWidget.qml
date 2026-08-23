@@ -1,11 +1,14 @@
 import "lib/Presentation.js" as Presentation
 import "lib/Library.js" as Library
+import "lib/Notifications.js" as Notifications
+import "lib/Plugin.js" as Plugin
 import "lib/State.js" as StateModel
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import "lib/Session.js" as Session
 import "state" as State
+import "services"
 import "ui"
 import qs.Commons
 import qs.Ui
@@ -22,9 +25,14 @@ BarWidget {
     readonly property string barFormat: Presentation.normalizeBarFormat(setting("barFormat", settingDefaults.barFormat))
     readonly property int maxCharacters: Library.clampInteger(setting("maxCharacters", settingDefaults.maxCharacters), 12, 160, settingDefaults.maxCharacters)
     readonly property bool showContext: Presentation.booleanValue(setting("showContext", settingDefaults.showContext), settingDefaults.showContext)
+    readonly property bool showBarText: Presentation.booleanValue(setting("showBarText", settingDefaults.showBarText), settingDefaults.showBarText)
     readonly property int intervalMs: Presentation.intervalMilliseconds(setting("interval", settingDefaults.interval))
     readonly property bool pauseWhileOpen: Presentation.booleanValue(setting("pauseWhileOpen", settingDefaults.pauseWhileOpen), settingDefaults.pauseWhileOpen)
     readonly property bool showCounter: Presentation.booleanValue(setting("showCounter", settingDefaults.showCounter), settingDefaults.showCounter)
+    readonly property bool notificationsEnabled: Presentation.booleanValue(setting("notificationsEnabled", settingDefaults.notificationsEnabled), settingDefaults.notificationsEnabled)
+    readonly property int notificationFrequency: Notifications.normalizeFrequency(setting("notificationFrequency", settingDefaults.notificationFrequency))
+    readonly property string notificationUnit: Notifications.normalizeUnit(setting("notificationUnit", settingDefaults.notificationUnit))
+    readonly property int notificationHour: Notifications.normalizeHour(setting("notificationHour", settingDefaults.notificationHour))
     readonly property string configuredFont: String(setting("fontFamily", settingDefaults.fontFamily))
     readonly property string configuredArabicFont: String(setting("arabicFontFamily", settingDefaults.arabicFontFamily))
     readonly property var state: stateStore.state
@@ -93,6 +101,14 @@ BarWidget {
 
     function selectEntry(id) {
         commit(StateModel.selectEntryState(stateStore.latestState(), id, new Date()));
+    }
+
+    function openEntry(id) {
+        if (!Library.validEntryId(id, stateStore.latestState()))
+            return false;
+        selectEntry(id);
+        requestPanel(function(target) { target.open(); });
+        return true;
     }
 
     function toggleFavorite() {
@@ -262,7 +278,7 @@ BarWidget {
 
     }
 
-    moduleName: "io.github.randazraik.zikr"
+    moduleName: Plugin.ID
     implicitWidth: button.implicitWidth
     implicitHeight: button.implicitHeight
     onBarChanged: injectPanel()
@@ -280,6 +296,18 @@ BarWidget {
 
     State.StateStore {
         id: stateStore
+    }
+
+    NotificationScheduler {
+        stateStore: stateStore
+        now: root.now
+        notificationsEnabled: root.notificationsEnabled
+        frequency: root.notificationFrequency
+        unit: root.notificationUnit
+        deliveryHour: root.notificationHour
+        collection: root.collection
+        language: root.language
+        onCommitRequested: function(state) { root.commit(state); }
     }
 
     Connections {
@@ -343,6 +371,10 @@ BarWidget {
             root.open();
         }
 
+        function openEntry(id: string) {
+            root.openEntry(id);
+        }
+
         function library() {
             root.openLibrary();
         }
@@ -387,7 +419,7 @@ BarWidget {
             root.copyCurrent();
         }
 
-        target: "io.github.randazraik.zikr"
+        target: Plugin.ID
     }
 
     WidgetButton {
@@ -398,8 +430,12 @@ BarWidget {
         text: ""
         labelVisible: false
         hasVisualContent: true
-        fixedWidth: root.vertical ? -1 : Math.max(12, barLabel.implicitWidth + button.scaledHorizontalMargin * 2)
-        fixedHeight: root.vertical ? Style.bar.iconSlot * (root.showCounter && root.currentEntry && root.currentEntry.repeatCount > 1 ? 2 : 1) : -1
+        fixedWidth: root.vertical ? -1 : root.showBarText
+            ? Math.max(12, barLabel.implicitWidth + button.scaledHorizontalMargin * 2)
+            : Style.bar.iconSlot
+        fixedHeight: root.vertical ? root.showBarText
+            ? Style.bar.iconSlot * (root.showCounter && root.currentEntry && root.currentEntry.repeatCount > 1 ? 2 : 1)
+            : Style.bar.iconSlot : -1
         horizontalMargin: 8.75
         verticalPadding: 8.75
         fontFamily: root.barTextFont
@@ -429,7 +465,7 @@ BarWidget {
         Text {
             id: barLabel
 
-            visible: !root.vertical
+            visible: !root.vertical && root.showBarText
             anchors.centerIn: parent
             text: root.horizontalText
             textFormat: Text.PlainText
@@ -442,7 +478,7 @@ BarWidget {
         }
 
         Rectangle {
-            visible: !root.vertical && root.showCounter && root.currentEntry
+            visible: !root.vertical && root.showBarText && root.showCounter && root.currentEntry
                 && root.currentEntry.repeatCount > 1
             width: root.openPanelIndicatorWidth
             height: root.visualTheme.borderWidth
@@ -472,7 +508,7 @@ BarWidget {
         }
 
         Column {
-            visible: root.vertical
+            visible: root.vertical && root.showBarText
             anchors.fill: parent
 
             Repeater {
@@ -492,6 +528,16 @@ BarWidget {
 
             }
 
+        }
+
+        OpticalGlyph {
+            visible: !root.showBarText
+            anchors.centerIn: parent
+            text: Plugin.BAR_GLYPH
+            fontFamily: Style.font.family
+            fontSize: button.fontSize
+            color: button.foreground
+            opacity: root.paused ? root.visualTheme.dimmedOpacity : 1
         }
 
     }
