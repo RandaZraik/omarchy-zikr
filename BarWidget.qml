@@ -426,16 +426,6 @@ BarWidget {
                 root.next();
         }
 
-        Rectangle {
-            visible: !root.vertical && root.opened
-            width: Math.max(Style.space(28), root.openPanelIndicatorWidth + Style.space(14))
-            height: root.openPanelIndicatorHeight
-            anchors.centerIn: parent
-            radius: height / 2
-            color: root.visualTheme.barOpenSurface
-
-        }
-
         Text {
             id: barLabel
 

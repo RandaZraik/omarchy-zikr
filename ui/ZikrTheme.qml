@@ -69,7 +69,6 @@ QtObject {
     readonly property color rowHoverMarker: Util.alpha(accent, 0.42)
     readonly property color chapterMarker: Util.alpha(accent, 0.9)
     readonly property color progressTrack: Util.alpha(text, 0.1)
-    readonly property color barOpenSurface: Util.alpha(accent, 0.11)
     readonly property color transparent: Util.alpha(panel, 0)
 
     function barTrack(base) {
