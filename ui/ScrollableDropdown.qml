@@ -158,8 +158,11 @@ Item {
             }
 
             Text {
-                anchors.left: root.rightToLeft ? chevron.right : triggerIcon.right
-                anchors.right: root.rightToLeft ? triggerIcon.left : chevron.left
+                anchors.left: root.rightToLeft ? chevron.right
+                    : (triggerIcon.visible ? triggerIcon.right : parent.left)
+                anchors.right: root.rightToLeft
+                    ? (triggerIcon.visible ? triggerIcon.left : parent.right)
+                    : chevron.left
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.leftMargin: root.rightToLeft
                     ? Style.spacing.md
@@ -356,8 +359,11 @@ Item {
                             }
 
                             Text {
-                                anchors.left: root.rightToLeft ? parent.left : optionIcon.right
-                                anchors.right: root.rightToLeft ? optionIcon.left : parent.right
+                                anchors.left: root.rightToLeft ? parent.left
+                                    : (optionIcon.visible ? optionIcon.right : parent.left)
+                                anchors.right: root.rightToLeft
+                                    ? (optionIcon.visible ? optionIcon.left : parent.right)
+                                    : parent.right
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.leftMargin: root.rightToLeft
                                     ? Style.spacing.controlPaddingX
