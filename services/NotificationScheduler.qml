@@ -35,15 +35,14 @@ QtObject {
             return;
         var title = Presentation.categoryText(entry, language);
         var body = Presentation.truncateText(entry.arabic, Notifications.BODY_MAX_CLUSTERS);
-        var clickCommand = "omarchy-shell " + Plugin.ID + " openEntry " + entry.id;
         Quickshell.execDetached([
             "omarchy-notification-send",
             "--app-name", Plugin.APP_NAME,
             "--glyph", Plugin.NOTIFICATION_GLYPH,
-            "--exec", clickCommand,
+            "--expire-time", String(Notifications.durationMilliseconds(durationSeconds)),
             title,
             body,
-            "--expire-time", String(Notifications.durationMilliseconds(durationSeconds))
+            "--exec", "omarchy-shell", Plugin.ID, "openEntry", entry.id
         ]);
     }
 
