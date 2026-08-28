@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.randazraik.zikr",
   "name": "Zikr",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "Randa Zraik",
   "license": "GPL-3.0-only",
   "description": "Islamic adhkar, du'a, Qur'an ayat, and referenced hadith for the Omarchy bar, reader, and desktop notifications.",
