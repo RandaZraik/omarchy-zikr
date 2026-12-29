@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 QtObject {
     function blend(base, tint, amount) {
@@ -39,13 +40,13 @@ QtObject {
         return semanticTone(hue, saturation, 0.65, 0.34);
     }
 
-    readonly property color panel: Color.popups.background
-    readonly property color text: Color.popups.text
-    readonly property color accent: Color.accent
-    readonly property color danger: Color.urgent
-    readonly property color popupText: Color.popups.text
-    readonly property color popupBackground: Color.popups.background
-    readonly property color popupBorder: Color.popups.border
+    readonly property color panel: Commons.Color.popups.background
+    readonly property color text: Commons.Color.popups.text
+    readonly property color accent: Commons.Color.accent
+    readonly property color danger: Commons.Color.urgent
+    readonly property color popupText: Commons.Color.popups.text
+    readonly property color popupBackground: Commons.Color.popups.background
+    readonly property color popupBorder: Commons.Color.popups.border
 
     readonly property real surfaceSaturationScale: 0.82
     readonly property real surfaceLift: 0.035

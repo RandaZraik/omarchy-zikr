@@ -7,6 +7,21 @@ referenced hadith, a searchable reader, and desktop notifications.
 
 ## Install
 
+Zikr runs in Omarchy Shell. Clickable reminders use the bundled
+`omarchy-notification-send` and `omarchy-shell` commands. No extra packages
+or online accounts are required.
+
+**Upgrading from 0.3.1 or earlier?** The marketplace retired the old plugin ID.
+Note your widget settings and remove the old widget before installing the new
+one. Both versions use the same progress and personal adhkar files, so running
+both at once can overwrite changes. You may need to reapply your bar settings.
+
+```bash
+omarchy plugin remove io.github.randazraik.zikr
+```
+
+For a fresh install or after removing the old widget, run
+
 ```bash
 omarchy plugin add https://github.com/RandaZraik/omarchy-zikr --enable
 ```
@@ -53,8 +68,8 @@ Open the widget and select **Settings** to:
 ## Update or remove
 
 ```bash
-omarchy plugin update io.github.randazraik.zikr
-omarchy plugin remove io.github.randazraik.zikr
+omarchy plugin update io.github.randazraik.zikr-reader
+omarchy plugin remove io.github.randazraik.zikr-reader
 ```
 
 ## License
