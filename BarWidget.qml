@@ -54,10 +54,11 @@ BarWidget {
     readonly property string emptyCollectionText: collection === "Personal"
         ? Presentation.text("addPersonal", language)
         : Presentation.text(collection === "Favorites" ? "noFavorites" : "noResults", language)
-    readonly property string horizontalText: currentEntry
+    readonly property string horizontalText: stateStore.loadFailed
+        ? Presentation.text("loadFailed", language) : currentEntry
         ? Presentation.composeBarText(baseText, contextText, counterSuffix, maxCharacters)
         : Presentation.composeBarText(emptyCollectionText, "", "", maxCharacters)
-    readonly property string verticalText: currentEntry
+    readonly property string verticalText: stateStore.loadFailed ? "!" : currentEntry
         ? (language === "ar" ? "ذِكر" : "Zikr")
             + (showCounter && currentEntry.repeatCount > 1 ? "\n" + counterText : "")
         : "+"
@@ -71,6 +72,8 @@ BarWidget {
     }
 
     function requestPanel(action) {
+        if (!stateStore.loaded)
+            return;
         if (panelLoader.item) {
             action(panelLoader.item);
             return;
@@ -81,10 +84,10 @@ BarWidget {
 
     function commit(nextState) {
         var latest = stateStore.latestState();
-        if (nextState === latest)
-            return ;
+        if (!stateStore.loaded || nextState === latest)
+            return;
 
-        stateStore.apply(nextState, true);
+        stateStore.apply(nextState);
         root.broadcast("syncSharedState");
     }
 
@@ -297,6 +300,10 @@ BarWidget {
 
     State.StateStore {
         id: stateStore
+        onLoadFailedChanged: {
+            if (loadFailed && root.opened)
+                root.close();
+        }
     }
 
     NotificationScheduler {
@@ -442,13 +449,16 @@ BarWidget {
         verticalPadding: 8.75
         fontFamily: root.barTextFont
         dimmed: root.paused
-        tooltipText: root.currentEntry
+        tooltipText: stateStore.loadFailed ? Presentation.text("retryLoad", root.language)
+            : root.currentEntry
             ? (Library.isPersonalEntry(root.currentEntry)
                 ? Presentation.text("personalBadge", root.language)
                 : Presentation.tooltipText(root.currentEntry, root.currentCount, root.language, root.numerals))
             : root.emptyCollectionText
         onPressed: function(buttonCode) {
-            if (buttonCode === Qt.RightButton)
+            if (stateStore.loadFailed)
+                Session.retryLoad();
+            else if (buttonCode === Qt.RightButton)
                 root.next();
             else if (buttonCode === Qt.MiddleButton)
                 root.togglePaused();
@@ -480,7 +490,7 @@ BarWidget {
         }
 
         Rectangle {
-            visible: !root.vertical && root.showBarText && root.showCounter && root.currentEntry
+            visible: stateStore.loaded && !root.vertical && root.showBarText && root.showCounter && root.currentEntry
                 && root.currentEntry.repeatCount > 1
             width: root.openPanelIndicatorWidth
             height: root.visualTheme.borderWidth
@@ -535,7 +545,7 @@ BarWidget {
         OpticalGlyph {
             visible: !root.showBarText
             anchors.centerIn: parent
-            text: Plugin.BAR_GLYPH
+            text: stateStore.loadFailed ? "!" : Plugin.BAR_GLYPH
             fontFamily: Style.font.family
             fontSize: button.fontSize
             color: button.foreground
