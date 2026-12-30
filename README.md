@@ -7,24 +7,12 @@ referenced hadith, a searchable reader, and desktop notifications.
 
 ## Install
 
-Zikr runs in Omarchy Shell. Clickable reminders use the bundled
-`omarchy-notification-send` and `omarchy-shell` commands. No extra packages
-or online accounts are required.
-
-**Upgrading from 0.3.1 or earlier?** The marketplace retired the old plugin ID.
-Note your widget settings and remove the old widget before installing the new
-one. Both versions use the same progress and personal adhkar files, so running
-both at once can overwrite changes. You may need to reapply your bar settings.
-
-```bash
-omarchy plugin remove io.github.randazraik.zikr
-```
-
-For a fresh install or after removing the old widget, run
-
 ```bash
 omarchy plugin add https://github.com/RandaZraik/omarchy-zikr --enable
 ```
+
+Zikr works offline without an account. It uses Python 3 (standard library
+only) to read local data and Omarchy’s built-in tools for reminders.
 
 ## Features
 
@@ -64,6 +52,20 @@ Open the widget and select **Settings** to:
 - Adjust the reader, source details, text size, panel position, and fonts.
 
 ![Notification schedule in Zikr settings](settings.png)
+
+## Recover saved data
+
+If Zikr shows **Saving paused** or **!**, it couldn't read your saved data.
+Zikr leaves both files untouched. Look in Quickshell’s state directory
+(`$XDG_STATE_HOME/quickshell/by-shell/<shell-id>/`, usually under `~/.local/state`).
+
+- `omarchy-zikr-state.json` holds progress and favorites (up to 256 KiB).
+- `omarchy-zikr-personal.json` holds personal adhkar (up to 4 MiB).
+
+Back up both files. Restore the damaged file from a good copy or fix its
+permissions, then click the widget to retry. To reset just that file, move
+it out of the directory before retrying. Check that Python 3 is installed
+if the problem persists.
 
 ## Update or remove
 

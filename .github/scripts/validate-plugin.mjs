@@ -94,6 +94,7 @@ const requiredFiles = [
   "lib/Session.js",
   "lib/State.js",
   "state/StateStore.qml",
+  "state/read_state.py",
   "services/NotificationScheduler.qml",
   "ui/FormTextArea.qml",
   "ui/LibraryPane.qml",
@@ -314,6 +315,13 @@ assert(same(runtimeCategoryIds.sort(), [...categoryIds].sort()),
 
 const now = new Date("2026-08-20T07:00:00Z")
 const initial = state.defaultState(now)
+const firstSchema = { ...initial, schemaVersion: 1 }
+delete firstSchema.personalEntries
+assert(state.validStoredProgress(initial) && state.validStoredProgress(firstSchema),
+  "Current or original progress cannot be loaded")
+for (const damaged of [null, [], {}, { ...initial, counts: [] },
+  { ...initial, history: [null] }, { ...initial, personalEntries: [{}] }])
+  assert(!state.validStoredProgress(damaged), "Damaged progress would be overwritten")
 assert(library.libraryPool("All", initial).length === EXPECTED_ENTRY_COUNT, "Library count drift")
 const ready = state.ensureCurrent(initial, "Morning", "Sequential", now)
 assert(ready.currentId && state.ensureCurrent(ready, "Morning", "Sequential", now) === ready,

@@ -10,11 +10,7 @@ QtObject {
 
     property var state: StateModel.defaultState(new Date())
     property bool loaded: false
-    property bool progressReady: false
-    property bool personalReady: false
-    property bool personalFilePresent: false
-    property var stagedProgress: ({})
-    property var stagedPersonalEntries: []
+    property bool loadFailed: false
     property bool pendingSave: false
     property bool personalDirty: false
     property var savingPersonalEntries: null
@@ -29,18 +25,18 @@ QtObject {
     property FileView personalFile
     property Timer saveTimer
 
-    function apply(value, persist) {
+    function apply(value) {
+        if (!loaded)
+            return;
+
         var personalChanged = state.personalEntries !== value.personalEntries;
         state = value;
         Session.publishState(state);
-        loaded = true;
-        if (persist !== false) {
-            personalDirty = personalDirty || personalChanged;
-            pendingSave = true;
-            failedSaveAttempts = 0;
-            saveTimer.interval = personalDirty ? 0 : root.saveDebounceMs;
-            saveTimer.restart();
-        }
+        personalDirty = personalDirty || personalChanged;
+        pendingSave = true;
+        failedSaveAttempts = 0;
+        saveTimer.interval = personalDirty ? 0 : root.saveDebounceMs;
+        saveTimer.restart();
     }
 
     function latestState() {
@@ -48,12 +44,8 @@ QtObject {
     }
 
     function syncSharedState() {
-        var shared = latestState();
-        if (shared === state)
-            return ;
-
-        state = shared;
-        loaded = true;
+        if (loaded)
+            state = latestState();
     }
 
     function progressText(value) {
@@ -65,30 +57,48 @@ QtObject {
         return Library.personalBackupText(value) + "\n";
     }
 
-    function adoptSharedState() {
-        var shared = Session.currentState(null);
-        if (!shared)
-            return false;
-        state = shared;
-        loaded = true;
-        progressReady = true;
-        personalReady = true;
-        savedProgressText = progressText(shared);
+    function blockSaves() {
+        loaded = false;
+        loadFailed = true;
+        saveTimer.stop();
         personalDirty = false;
-        return true;
+        pendingSave = false;
     }
 
-    function finishLoad() {
-        if (loaded || !progressReady || !personalReady)
-            return ;
-        var legacyEntries = Array.isArray(stagedProgress.personalEntries)
-            ? stagedProgress.personalEntries : [];
-        var entries = personalFilePresent ? stagedPersonalEntries : legacyEntries;
-        var combined = Object.assign({}, stagedProgress, { personalEntries: entries });
-        apply(StateModel.normalizeState(combined, new Date()), false);
+    function retryLoad() {
+        if (loaded || reader.running)
+            return;
+        loadFailed = false;
+        reader.running = true;
+    }
+
+    function finishLoad(output) {
+        // Check both files before accepting shared state or migrating legacy entries.
+        var progress, personal, combined;
+        try {
+            const files = JSON.parse(output);
+            if (!Array.isArray(files) || files.length !== 2)
+                throw new Error("incomplete read");
+            progress = files[0] === null ? StateModel.defaultState(new Date()) : JSON.parse(files[0]);
+            if (!StateModel.validStoredProgress(progress))
+                throw new Error("invalid progress");
+            personal = files[1] === null ? null : Library.parsePersonalBackup(files[1]);
+            if (personal && !personal.ok)
+                throw new Error("invalid personal library");
+            if (personal)
+                progress.personalEntries = personal.entries;
+            combined = StateModel.normalizeState(progress, new Date());
+        } catch (error) {
+            Session.blockSaves();
+            console.warn("Zikr: invalid saved data. Saving disabled until recovery.");
+            return;
+        }
+
+        const shared = Session.currentState(null);
+        state = shared || Session.publishState(combined);
         savedProgressText = progressText(state);
-        personalDirty = false;
-        if (!personalFilePresent && legacyEntries.length > 0) {
+        loaded = true;
+        if (!shared && !personal && state.personalEntries.length > 0) {
             savedProgressText = "";
             personalDirty = true;
             pendingSave = true;
@@ -97,50 +107,8 @@ QtObject {
         }
     }
 
-    function loadProgress(raw) {
-        if (loaded) {
-            syncSharedState();
-            return ;
-        }
-        if (adoptSharedState())
-            return ;
-        var payload = String(raw || "");
-        if (payload.length > 256 * 1024) {
-            console.warn("Zikr: ignored oversized state file");
-        } else if (payload.trim() !== "") {
-            try {
-                stagedProgress = JSON.parse(payload);
-            } catch (error) {
-                console.warn("Zikr: ignored malformed state file");
-            }
-        }
-        progressReady = true;
-        finishLoad();
-    }
-
-    function loadPersonal(raw, present) {
-        if (loaded) {
-            syncSharedState();
-            return ;
-        }
-        if (adoptSharedState())
-            return ;
-        var payload = String(raw || "");
-        if (present && payload.trim() !== "") {
-            var parsed = Library.parsePersonalBackup(payload);
-            if (parsed.ok) {
-                stagedPersonalEntries = parsed.entries;
-                personalFilePresent = true;
-            } else {
-                console.warn("Zikr: ignored malformed personal library");
-            }
-        }
-        personalReady = true;
-        finishLoad();
-    }
-
     function flush() {
-        if (!pendingSave || savingProgressText !== "" || savingPersonalText !== "")
+        if (!loaded || !pendingSave || savingProgressText !== "" || savingPersonalText !== "")
             return ;
 
         var shared = latestState();
@@ -179,14 +147,43 @@ QtObject {
         console.warn("Zikr: could not save " + (kind === "personal" ? "personal library" : "progress"));
     }
 
-    Component.onDestruction: root.flush()
+    Component.onCompleted: {
+        Session.registerStore(root);
+        root.retryLoad();
+    }
+    Component.onDestruction: {
+        root.flush();
+        Session.unregisterStore(root);
+    }
 
+    property Process reader: Process {
+        command: ["/usr/bin/python3", "-I", "-S",
+            decodeURIComponent(Qt.resolvedUrl("read_state.py").toString().replace(/^file:\/\//, "")),
+            root.statePath, root.personalPath]
+        stdout: StdioCollector { id: output; waitForEnd: true }
+        onExited: function(code, status) {
+            if (root.loadFailed)
+                return;
+            if (code === 0 && status === 0)
+                root.finishLoad(output.text);
+            else
+                Session.blockSaves();
+        }
+        // A failed start has no exited signal. Check after normal exit handling.
+        onRunningChanged: {
+            if (!running) Qt.callLater(function() {
+                if (!reader.running && !root.loaded && !root.loadFailed)
+                    Session.blockSaves();
+            });
+        }
+    }
+
+    // FileView has no read limit. Use it only for atomic writes.
     stateFile: FileView {
-        path: root.statePath
+        preload: false
+        path: root.loaded ? root.statePath : ""
         atomicWrites: true
         printErrors: false
-        onLoaded: root.loadProgress(text())
-        onLoadFailed: root.loadProgress("")
         onSaved: {
             root.savedProgressText = root.savingProgressText;
             root.savingProgressText = "";
@@ -197,11 +194,10 @@ QtObject {
     }
 
     personalFile: FileView {
-        path: root.personalPath
+        preload: false
+        path: root.loaded ? root.personalPath : ""
         atomicWrites: true
         printErrors: false
-        onLoaded: root.loadPersonal(text(), true)
-        onLoadFailed: root.loadPersonal("", false)
         onSaved: {
             if (root.latestState().personalEntries === root.savingPersonalEntries)
                 root.personalDirty = false;
